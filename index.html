@@ -143,6 +143,17 @@ h4.eng{margin:18px 0 4px;font-size:16px}
 .filebtn:hover{border-color:var(--co)}
 .filebtn input{position:absolute;width:1px;height:1px;opacity:0}
 .filebtn:focus-within{outline:3px solid var(--co);outline-offset:2px}
+.rtbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
+.rttrack{flex:1 1 100%;height:8px;border-radius:4px;background:var(--zone);overflow:hidden}
+#rt-fill{height:100%;width:0;background:var(--good);transition:width .3s}
+#rt-txt{margin:0;flex:1 1 240px}
+.rtw.now{border:2px solid var(--co)}
+.rtw.ok{opacity:.75}
+.rtw ul{margin:6px 0 10px;padding-left:20px}.rtw li{margin:4px 0}
+.rtw p{margin:4px 0 10px}
+.rtok{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
+.rtok input{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){#rt-fill{transition:none}}
 .cdbtn[hidden],.cdg[hidden],.cdb[hidden]{display:none}
 @media(max-width:600px){#tab-bugs pre.code{font-size:12.5px}}
 .cdmain{background:var(--co);color:var(--coink);border-color:var(--co)}
@@ -198,6 +209,7 @@ textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
 </header>
 <nav class="tabs" role="tablist" aria-label="Разделы">
 <button role="tab" id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button>
+<button role="tab" id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button>
 <button role="tab" id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button>
 <button role="tab" id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button>
 <button role="tab" id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button>
@@ -231,6 +243,14 @@ textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
 <p>25 вопросов в формате интервью: system design, защита своего проекта, проблемы в продакшене, LLM и RAG, поведенческие. Таймер, чек-лист «что должен был упомянуть» и история попыток.</p>
 </section>
 <div class="pmain"><section class="cdw" id="dr-main"></section><section class="cdw" id="dr-box" aria-live="polite"></section><section class="cdw" id="dr-hist"></section></div>
+</div>
+<div id="tab-route" role="tabpanel" aria-labelledby="t-route" hidden>
+<section class="pintro">
+<h2>Маршрут: декабрь 2026 — апрель 2027</h2>
+<p>20 недель по справочнику: что читать, что сделать руками и как проверить себя. Основы → LLM и RAG → продакшен → портфолио и Upwork → собеседования. Неделю можно сдвигать — важен порядок, а не даты.</p>
+<div class="rtbar"><div class="rttrack"><div id="rt-fill"></div></div><p id="rt-txt" class="q"></p><button id="rt-now" class="cdmain">К текущей неделе</button></div>
+</section>
+<div class="pmain" id="rt-list"></div>
 </div>
 <div id="tab-tools" role="tabpanel" aria-labelledby="t-tools" hidden>
 <section class="pintro">
@@ -922,18 +942,32 @@ let pgDl=null;try{if(window.claude&&window.claude.use)window.claude.use("downloa
 el("pg-out").addEventListener("click",()=>{const d={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("archnav"))d[k]=localStorage.getItem(k)}}catch(e){}const txt=JSON.stringify({app:"arch-navigator",v:1,at:new Date().toISOString(),d},null,1),fn=`arch-navigator-progress-${new Date().toLocaleDateString("sv")}.json`,ok=()=>{el("pg-msg").textContent=`Сохранено разделов: ${Object.keys(d).length}.`};if(pgDl){pgDl.save({filename:fn,data:txt}).then(ok,()=>{el("pg-msg").textContent="Сохранение отменено."});return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();ok()});
 el("pg-in").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(j.app!=="arch-navigator"||!j.d)throw 0;Object.entries(j.d).forEach(([k,v])=>{if(k.startsWith("archnav"))localStorage.setItem(k,v)});el("pg-msg").textContent="Загружено. Перезагружаю страницу…";setTimeout(()=>location.reload(),700)}).catch(()=>{el("pg-msg").textContent="Не получилось: это не файл прогресса навигатора."})});
 document.querySelectorAll("#tab-tools .rt,#iv-en .rt").forEach(t=>{const hs=[...t.querySelectorAll("th")].map(h=>h.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=hs[i]))});
-const show=t=>{["arch","project","patterns","fixes","cases","tests","interview","drill","tools","bugs","llmops","cards"].forEach(x=>{el("tab-"+x).hidden=x!==t;el("t-"+x).setAttribute("aria-selected",x===t)});el("bott").style.display=t==="arch"?"":"none";if(t==="cards")cdStart()};
+const RT=[{"g": "Декабрь · основа", "n": "Как устроено приложение целиком", "r": ["s-arch", "s-db", "s-deploy", "p-idea", "gloss"], "d": "Нарисуй от руки схему ProCheck: какие части, что куда ходит. Сравни с «Архитектурой».", "c": "Карточки: колода «Термины», 10 минут в день"}, {"g": "Декабрь · основа", "n": "База данных и её проблемы", "r": ["s-db", "f-n1", "f-idx", "f-pool", "f-race", "b-n1", "b-race"], "d": "В своём проекте найди один запрос к базе в цикле и проверь, нет ли там N+1.", "c": "«Найди баг»: задачи 6–10 без подсказок"}, {"g": "Декабрь · основа", "n": "Тесты: pytest и что тестировать", "r": ["t-pyr", "t-what", "t-unit", "t-int", "t-pytest", "t-mocks"], "d": "Напиши 3 юнит-теста к одной функции своего проекта. Код покажешь мне — разберём в режиме ментора.", "c": "Объясни вслух, когда мок нужен, а когда вреден"}, {"g": "Декабрь · основа", "n": "Docker, деплой и «у меня работает»", "r": ["s-deploy", "f-env", "t-ci", "p-launch"], "d": "Собери свой проект в Docker с нуля по памяти, без копирования старого Dockerfile.", "c": "Тренажёр: 1 вопрос из «Проблем в проде»"}, {"g": "Январь · LLM и RAG", "n": "Как работает LLM", "r": ["iv-llm", "s-model", "l-cost", "tl-serve"], "d": "Запусти локальную модель (Ollama или LM Studio) и посчитай токены в одной своей странице документа.", "c": "Карточки: колода «Основы LLM»"}, {"g": "Январь · LLM и RAG", "n": "Разбор документов и нарезка", "r": ["tl-parse", "s-know", "c-doc"], "d": "Прогони 5 своих неудобных документов через 2 парсера и сравни результат глазами.", "c": "Объясни вслух, почему плохой разбор портит весь RAG"}, {"g": "Январь · LLM и RAG", "n": "Эмбеддинги и векторный поиск", "r": ["s-know", "tl-vec", "z-search", "c-rag"], "d": "Учебный проект, шаг 1–2: pgvector, индексация 20 документов.", "c": "Тренажёр: «LLM и RAG»"}, {"g": "Январь · LLM и RAG", "n": "Ответ со ссылками и проверка качества", "r": ["f-hal", "t-evals", "l-qual", "b-trunc", "b-json"], "d": "Учебный проект, шаг 3–4: ответ со ссылками и набор из 20 вопросов для evals.", "c": "«Найди баг»: задачи 15 и 20"}, {"g": "Февраль · продакшен", "n": "Долгие операции и очереди", "r": ["s-jobs", "z-long", "tl-queue", "f-to", "f-dup", "b-rty", "b-hook"], "d": "Учебный проект: индексация в фоне через очередь со статусом задачи.", "c": "Тренажёр: «System design» — проверка договоров"}, {"g": "Февраль · продакшен", "n": "Кеш, лимиты, надёжность", "r": ["s-cache", "l-cache", "l-rel", "l-limit", "z-external", "b-ckey"], "d": "Добавь в проект таймауты, повторы с паузой и лимит запросов на пользователя.", "c": "Объясни вслух три вида кеша в LLM-системах"}, {"g": "Февраль · продакшен", "n": "Безопасность и мультиарендность", "r": ["s-auth", "z-access", "z-tenants", "f-idor", "f-sqli", "f-pi", "l-guard", "b-tnt", "b-pinj"], "d": "Добавь в проект второго клиента и тест «A не видит документы B».", "c": "«Найди баг»: задачи 11–14, 16, 18"}, {"g": "Февраль · продакшен", "n": "Наблюдаемость и цена", "r": ["s-obs", "l-obs", "l-cost", "l-map", "f-debug", "f-cost"], "d": "Подключи Langfuse (локально) и посмотри трейс одного запроса.", "c": "Калькулятор стоимости: посчитай свой проект"}, {"g": "Март · портфолио и Upwork", "n": "Агенты и инструменты", "r": ["s-orch", "tl-agents", "f-loop", "b-loop"], "d": "Добавь в проект один инструмент (поиск по номеру пункта) с лимитом шагов.", "c": "Тренажёр: «LLM и RAG», вопрос про prompt injection"}, {"g": "Март · портфолио и Upwork", "n": "Учебный проект: доводка", "r": ["p-build", "p-launch", "t-ci"], "d": "README со схемой, цифры evals, демо-видео на 2 минуты.", "c": "Заполни рабочий лист защиты проекта"}, {"g": "Март · портфолио и Upwork", "n": "Профиль Upwork", "r": ["iv-up", "iv-en"], "d": "Опубликуй профиль и 3 кейса из документа «Upwork: профиль и кейсы».", "c": "Прочитай вслух английские фразы «Требования» и «Цена и сроки»"}, {"g": "Март · портфолио и Upwork", "n": "Первые отклики", "r": ["iv-up", "z-aiux", "p-numbers"], "d": "5 откликов в день на небольшие заказы: документы, RAG, расшифровка.", "c": "После каждого звонка — 3 строки: что спросили, где плавал"}, {"g": "Апрель · собеседования", "n": "System design", "r": ["c-rag", "c-doc", "c-voice", "c-ntf", "c-short", "tl-nums"], "d": "Каждый день — один разбор системы по шагам, вслух.", "c": "Тренажёр: мини-собес по «System design» 3 раза за неделю"}, {"g": "Апрель · собеседования", "n": "Coding-раунд", "r": ["iv-code", "b-how"], "d": "Реши 5 задач coding-раунда сам, подсказки — по одной.", "c": "Код покажешь мне — разберём"}, {"g": "Апрель · собеседования", "n": "Защита проекта и behavioral", "r": ["iv-self", "iv-map"], "d": "Подготовь 5 историй по STAR и отрепетируй «расскажи о себе» на английском.", "c": "Тренажёр: «Защита проекта» и «Поведенческие»"}, {"g": "Апрель · собеседования", "n": "Генеральная репетиция", "r": ["dr-main", "cd-main"], "d": "Два полных мини-собеса в день, разбор пропущенных пунктов.", "c": "Цель: 80% пунктов в тренажёре"}];
+const TABN0={arch:"Архитектура",route:"Маршрут",project:"Построение проекта",patterns:"Типовые задачи",fixes:"Проблемы и решения",cases:"Разборы систем",tests:"Тестирование",interview:"Собеседование",drill:"Тренажёр",tools:"Инструменты",bugs:"Найди баг",llmops:"LLM в проде",cards:"Повторение"};
+/* ---------- route ---------- */
+let rtS={};try{rtS=JSON.parse(localStorage.getItem("archnav-route")||"{}")||{}}catch(e){}
+const RT0=new Date(2026,10,30),RTD=7*864e5;
+const rtWeek=()=>Math.floor((Date.now()-RT0)/RTD);
+const rtLbl=id=>{const s=el(id);if(!s)return null;const h=s.querySelector("h3,h2");return [s.closest("[role=tabpanel]").id.slice(4),(h?h.textContent:id).replace("Изучено","").trim()]};
+const rtFmt=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"});
+{let lg="";el("rt-list").innerHTML=RT.map((w,i)=>{const a=new Date(+RT0+i*RTD),b=new Date(+a+6*864e5),h=w.g!==lg?`<h2 class="fxsec">${w.g}</h2>`:"";lg=w.g;return h+`<section class="cdw rtw" id="w-${i+1}"><h3>Неделя ${i+1} · ${w.n}</h3><p class="cdn">${rtFmt(a)} — ${rtFmt(b)}</p><div class="sg"><div><span class="k lbl">Прочитать</span><ul>${w.r.map(id=>{const l=rtLbl(id);return l?`<li><a href="#${l[0]}" data-go-tab="${l[0]}" data-go-id="${id}">${l[1]}</a> <span class="mut">· ${TABN0[l[0]]||""}</span></li>`:""}).join("")}</ul></div><div><span class="k lbl">Сделать</span><p>${w.d}</p><span class="k lbl">Проверить себя</span><p>${w.c}</p></div></div><label class="rtok"><input type="checkbox" data-rt="${i}"${rtS[i]?" checked":""}> Неделя пройдена</label></section>`}).join("")}
+const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("rt-fill").style.width=(n/RT.length*100)+"%";el("rt-txt").textContent=`Пройдено недель: ${n} из ${RT.length}.`+(cw>=0&&cw<RT.length?` Сейчас по плану — неделя ${cw+1}: ${RT[cw].n}.`:cw<0?" План начинается 30 ноября.":" План завершён по датам.");document.querySelectorAll(".rtw").forEach((s,i)=>{s.classList.toggle("now",i===cw);s.classList.toggle("ok",!!rtS[i])});const cn=el("t-route").querySelector(".cnt");if(cn)cn.textContent=`${n}/${RT.length}`};
+el("rt-list").addEventListener("change",e=>{const c=e.target.closest("[data-rt]");if(!c)return;rtS[c.dataset.rt]=c.checked;try{localStorage.setItem("archnav-route",JSON.stringify(rtS))}catch(err){}rtProg()});
+el("rt-now").addEventListener("click",()=>{const cw=Math.max(0,Math.min(RT.length-1,rtWeek()));el("w-"+(cw+1)).scrollIntoView({behavior:"smooth",block:"start"})});
+rtProg();
+const show=t=>{["arch","route","project","patterns","fixes","cases","tests","interview","drill","tools","bugs","llmops","cards"].forEach(x=>{el("tab-"+x).hidden=x!==t;el("t-"+x).setAttribute("aria-selected",x===t)});el("bott").style.display=t==="arch"?"":"none";if(t==="cards")cdStart()};
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab)});
-const tabOf=()=>["#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards"].includes(location.hash)?location.hash.slice(1):"arch";
+const tabOf=()=>["#route","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards"].includes(location.hash)?location.hash.slice(1):"arch";
 window.addEventListener("hashchange",()=>show(tabOf()));
 show(tabOf());
-const TABN={arch:"Архитектура",project:"Построение проекта",patterns:"Типовые задачи",fixes:"Проблемы и решения",cases:"Разборы систем",tests:"Тестирование",interview:"Собеседование",drill:"Тренажёр",tools:"Инструменты",bugs:"Найди баг",llmops:"LLM в проде",cards:"Повторение"};
+const TABN={arch:"Архитектура",route:"Маршрут",project:"Построение проекта",patterns:"Типовые задачи",fixes:"Проблемы и решения",cases:"Разборы систем",tests:"Тестирование",interview:"Собеседование",drill:"Тренажёр",tools:"Инструменты",bugs:"Найди баг",llmops:"LLM в проде",cards:"Повторение"};
 const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go-tab]");if(!a)return;e.preventDefault();el("qres").hidden=true;go(a.dataset.goTab,a.dataset.goId)});
 const IX=[];
 D.forEach(d=>IX.push({t:"arch",id:"s-"+d.id,n:"Шаг: "+d.n,x:[d.n,d.q,I[d.id],...d.o.map(o=>[o.n,W[o.id],o.when,...o.pro,...o.con].join(" ")),...(IQ[d.id]||[]).flat()].join(" ")}));
 PT.forEach(p=>IX.push({t:"patterns",id:"z-"+p.id,n:p.n,x:[p.n,p.sit,...p.tips,...p.o.map(o=>[o.n,o.ux,o.how,o.when,o.cost].join(" ")),...(IQ[p.id]||[]).flat()].join(" ")}));
 ["project","fixes","cases","tests","interview","tools","bugs","llmops"].forEach(t=>el("tab-"+t).querySelectorAll("section[id]").forEach(sx=>{const h=sx.querySelector("h3");if(h)IX.push({t,id:sx.id,n:h.textContent.replace("Изучено",""),x:sx.textContent})}));
+IX.push({t:"route",id:"w-1",n:"Маршрут по неделям",x:"маршрут план учёбы недели с чего начать декабрь январь февраль март апрель "+RT.map(w=>w.n+" "+w.d).join(" ")});
 IX.push({t:"drill",id:"dr-main",n:"Тренажёр собеседования",x:"тренажёр мок собеседование mock interview таймер чек-лист system design защита проекта "+DRQ.map(q=>q.q).join(" ")});
 IX.push({t:"cards",id:"cd-main",n:"Карточки для повторения",x:"карточки повторение интервальное повторение запомнить флеш-карточки"});
 IX.push({t:"arch",id:"gloss",n:"Словарь терминов",x:el("gloss").textContent});
@@ -949,7 +983,7 @@ el("t-arch").closest("nav").querySelectorAll("[data-tab]").forEach(b=>b.insertAd
 const dcount=()=>{cards().forEach(([t,cs])=>{if(!cs.length)return;const k=cs.filter(c=>dn.has(c.id)).length;el("t-"+t).querySelector(".cnt").textContent=`${k}/${cs.length}`});try{localStorage.setItem("archnav-done",JSON.stringify([...dn]))}catch(e){}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-done]");if(!b)return;const id=b.dataset.done;dn.has(id)?dn.delete(id):dn.add(id);b.setAttribute("aria-pressed",dn.has(id));dcount();if(cdReady)cdStats()});
 dcount();
-cdReady=true;cdStart();
+cdReady=true;cdStart();rtProg();
 }
 </script>
 </body>
