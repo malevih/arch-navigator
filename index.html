@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Навигатор архитектурных решений</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE work: engineering reference, dense and exact
    IDEA an engineering datasheet: each layer of the system is a spec line you fill in
    PICTURE live architecture passport: 14 layers with chosen option, fit marks, criteria meters, conflicts
-   COLOUR white ground, ink, cobalt title strip and selection, pale cobalt zones; green/amber/red only for fit
-   TYPE IBM Plex Sans Condensed 600 display + IBM Plex Sans text
+   COLOUR warm off-white / warm graphite ground, one calm green-teal accent; green/amber/red only for fit
+   TYPE Golos Text throughout (made for Cyrillic UI), 600 for headings
    LAYOUT laptop: decisions left, sticky passport right; phone: passport first, then steps, slim sticky status bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#555b6b,#9aa2b8);--line:light-dark(#d9deea,#252c44);--zone:light-dark(#eef2ff,#131a30);--co:light-dark(#1240e0,#6d8bff);--coink:light-dark(#ffffff,#0a0d18);--good:light-dark(#157a46,#4cc38a);--ok:light-dark(#a35a06,#f0a35e);--weak:light-dark(#b42318,#ff7a6b);--teal:light-dark(#0f766e,#45c4b8)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#1b1a18);--ink:light-dark(#1f1e1b,#ecebe7);--mute:light-dark(#625e57,#a9a59d);--line:light-dark(#e4e1db,#35322e);--zone:light-dark(#eef3f0,#232e29);--co:light-dark(#2b6b59,#7cc3ac);--coink:light-dark(#ffffff,#12201b);--good:light-dark(#237a4b,#6cc796);--ok:light-dark(#9a5b0c,#e0a862);--weak:light-dark(#b23a2c,#ef8a7c);--teal:light-dark(#2b6b59,#7cc3ac)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.005em;line-height:1.15;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Golos Text",system-ui,sans-serif;font-weight:600;letter-spacing:-.005em;line-height:1.15;margin:0}
 .ctl{padding:16px max(4vw,16px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end}
 .grp{display:flex;flex-direction:column;gap:6px}
 .lbl{font-size:13px;color:var(--mute)}
@@ -56,7 +56,7 @@ button[aria-pressed=true]{background:color-mix(in srgb,var(--co) 11%,var(--bg));
 .opt{display:flex;align-items:center;gap:8px}
 .opt[aria-pressed=true] .dot{box-shadow:0 0 0 2px var(--coink)}
 .det{margin-top:14px;background:var(--zone);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px}
-.det h4{margin:0;font:600 17px/1.25 "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;grid-column:1/-1}
+.det h4{margin:0;font:600 17px/1.25 "Golos Text",system-ui,sans-serif;grid-column:1/-1}
 .det .when{grid-column:1/-1;margin:0}
 .det ul{margin:4px 0 0;padding-left:18px}
 .det li{margin:2px 0}
@@ -68,7 +68,7 @@ button[aria-pressed=true]{background:color-mix(in srgb,var(--co) 11%,var(--bg));
 .bott{display:none}
 .pintro{padding:22px max(4vw,16px) 8px;max-width:1320px;margin:0 auto}
 .pintro h2{font-size:clamp(24px,3vw,32px)}
-.pintro p{margin:8px 0 16px;color:var(--mute);max-width:70ch}
+.pintro p{margin:8px 0 16px;color:var(--mute)}
 .rail{display:flex;gap:0;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x proximity}
 .rs{flex:1 0 110px;position:relative;padding-top:22px;border:0;background:none;border-radius:0;text-align:left;font-size:13px;line-height:1.3;min-height:64px;padding-right:8px;scroll-snap-align:start}
 .rs::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line)}
@@ -82,7 +82,7 @@ button[aria-pressed=true]{background:color-mix(in srgb,var(--co) 11%,var(--bg));
 .pmain{padding:12px max(4vw,16px) 56px;max-width:1320px;margin:0 auto}
 .stg{border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;scroll-margin-top:12px}
 .stg h3{font-size:22px}
-.stg .why{margin:6px 0 14px;max-width:75ch}
+.stg .why{margin:6px 0 14px}
 .sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 26px}
 .todo{background:var(--zone);border-radius:8px;padding:12px 14px}
 .todo label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
@@ -186,7 +186,7 @@ pre.code{background:var(--zone);border-radius:8px;padding:12px 14px;overflow-x:a
 .wsl{display:block;font-weight:500;margin:12px 0 4px}
 textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
 textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
-.scn svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif}
+.scn svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-family:"Golos Text",system-ui,sans-serif}
 .scn .cap{margin:6px auto 0;max-width:620px;font-size:14px;color:var(--mute)}
 .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 22px;margin:0}
 .gl dt{font-weight:600}
@@ -195,20 +195,18 @@ textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
 @media(max-width:600px){.det{grid-template-columns:minmax(0,1fr);padding:12px 10px}.step{padding:14px 12px}.scn{margin-inline:-6px}.layer{grid-template-columns:minmax(0,9.2em) minmax(0,1fr) 12px}.m{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em}}
 
 /* ---- shell: index-tab rail (desktop) / chips + bottom bar (phone) ---- */
-:root{--rail:260px;--cw:1180px;--panel:light-dark(#f4f6fa,#0e1324);--s-learn:light-dark(#1240e0,#7d97ff);--s-ref:light-dark(#0f766e,#3fc1b0);--s-prac:light-dark(#a8520a,#f0a35e);--s-car:light-dark(#6d32d9,#b69cff)}
-[data-sec=learn]{--sc:var(--s-learn)}[data-sec=ref]{--sc:var(--s-ref)}[data-sec=prac]{--sc:var(--s-prac)}[data-sec=car]{--sc:var(--s-car)}
+:root{--rail:260px;--cw:1080px;--pass:360px;--panel:light-dark(#f4f3ef,#211f1d);--sc:var(--ink)}
 body{padding-left:var(--rail)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(max(4vw,16px),calc((100% - var(--cw))/2 + max(4vw,16px)));background:var(--bg);border-bottom:1px solid var(--line)}
 .crumb{margin:0;font-size:14px;color:var(--mute);white-space:nowrap}.crumb b{color:var(--ink);font-weight:600}.crumb span{margin:0 4px;opacity:.6}
 .snav{position:fixed;top:0;bottom:0;left:0;width:var(--rail);overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px 32px;z-index:25}
-.brand{display:block;padding:2px 12px 8px;font:600 20px/1.2 "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;color:var(--ink);text-decoration:none}
-.brand small{display:block;font:400 13px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute);margin-top:3px}
+.brand{display:block;padding:2px 12px 8px;font:600 18px/1.25 "Golos Text",system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.brand small{display:block;font:400 13px/1.4 "Golos Text",system-ui,sans-serif;color:var(--mute);margin-top:3px}
 .brand:focus-visible,.tabs button:focus-visible,.bnav button:focus-visible{outline:3px solid var(--co);outline-offset:-3px}
 .sgrp{margin-top:18px}
-.gh{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:0 12px;font:600 13px/1.3 "IBM Plex Sans",sans-serif;letter-spacing:0;color:var(--mute)}
-.gh::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sc)}
+.gh{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:0 12px;font:600 13px/1.3 "Golos Text",system-ui,sans-serif;letter-spacing:0;color:var(--mute)}
 .tabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:15px;text-align:left;line-height:1.3}
-.tabs button:hover{background:color-mix(in srgb,var(--sc) 9%,transparent)}
+.tabs button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .tabs button[aria-current=page]{background:var(--bg);font-weight:600;box-shadow:inset 3px 0 0 var(--sc),0 0 0 1px var(--line)}
 .tabs .cnt{flex:none;font-size:12px;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
 .tabs .cnt:empty{display:none}
@@ -229,7 +227,8 @@ body{padding-left:0;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .tabs .sgrp{display:none;margin:0;gap:6px}
 body[data-sec=learn] .sgrp[data-sec=learn],body[data-sec=ref] .sgrp[data-sec=ref],body[data-sec=prac] .sgrp[data-sec=prac],body[data-sec=car] .sgrp[data-sec=car]{display:flex}
 .tabs button{width:auto;flex:none;white-space:nowrap;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
-.tabs button[aria-current=page]{background:color-mix(in srgb,var(--sc) 12%,var(--bg));box-shadow:none;border-color:var(--sc)}
+.tabs button[aria-current=page]{background:var(--ink);color:var(--bg);box-shadow:none;border-color:var(--ink)}
+.tabs button[aria-current=page] .cnt{color:inherit;opacity:.75}
 .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:6px 0;border:0;border-radius:0;background:none;font-size:12px;color:var(--mute)}
 .bnav svg{width:22px;height:22px}
@@ -239,10 +238,35 @@ body[data-sec=learn] .sgrp[data-sec=learn],body[data-sec=ref] .sgrp[data-sec=ref
 .side{top:auto;max-height:none}
 .pmain section[id],.step,#top,.rtw{scroll-margin-top:calc(var(--toph,61px) + 72px)}
 }
+
+/* ---- links, passport rail, search ---- */
+a{color:var(--co);text-decoration-thickness:1px;text-underline-offset:3px}
+a:visited{color:var(--co)}
+a:hover{text-decoration-thickness:2px}
+.rtw li a,.xl a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.rtw li a:hover,.xl a:hover{text-decoration-color:var(--ink)}
+.srch input{padding-right:44px}
+.srch input::-webkit-search-cancel-button{display:none}
+#qclr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:6px;background:none;color:var(--mute);font-size:20px;line-height:1;display:grid;place-items:center}
+#qclr[hidden]{display:none}
+#qclr:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#qres{max-height:min(420px,60vh)}
+#qres .more{padding:8px 10px;font-size:13px;color:var(--mute)}
+@media(min-width:1200px){
+#tab-arch{padding-right:var(--pass)}
+#tab-arch .main{grid-template-columns:minmax(0,1fr)}
+#tab-arch .side{position:fixed;top:var(--toph,64px);right:0;bottom:0;align-self:stretch;height:auto;width:var(--pass);max-height:none;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);z-index:10}
+#tab-arch .pass{border:0;border-radius:0}
+#tab-arch .pass h2{font-size:20px;padding:18px 18px 4px}
+#tab-arch .pass .sub{padding:0 18px 12px}
+#tab-arch .layer{padding:7px 18px}
+.top{padding-right:max(max(4vw,16px),calc((100% - var(--cw))/2 + max(4vw,16px)))}
+body:has(#tab-arch:not([hidden])) .top{--x:max(max(4vw,16px),calc((100% - var(--pass) - var(--cw))/2 + max(4vw,16px)));padding-left:var(--x);padding-right:calc(var(--pass) + var(--x))}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Перейти к содержимому</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Поиск по справочнику: N+1, кеш, очередь, RAG…" aria-label="Поиск по справочнику" autocomplete="off"><ul id="qres" hidden></ul></div></header><aside class="snav" aria-label="Навигация по справочнику"><a class="brand" href="#route">Навигатор AI-инженера<small>Справочник, практика, подготовка</small></a><nav class="tabs" aria-label="Разделы"><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Учёба</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторение</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажёр</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Справочник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Инструменты</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM в проде</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Найди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Разборы систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестирование</button><button id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Карьера</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Собеседование</button></div></nav></aside><nav class="bnav" aria-label="Разделы"><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Учёба</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Справочник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Карьера</button></nav><span id="content" tabindex="-1"></span>
+<a class="skip" href="#content">Перейти к содержимому</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Поиск по справочнику: N+1, кеш, очередь, RAG…" aria-label="Поиск по справочнику" autocomplete="off"><button id="qclr" type="button" aria-label="Очистить поиск" hidden>×</button><ul id="qres" hidden></ul></div></header><aside class="snav" aria-label="Навигация по справочнику"><a class="brand" href="#route">Навигатор AI&#8209;инженера<small>Справочник, практика, подготовка</small></a><nav class="tabs" aria-label="Разделы"><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Учёба</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторение</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажёр</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Справочник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Инструменты</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM в проде</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Найди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Разборы систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестирование</button><button id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Карьера</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Собеседование</button></div></nav></aside><nav class="bnav" aria-label="Разделы"><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Учёба</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Справочник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Карьера</button></nav><span id="content" tabindex="-1"></span>
 <div id="tab-cases" role="region" class="tp" aria-labelledby="t-cases" hidden>
 <section class="pintro">
 <h2>Разборы систем в формате собеседования</h2>
@@ -997,8 +1021,10 @@ IX.push({t:"cards",id:"cd-main",n:"Карточки для повторения"
 IX.push({t:"arch",id:"gloss",n:"Словарь терминов",x:el("gloss").textContent});
 IX.forEach(r=>r.lx=r.x.toLowerCase());
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-el("q").addEventListener("input",()=>{const w=el("q").value.toLowerCase().trim().split(/\s+/).filter(Boolean);const r=el("qres");if(!w.length){r.hidden=true;return}const hits=IX.filter(i=>w.every(x=>i.lx.includes(x))).slice(0,12);r.innerHTML=hits.length?hits.map(i=>`<li><button data-go-tab="${i.t}" data-go-id="${i.id}">${esc(i.n)}<small>${TABN[i.t]}</small></button></li>`).join(""):`<li style="padding:10px;color:var(--mute)">Ничего не найдено. Попробуй другое слово.</li>`;r.hidden=false});
-el("q").addEventListener("keydown",e=>{if(e.key==="Escape"){el("qres").hidden=true}});
+const qRun=()=>{const v=el("q").value,w=v.toLowerCase().trim().split(/\s+/).filter(Boolean);const r=el("qres");el("qclr").hidden=!v;if(!w.length){r.hidden=true;return}const all=IX.filter(i=>w.every(x=>i.lx.includes(x))).map(i=>{const n=i.n.toLowerCase();return [w.every(x=>n.includes(x))?0:w.some(x=>n.includes(x))?1:2,i]}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const hits=all.slice(0,8);r.innerHTML=hits.length?hits.map(i=>`<li><button data-go-tab="${i.t}" data-go-id="${i.id}">${esc(i.n)}<small>${TABN[i.t]}</small></button></li>`).join("")+(all.length>8?`<li class="more">Ещё ${all.length-8}. Уточни запрос.</li>`:""):`<li style="padding:10px;color:var(--mute)">Ничего не найдено. Попробуй другое слово.</li>`;r.hidden=false};
+el("q").addEventListener("input",qRun);
+el("qclr").addEventListener("click",()=>{el("q").value="";qRun();el("q").focus()});
+el("q").addEventListener("keydown",e=>{if(e.key==="Escape"){if(el("qres").hidden){el("q").value="";qRun()}el("qres").hidden=true}});
 document.addEventListener("click",e=>{if(!e.target.closest(".srch"))el("qres").hidden=true});
 let dn=new Set();try{dn=new Set(JSON.parse(localStorage.getItem("archnav-done")||"[]"))}catch(e){}
 const cards=()=>Object.keys(TABN).map(t=>[t,[...el("tab-"+t).querySelectorAll("section.step[id],section.stg[id]")]]);
