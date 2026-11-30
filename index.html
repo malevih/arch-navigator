@@ -5,24 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Навигатор архитектурных решений</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
 <style>
 /* VOICE work: engineering reference, dense and exact
    IDEA an engineering datasheet: each layer of the system is a spec line you fill in
    PICTURE live architecture passport: 14 layers with chosen option, fit marks, criteria meters, conflicts
    COLOUR white ground, ink, cobalt title strip and selection, pale cobalt zones; green/amber/red only for fit
-   TYPE Space Grotesk 600 display + Inter text
+   TYPE IBM Plex Sans Condensed 600 display + IBM Plex Sans text
    LAYOUT laptop: decisions left, sticky passport right; phone: passport first, then steps, slim sticky status bar */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#555b6b,#9aa2b8);--line:light-dark(#d9deea,#252c44);--zone:light-dark(#eef2ff,#131a30);--co:light-dark(#1240e0,#6d8bff);--coink:light-dark(#ffffff,#0a0d18);--good:light-dark(#157a46,#4cc38a);--ok:light-dark(#a35a06,#f0a35e);--weak:light-dark(#b42318,#ff7a6b);--teal:light-dark(#0f766e,#45c4b8)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
-.strip{background:var(--co);color:var(--coink);padding:20px max(4vw,16px) 22px}
-.strip h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance;max-width:20ch}
-.strip p{margin:8px 0 0;max-width:62ch;opacity:.92}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.005em;line-height:1.15;margin:0}
 .ctl{padding:16px max(4vw,16px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end}
 .grp{display:flex;flex-direction:column;gap:6px}
 .lbl{font-size:13px;color:var(--mute)}
@@ -30,9 +27,9 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spa
 button{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 13px;cursor:pointer}
 button:hover{border-color:var(--co)}
 button:focus-visible{outline:3px solid var(--co);outline-offset:2px}
-button[aria-pressed=true]{background:var(--co);color:var(--coink);border-color:var(--co)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--co) 11%,var(--bg));color:var(--ink);border-color:var(--co);font-weight:600;box-shadow:inset 0 0 0 1px var(--co)}
 .main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding:22px max(4vw,16px) 48px;max-width:1320px;margin:0 auto}
-.side{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+.side{position:sticky;top:calc(var(--toph,64px) + 12px);align-self:start;max-height:calc(100vh - var(--toph,64px) - 24px);overflow:auto}
 .pass{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .pass h2{font-size:22px;padding:14px 16px 4px}
 .pass .sub{font-size:13px;color:var(--mute);padding:0 16px 10px}
@@ -52,14 +49,14 @@ button[aria-pressed=true]{background:var(--co);color:var(--coink);border-color:v
 .warn{font-size:14px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--ok)}
 .warn.ok{border-left-color:var(--good)}
 .acts{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
-.step{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;scroll-margin-top:12px}
+.step{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;scroll-margin-top:calc(var(--toph,64px) + 16px)}
 .step h3{font-size:20px}
 .step .q{color:var(--mute);margin:4px 0 12px;font-size:15px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{display:flex;align-items:center;gap:8px}
 .opt[aria-pressed=true] .dot{box-shadow:0 0 0 2px var(--coink)}
 .det{margin-top:14px;background:var(--zone);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px}
-.det h4{margin:0;font:600 17px/1.2 "Space Grotesk",Inter,sans-serif;grid-column:1/-1}
+.det h4{margin:0;font:600 17px/1.25 "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;grid-column:1/-1}
 .det .when{grid-column:1/-1;margin:0}
 .det ul{margin:4px 0 0;padding-left:18px}
 .det li{margin:2px 0}
@@ -69,9 +66,6 @@ button[aria-pressed=true]{background:var(--co);color:var(--coink);border-color:v
 .mini span b{color:var(--ink);font-weight:500}
 .hint{font-size:13px;color:var(--mute);margin:0 0 14px}
 .bott{display:none}
-.tabs{display:flex;gap:4px;padding:0 max(4vw,16px);background:var(--co);overflow-x:auto}
-.tabs button{border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--coink);font-weight:500;padding:10px 18px;opacity:.85}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
 .pintro{padding:22px max(4vw,16px) 8px;max-width:1320px;margin:0 auto}
 .pintro h2{font-size:clamp(24px,3vw,32px)}
 .pintro p{margin:8px 0 16px;color:var(--mute);max-width:70ch}
@@ -167,16 +161,15 @@ h4.eng{margin:18px 0 4px;font-size:16px}
 .iq[open] summary{color:var(--co)}
 .xl{margin:12px 0 0;font-size:15px}
 .xl a{color:var(--co)}
-.srch{position:relative;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);max-width:1320px;margin:0 auto}
+.srch{position:relative;flex:1 1 auto;max-width:560px;margin-left:auto}
 .srch input{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .srch input:focus-visible{outline:3px solid var(--co);outline-offset:1px}
-#qres{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:60px;z-index:5;list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0 / .12);max-height:60vh;overflow:auto}
+#qres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0 / .12);max-height:60vh;overflow:auto}
 #qres button{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:8px 10px;min-height:44px}
 #qres button:hover,#qres button:focus-visible{background:var(--zone)}
 #qres small{display:block;color:var(--mute);font-size:13px}
 .donebtn{float:right;font-size:13px;min-height:36px;padding:4px 10px;margin-left:8px}
 .donebtn[aria-pressed=true]{background:var(--good);border-color:var(--good);color:var(--coink)}
-.tabs .cnt{font-size:12px;opacity:.8;margin-left:6px}
 .flash{outline:3px solid var(--co);outline-offset:4px;transition:outline-color 1.5s}
 pre.code.wrap{white-space:pre-wrap}
 pre.code{background:var(--zone);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5;margin:8px 0 14px}
@@ -193,58 +186,85 @@ pre.code{background:var(--zone);border-radius:8px;padding:12px 14px;overflow-x:a
 .wsl{display:block;font-weight:500;margin:12px 0 4px}
 textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
 textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
-.scn svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-family:Inter,system-ui,sans-serif}
+.scn svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif}
 .scn .cap{margin:6px auto 0;max-width:620px;font-size:14px;color:var(--mute)}
 .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 22px;margin:0}
 .gl dt{font-weight:600}
 .gl dd{margin:2px 0 0;color:var(--mute);font-size:15px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;order:-1}.bott{display:flex;position:sticky;bottom:0;background:var(--co);color:var(--coink);padding:10px 16px;font-size:14px;justify-content:space-between;gap:10px;z-index:3}}
 @media(max-width:600px){.det{grid-template-columns:minmax(0,1fr);padding:12px 10px}.step{padding:14px 12px}.scn{margin-inline:-6px}.layer{grid-template-columns:minmax(0,9.2em) minmax(0,1fr) 12px}.m{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em}}
+
+/* ---- shell: index-tab rail (desktop) / chips + bottom bar (phone) ---- */
+:root{--rail:260px;--panel:light-dark(#f4f6fa,#0e1324);--s-learn:light-dark(#1240e0,#7d97ff);--s-ref:light-dark(#0f766e,#3fc1b0);--s-prac:light-dark(#a8520a,#f0a35e);--s-car:light-dark(#6d32d9,#b69cff)}
+[data-sec=learn]{--sc:var(--s-learn)}[data-sec=ref]{--sc:var(--s-ref)}[data-sec=prac]{--sc:var(--s-prac)}[data-sec=car]{--sc:var(--s-car)}
+body{padding-left:var(--rail)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(3vw,20px);background:var(--bg);border-bottom:1px solid var(--line)}
+.crumb{margin:0;font-size:14px;color:var(--mute);white-space:nowrap}.crumb b{color:var(--ink);font-weight:600}.crumb span{margin:0 4px;opacity:.6}
+.snav{position:fixed;top:0;bottom:0;left:0;width:var(--rail);overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px 32px;z-index:25}
+.brand{display:block;padding:2px 12px 8px;font:600 20px/1.2 "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;color:var(--ink);text-decoration:none}
+.brand small{display:block;font:400 13px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute);margin-top:3px}
+.brand:focus-visible,.tabs button:focus-visible,.bnav button:focus-visible{outline:3px solid var(--co);outline-offset:-3px}
+.sgrp{margin-top:18px}
+.gh{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:0 12px;font:600 13px/1.3 "IBM Plex Sans",sans-serif;letter-spacing:0;color:var(--mute)}
+.gh::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sc)}
+.tabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:15px;text-align:left;line-height:1.3}
+.tabs button:hover{background:color-mix(in srgb,var(--sc) 9%,transparent)}
+.tabs button[aria-current=page]{background:var(--bg);font-weight:600;box-shadow:inset 3px 0 0 var(--sc),0 0 0 1px var(--line)}
+.tabs .cnt{flex:none;font-size:12px;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.tabs .cnt:empty{display:none}
+.bnav{display:none}
+.cdw:empty{display:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 14px;border-radius:8px;background:var(--co);color:var(--coink);font-weight:600;text-decoration:none}.skip:focus{top:12px}
+#content{display:block;height:0;outline:0}
+.pmain section[id],.step,#top,.rtw{scroll-margin-top:calc(var(--toph,64px) + 16px)}
+.pintro h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.01em}
+.pintro,.pmain{max-width:1100px;margin-left:0}
+.main{max-width:1320px;margin-left:0}
+@media(max-width:900px){
+body{padding-left:0;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.top{padding:8px 12px}.crumb{display:none}.srch{max-width:none}
+.snav{position:sticky;top:var(--toph,61px);bottom:auto;width:auto;padding:8px 12px;background:var(--bg);border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;z-index:15}
+.snav::-webkit-scrollbar{display:none}
+.brand,.gh{display:none}
+.tabs .sgrp{display:none;margin:0;gap:6px}
+body[data-sec=learn] .sgrp[data-sec=learn],body[data-sec=ref] .sgrp[data-sec=ref],body[data-sec=prac] .sgrp[data-sec=prac],body[data-sec=car] .sgrp[data-sec=car]{display:flex}
+.tabs button{width:auto;flex:none;white-space:nowrap;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.tabs button[aria-current=page]{background:color-mix(in srgb,var(--sc) 12%,var(--bg));box-shadow:none;border-color:var(--sc)}
+.bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:6px 0;border:0;border-radius:0;background:none;font-size:12px;color:var(--mute)}
+.bnav svg{width:22px;height:22px}
+.bnav button[aria-current=true]{color:var(--ink);font-weight:600}
+.bnav button[aria-current=true]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--sc)}
+.bott{bottom:calc(60px + env(safe-area-inset-bottom))!important}
+.side{top:auto;max-height:none}
+.pmain section[id],.step,#top,.rtw{scroll-margin-top:calc(var(--toph,61px) + 72px)}
+}
 </style>
 </head>
 <body>
-<header class="strip">
-<h1>Навигатор архитектурных решений</h1>
-<p>«Архитектура» — 14 развилок system design со схемами и проверкой конфликтов. «Построение проекта» — путь от идеи до первых пользователей. «Типовые задачи» — как решают то, что встречается почти в каждом продукте. «Проблемы и решения» — что делать, когда уже сломалось. Плюс разборы систем, тестирование и подготовка к собеседованию.</p>
-</header>
-<nav class="tabs" role="tablist" aria-label="Разделы">
-<button role="tab" id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button>
-<button role="tab" id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button>
-<button role="tab" id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button>
-<button role="tab" id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button>
-<button role="tab" id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button>
-<button role="tab" id="t-cases" data-tab="cases" aria-controls="tab-cases">Разборы систем</button>
-<button role="tab" id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестирование</button>
-<button role="tab" id="t-interview" data-tab="interview" aria-controls="tab-interview">Собеседование</button>
-<button role="tab" id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажёр</button>
-<button role="tab" id="t-tools" data-tab="tools" aria-controls="tab-tools">Инструменты</button>
-<button role="tab" id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Найди баг</button>
-<button role="tab" id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM в проде</button>
-<button role="tab" id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторение</button>
-</nav>
-<div class="srch"><input id="q" type="search" placeholder="Поиск по справочнику: N+1, кеш, очередь, RAG…" aria-label="Поиск по справочнику" autocomplete="off"><ul id="qres" hidden></ul></div>
-<div id="tab-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<a class="skip" href="#content">Перейти к содержимому</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Поиск по справочнику: N+1, кеш, очередь, RAG…" aria-label="Поиск по справочнику" autocomplete="off"><ul id="qres" hidden></ul></div></header><aside class="snav" aria-label="Навигация по справочнику"><a class="brand" href="#route">Навигатор AI-инженера<small>Справочник, практика, подготовка</small></a><nav class="tabs" aria-label="Разделы"><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Учёба</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторение</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажёр</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Справочник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Инструменты</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM в проде</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Найди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Разборы систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестирование</button><button id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Карьера</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Собеседование</button></div></nav></aside><nav class="bnav" aria-label="Разделы"><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Учёба</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Справочник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Карьера</button></nav><span id="content" tabindex="-1"></span>
+<div id="tab-cases" role="region" class="tp" aria-labelledby="t-cases" hidden>
 <section class="pintro">
 <h2>Разборы систем в формате собеседования</h2>
 <p>Пять систем по одному порядку: требования → цифры → базовая схема → узкие места → итоговая схема → вопросы интервьюера. Попробуй сначала пройти каждый шаг сам, потом сверься.</p>
 </section>
 <div class="pmain" id="cs-list"></div>
 </div>
-<div id="tab-interview" role="tabpanel" aria-labelledby="t-interview" hidden>
+<div id="tab-interview" role="region" class="tp" aria-labelledby="t-interview" hidden>
 <section class="pintro">
 <h2>Подготовка к собеседованию и разговору с клиентом</h2>
 <p>Какие бывают раунды, основы LLM, задачи coding-раунда с подсказками, истории по STAR, рабочий лист для защиты своего проекта и первый разговор с клиентом на Upwork.</p>
 </section>
 <div class="pmain" id="iv-list"></div>
 </div>
-<div id="tab-drill" role="tabpanel" aria-labelledby="t-drill" hidden>
+<div id="tab-drill" role="region" class="tp" aria-labelledby="t-drill" hidden>
 <section class="pintro">
 <h2>Тренажёр собеседования</h2>
 <p>25 вопросов в формате интервью: system design, защита своего проекта, проблемы в продакшене, LLM и RAG, поведенческие. Таймер, чек-лист «что должен был упомянуть» и история попыток.</p>
 </section>
 <div class="pmain"><section class="cdw" id="dr-main"></section><section class="cdw" id="dr-box" aria-live="polite"></section><section class="cdw" id="dr-hist"></section></div>
 </div>
-<div id="tab-route" role="tabpanel" aria-labelledby="t-route" hidden>
+<div id="tab-route" role="region" class="tp" aria-labelledby="t-route" hidden>
 <section class="pintro">
 <h2>Маршрут: декабрь 2026 — апрель 2027</h2>
 <p>20 недель по справочнику: что читать, что сделать руками и как проверить себя. Основы → LLM и RAG → продакшен → портфолио и Upwork → собеседования. Неделю можно сдвигать — важен порядок, а не даты.</p>
@@ -252,56 +272,56 @@ textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
 </section>
 <div class="pmain" id="rt-list"></div>
 </div>
-<div id="tab-tools" role="tabpanel" aria-labelledby="t-tools" hidden>
+<div id="tab-tools" role="region" class="tp" aria-labelledby="t-tools" hidden>
 <section class="pintro">
 <h2>Инструменты и цифры</h2>
 <p>Чем реализовать каждую часть AI-системы: векторный поиск, агенты, разбор документов, запуск моделей, очереди, речь. Что это, когда брать и чем платишь. Плюс цифры для оценок на system design.</p>
 </section>
 <div class="pmain" id="tl-list"></div>
 </div>
-<div id="tab-bugs" role="tabpanel" aria-labelledby="t-bugs" hidden>
+<div id="tab-bugs" role="region" class="tp" aria-labelledby="t-bugs" hidden>
 <section class="pintro">
 <h2>Найди баг: разбор кода как на собеседовании</h2>
 <p>20 коротких кусков кода на Python, SQL, FastAPI и с вызовами LLM. Каждый работает на простом примере и ломается в жизни: под нагрузкой, на больших данных или у злого пользователя. Найди проблему, объясни последствия и предложи исправление.</p>
 </section>
 <div class="pmain" id="bg-list"></div>
 </div>
-<div id="tab-llmops" role="tabpanel" aria-labelledby="t-llmops" hidden>
+<div id="tab-llmops" role="region" class="tp" aria-labelledby="t-llmops" hidden>
 <section class="pintro">
 <h2>LLM в продакшене: деньги, сбои, качество</h2>
 <p>Что меняется, когда прототип с вызовом модели становится продуктом: из чего складывается счёт, как работают кеши, что делать при сбое провайдера, как следить за качеством и защищаться. Именно за это платят заказчики, у которых «демо работало, а в проде нет».</p>
 </section>
 <div class="pmain" id="lo-list"></div>
 </div>
-<div id="tab-cards" role="tabpanel" aria-labelledby="t-cards" hidden>
+<div id="tab-cards" role="region" class="tp" aria-labelledby="t-cards" hidden>
 <section class="pintro">
 <h2>Карточки для повторения</h2>
 <p>Вопросы и ответы из всего справочника: термины, основы LLM, вопросы интервью, проблемы, баги и LLM в продакшене. Помогают закрепить пройденное за 10–15 минут в день.</p>
 </section>
 <div class="pmain"><section class="cdw" id="cd-main"></section><section class="cdw" id="cd-how"></section></div>
 </div>
-<div id="tab-tests" role="tabpanel" aria-labelledby="t-tests" hidden>
+<div id="tab-tests" role="region" class="tp" aria-labelledby="t-tests" hidden>
 <section class="pintro">
 <h2>Тестирование: что, как и зачем</h2>
 <p>Виды тестов, как устроен pytest, когда подменять зависимости и как тесты защищают продакшен. Это главный способ проверять код, написанный с помощью AI.</p>
 </section>
 <div class="pmain" id="tt-list"></div>
 </div>
-<div id="tab-fixes" role="tabpanel" aria-labelledby="t-fixes" hidden>
+<div id="tab-fixes" role="region" class="tp" aria-labelledby="t-fixes" hidden>
 <section class="pintro">
 <h2>Когда уже сломалось или тормозит</h2>
 <p>Справочник с ответами к задачнику: 19 частых проблем в базе данных, приложении, безопасности и AI-системах. У каждой — симптом, две схемы «как сломано» и «как починено», как найти причину, как чинить и как не допустить снова.</p>
 </section>
 <div class="pmain" id="fx-list"></div>
 </div>
-<div id="tab-patterns" role="tabpanel" aria-labelledby="t-patterns" hidden>
+<div id="tab-patterns" role="region" class="tp" aria-labelledby="t-patterns" hidden>
 <section class="pintro">
 <h2>Задачи, которые встречаются почти в каждом продукте</h2>
 <p>Долгие операции, уведомления, файлы, поиск, права, конфликты правок. У каждой задачи несколько решений: что видит пользователь, как это устроено, когда брать и чем платишь. Людей чаще волнует, насколько удобно, а не какой там бэкенд, — поэтому у каждой задачи есть советы по удобству.</p>
 </section>
 <div class="pmain" id="pt-list"></div>
 </div>
-<div id="tab-project" role="tabpanel" aria-labelledby="t-project" hidden>
+<div id="tab-project" role="region" class="tp" aria-labelledby="t-project" hidden>
 <section class="pintro">
 <h2>Как проект проходит путь от идеи до пользователей</h2>
 <p>11 этапов. На каждом — что сделать, какие вопросы себе задать, что должно получиться на выходе, инструменты и частые ошибки. Галочки сохраняются в этом браузере.</p>
@@ -310,14 +330,15 @@ textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
 </section>
 <div class="pmain" id="stages"></div>
 </div>
-<div id="tab-arch" role="tabpanel" aria-labelledby="t-arch">
+<div id="tab-arch" role="region" class="tp" aria-labelledby="t-arch">
+<section class="pintro"><h2>Архитектура: 14 развилок system design</h2><p>По каждой развилке — варианты, плюсы и минусы, с чем сочетается и схема. Выбери приоритет проекта, и цветные точки покажут, что ему подходит. Справа собирается паспорт архитектуры с проверкой конфликтов.</p></section>
 <section class="ctl" aria-label="Настройки">
 <div class="grp"><span class="lbl" id="pl">Что важнее всего в этом проекте</span><div class="row" id="prio" role="group" aria-labelledby="pl"></div></div>
 <div class="grp"><span class="lbl" id="prl">Готовые наборы</span><div class="row" id="presets" role="group" aria-labelledby="prl"></div></div>
 </section>
 <div class="main">
 <div id="steps"><p class="hint">Цветная точка у варианта — насколько он подходит под выбранный приоритет: зелёная — хорошо, жёлтая — нормально, красная — слабо. Повторный клик снимает выбор.</p></div>
-<aside class="side" aria-label="Паспорт архитектуры">
+<aside class="side" id="top" aria-label="Паспорт архитектуры">
 <div class="pass">
 <h2>Паспорт архитектуры</h2>
 <div class="sub" id="cnt"></div>
@@ -915,7 +936,7 @@ const DRQ=[{"c": "sd", "q": "Спроектируй сервис проверк�
 const DRK="archnav-mock";let drS={};try{drS=JSON.parse(localStorage.getItem(DRK)||"{}")||{}}catch(e){}
 drS.c=drS.c||Object.keys(DRC);drS.h=drS.h||[];
 const drSave=()=>{try{localStorage.setItem(DRK,JSON.stringify(drS))}catch(e){}};
-const drGo=g=>{if(!g)return null;const id=[g,"s-"+g,"z-"+g,"f-"+g,"c-"+g,"t-"+g].find(x=>el(x)&&el(x).closest("[role=tabpanel]"));if(!id)return null;return [el(id).closest("[role=tabpanel]").id.slice(4),id]};
+const drGo=g=>{if(!g)return null;const id=[g,"s-"+g,"z-"+g,"f-"+g,"c-"+g,"t-"+g].find(x=>el(x)&&el(x).closest(".tp"));if(!id)return null;return [el(id).closest(".tp").id.slice(4),id]};
 let drRun=null,drTim=null;
 const drShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const drPick=n=>{const by={};drShuf(DRQ.filter(q=>drS.c.includes(q.c))).forEach(q=>(by[q.c]=by[q.c]||[]).push(q));const ks=drShuf(Object.keys(by)),out=[];while(out.length<n&&ks.some(k=>by[k].length))ks.forEach(k=>{if(out.length<n&&by[k].length)out.push(by[k].shift())});return out};
@@ -926,7 +947,7 @@ const drCheck=()=>{drStop();const r=drRun,q=r.qs[r.i],g=drGo(q.go);el("dr-box").
 const drNext=()=>{const r=drRun,q=r.qs[r.i],cb=[...el("dr-box").querySelectorAll("[data-drk]")];r.res.push({q,got:cb.filter(c=>c.checked).length,miss:cb.filter(c=>!c.checked).map(c=>q.k[+c.dataset.drk])});r.i++;if(r.i<r.qs.length){drAsk();return}const got=r.res.reduce((s,x)=>s+x.got,0),all=r.res.reduce((s,x)=>s+x.q.k.length,0),pct=Math.round(got/all*100);drS.h.unshift({d:new Date().toLocaleDateString("ru-RU"),n:r.qs.length,p:pct,c:[...new Set(r.qs.map(q=>DRC[q.c][0]))].join(", ")});drS.h=drS.h.slice(0,15);drSave();drHist();el("dr-box").innerHTML=`<p class="cdn">Итог</p><div class="cdf"><b>${pct}% пунктов упомянуто</b><span class="mut">${got} из ${all}. ${pct>=80?"Хороший уровень — переходи к более сложным вопросам.":pct>=50?"Основа есть, добери пропущенное ниже.":"Пройди разделы по ссылкам и повтори через пару дней."}</span></div>${r.res.map(x=>{const g=drGo(x.q.go);return `<div class="drres"><p><b>${Math.round(x.got/x.q.k.length*100)}%</b> — ${x.q.q}</p>${x.miss.length?`<ul>${x.miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:"<p class=\"mut\">Всё упомянуто.</p>"}${g?`<p class="xl"><a href="#${g[0]}" data-go-tab="${g[0]}" data-go-id="${g[1]}">Почитать в справочнике</a></p>`:""}</div>`}).join("")}<div class="cdbtn"><button data-drm="5" class="cdmain">Ещё мини-собес</button><button data-drm="1">Один вопрос</button></div>`};
 const drHist=()=>{el("dr-hist").innerHTML=drS.h.length?`<h3>Последние попытки</h3><div class="tw"><table class="rt"><thead><tr><th>Дата</th><th>Вопросов</th><th>Результат</th><th>Темы</th></tr></thead><tbody>${drS.h.map(h=>`<tr><td data-l="Дата">${h.d}</td><td data-l="Вопросов">${h.n}</td><td data-l="Результат">${h.p}%</td><td data-l="Темы">${h.c}</td></tr>`).join("")}</tbody></table></div>`:""};
 const drStart=n=>{const qs=drPick(n);if(!qs.length){el("dr-box").innerHTML=`<div class="cdf"><b>Выбери хотя бы одну тему.</b></div>`;return}drRun={qs,i:0,res:[]};drAsk();el("dr-box").scrollIntoView({behavior:"smooth",block:"start"})};
-el("dr-main").innerHTML=`<h3>Тренажёр собеседования</h3><p class="q">Вопрос → отвечаешь вслух под таймер → честно отмечаешь, что успел упомянуть. Лучше всего записывать себя на диктофон и потом переслушивать.</p><span class="k lbl">Темы</span><div class="opts" role="group" aria-label="Темы">${Object.entries(DRC).map(([k,[n,m]])=>`<button class="opt" data-drc="${k}" aria-pressed="${drS.c.includes(k)}">${n} · ${m} мин</button>`).join("")}</div><span class="k lbl" style="display:block;margin-top:18px">Режим</span><div class="cdbtn" style="margin-top:6px"><button data-drm="5" class="cdmain">Мини-собес: 5 вопросов</button><button data-drm="1">Один вопрос</button></div>`;
+el("dr-main").innerHTML=`<p class="q" style="margin-top:0">Вопрос → отвечаешь вслух под таймер → честно отмечаешь, что успел упомянуть. Лучше всего записывать себя на диктофон и потом переслушивать.</p><span class="k lbl">Темы</span><div class="opts" role="group" aria-label="Темы">${Object.entries(DRC).map(([k,[n,m]])=>`<button class="opt" data-drc="${k}" aria-pressed="${drS.c.includes(k)}">${n} · ${m} мин</button>`).join("")}</div><span class="k lbl" style="display:block;margin-top:18px">Режим</span><div class="cdbtn" style="margin-top:6px"><button data-drm="5" class="cdmain">Мини-собес: 5 вопросов</button><button data-drm="1">Один вопрос</button></div>`;
 el("dr-box").innerHTML=`<div class="cdf"><b>Выбери темы и режим.</b><span class="mut">Мини-собес смешивает темы, как на настоящем интервью. В базе ${DRQ.length} вопросов.</span></div>`;
 drHist();
 el("tab-drill").addEventListener("click",e=>{const c=e.target.closest("[data-drc]");if(c){const v=c.dataset.drc;drS.c=drS.c.includes(v)?drS.c.filter(x=>x!==v):[...drS.c,v];c.setAttribute("aria-pressed",drS.c.includes(v));drSave();return}const m=e.target.closest("[data-drm]");if(m){drStart(+m.dataset.drm);return}if(e.target.closest("#dr-pause")){drRun.paused=!drRun.paused;e.target.closest("#dr-pause").textContent=drRun.paused?"Продолжить":"Пауза";return}if(e.target.closest("#dr-done")){drCheck();return}if(e.target.closest("#dr-next"))drNext()});
@@ -948,16 +969,19 @@ const TABN0={arch:"Архитектура",route:"Маршрут",project:"По�
 let rtS={};try{rtS=JSON.parse(localStorage.getItem("archnav-route")||"{}")||{}}catch(e){}
 const RT0=new Date(2026,10,30),RTD=7*864e5;
 const rtWeek=()=>Math.floor((Date.now()-RT0)/RTD);
-const rtLbl=id=>{const s=el(id);if(!s)return null;const h=s.querySelector("h3,h2");return [s.closest("[role=tabpanel]").id.slice(4),(h?h.textContent:id).replace("Изучено","").trim()]};
+const rtLbl=id=>{const s=el(id);if(!s)return null;const h=s.querySelector("h3,h2");return [s.closest(".tp").id.slice(4),(h?h.textContent:id).replace("Изучено","").trim()]};
 const rtFmt=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"});
 {let lg="";el("rt-list").innerHTML=RT.map((w,i)=>{const a=new Date(+RT0+i*RTD),b=new Date(+a+6*864e5),h=w.g!==lg?`<h2 class="fxsec">${w.g}</h2>`:"";lg=w.g;return h+`<section class="cdw rtw" id="w-${i+1}"><h3>Неделя ${i+1} · ${w.n}</h3><p class="cdn">${rtFmt(a)} — ${rtFmt(b)}</p><div class="sg"><div><span class="k lbl">Прочитать</span><ul>${w.r.map(id=>{const l=rtLbl(id);return l?`<li><a href="#${l[0]}" data-go-tab="${l[0]}" data-go-id="${id}">${l[1]}</a> <span class="mut">· ${TABN0[l[0]]||""}</span></li>`:""}).join("")}</ul></div><div><span class="k lbl">Сделать</span><p>${w.d}</p><span class="k lbl">Проверить себя</span><p>${w.c}</p></div></div><label class="rtok"><input type="checkbox" data-rt="${i}"${rtS[i]?" checked":""}> Неделя пройдена</label></section>`}).join("")}
 const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("rt-fill").style.width=(n/RT.length*100)+"%";el("rt-txt").textContent=`Пройдено недель: ${n} из ${RT.length}.`+(cw>=0&&cw<RT.length?` Сейчас по плану — неделя ${cw+1}: ${RT[cw].n}.`:cw<0?" План начинается 30 ноября.":" План завершён по датам.");document.querySelectorAll(".rtw").forEach((s,i)=>{s.classList.toggle("now",i===cw);s.classList.toggle("ok",!!rtS[i])});const cn=el("t-route").querySelector(".cnt");if(cn)cn.textContent=`${n}/${RT.length}`};
 el("rt-list").addEventListener("change",e=>{const c=e.target.closest("[data-rt]");if(!c)return;rtS[c.dataset.rt]=c.checked;try{localStorage.setItem("archnav-route",JSON.stringify(rtS))}catch(err){}rtProg()});
 el("rt-now").addEventListener("click",()=>{const cw=Math.max(0,Math.min(RT.length-1,rtWeek()));el("w-"+(cw+1)).scrollIntoView({behavior:"smooth",block:"start"})});
 rtProg();
-const show=t=>{["arch","route","project","patterns","fixes","cases","tests","interview","drill","tools","bugs","llmops","cards"].forEach(x=>{el("tab-"+x).hidden=x!==t;el("t-"+x).setAttribute("aria-selected",x===t)});el("bott").style.display=t==="arch"?"":"none";if(t==="cards")cdStart()};
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab)});
-const tabOf=()=>["#route","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards"].includes(location.hash)?location.hash.slice(1):"arch";
+const SECOF={route:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={learn:"Учёба",ref:"Справочник",prac:"Практика",car:"Карьера"},lastIn={};
+const show=t=>{const sec=SECOF[t];Object.keys(SECOF).forEach(x=>{el("tab-"+x).hidden=x!==t;const b=el("t-"+x);if(x===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});lastIn[sec]=t;document.body.dataset.sec=sec;document.querySelectorAll(".bnav [data-sec]").forEach(b=>b.setAttribute("aria-current",b.dataset.sec===sec));el("crumb").innerHTML=`${SECN[sec]} <span aria-hidden="true">/</span> <b>${el("t-"+t).firstChild.textContent}</b>`;document.title=`${el("t-"+t).firstChild.textContent} — Навигатор AI-инженера`;el("bott").style.display=t==="arch"?"":"none";const cb=el("t-"+t),r=cb.closest(".snav");if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=cb.offsetLeft-16;if(t==="cards")cdStart()};
+document.querySelector(".bnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const t=lastIn[b.dataset.sec]||Object.keys(SECOF).find(k=>SECOF[k]===b.dataset.sec);history.replaceState(null,"","#"+t);show(t);window.scrollTo(0,0)});
+const setTop=()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px");setTop();window.addEventListener("resize",setTop);
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,0)});
+const tabOf=()=>["#arch","#route","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards"].includes(location.hash)?location.hash.slice(1):"route";
 window.addEventListener("hashchange",()=>show(tabOf()));
 show(tabOf());
 const TABN={arch:"Архитектура",route:"Маршрут",project:"Построение проекта",patterns:"Типовые задачи",fixes:"Проблемы и решения",cases:"Разборы систем",tests:"Тестирование",interview:"Собеседование",drill:"Тренажёр",tools:"Инструменты",bugs:"Найди баг",llmops:"LLM в проде",cards:"Повторение"};
