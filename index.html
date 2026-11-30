@@ -195,10 +195,10 @@ textarea:focus-visible{outline:3px solid var(--co);outline-offset:1px}
 @media(max-width:600px){.det{grid-template-columns:minmax(0,1fr);padding:12px 10px}.step{padding:14px 12px}.scn{margin-inline:-6px}.layer{grid-template-columns:minmax(0,9.2em) minmax(0,1fr) 12px}.m{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em}}
 
 /* ---- shell: index-tab rail (desktop) / chips + bottom bar (phone) ---- */
-:root{--rail:260px;--panel:light-dark(#f4f6fa,#0e1324);--s-learn:light-dark(#1240e0,#7d97ff);--s-ref:light-dark(#0f766e,#3fc1b0);--s-prac:light-dark(#a8520a,#f0a35e);--s-car:light-dark(#6d32d9,#b69cff)}
+:root{--rail:260px;--cw:1180px;--panel:light-dark(#f4f6fa,#0e1324);--s-learn:light-dark(#1240e0,#7d97ff);--s-ref:light-dark(#0f766e,#3fc1b0);--s-prac:light-dark(#a8520a,#f0a35e);--s-car:light-dark(#6d32d9,#b69cff)}
 [data-sec=learn]{--sc:var(--s-learn)}[data-sec=ref]{--sc:var(--s-ref)}[data-sec=prac]{--sc:var(--s-prac)}[data-sec=car]{--sc:var(--s-car)}
 body{padding-left:var(--rail)}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(3vw,20px);background:var(--bg);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(max(4vw,16px),calc((100% - var(--cw))/2 + max(4vw,16px)));background:var(--bg);border-bottom:1px solid var(--line)}
 .crumb{margin:0;font-size:14px;color:var(--mute);white-space:nowrap}.crumb b{color:var(--ink);font-weight:600}.crumb span{margin:0 4px;opacity:.6}
 .snav{position:fixed;top:0;bottom:0;left:0;width:var(--rail);overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px 32px;z-index:25}
 .brand{display:block;padding:2px 12px 8px;font:600 20px/1.2 "IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;color:var(--ink);text-decoration:none}
@@ -218,8 +218,8 @@ body{padding-left:var(--rail)}
 #content{display:block;height:0;outline:0}
 .pmain section[id],.step,#top,.rtw{scroll-margin-top:calc(var(--toph,64px) + 16px)}
 .pintro h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.01em}
-.pintro,.pmain{max-width:1100px;margin-left:0}
-.main{max-width:1320px;margin-left:0}
+.pintro,.pmain,.ctl,.main{max-width:var(--cw);margin-inline:auto}
+.ctl{border-bottom:0;box-shadow:0 1px 0 var(--line)}
 @media(max-width:900px){
 body{padding-left:0;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .top{padding:8px 12px}.crumb{display:none}.srch{max-width:none}
