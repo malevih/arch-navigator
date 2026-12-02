@@ -6,7 +6,7 @@
 <script>try{const t=localStorage.getItem("archnav-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Навигатор архитектурных решений</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* VOICE work: engineering reference, dense and exact
    IDEA an engineering datasheet: each layer of the system is a spec line you fill in
@@ -374,6 +374,32 @@ details summary::marker{color:var(--mute)}
 .gtrap{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--panel)}
 .gtrap .lbl{display:block;margin-bottom:2px}
 section.gof[hidden]{display:none}
+
+/* ===== theme: Kelp forest, fluted glass ===== */
+:root{--bg:light-dark(#f3edd3,#08130f);--panel:light-dark(#ebe3c2,#0d1d18);--zone:light-dark(#e6ddb6,#11261f);--ink:light-dark(#08130f,#e9e1bd);--mute:light-dark(#4b5e47,#a3aa86);--line:light-dark(#d5c999,#1f3830);--co:light-dark(#15332f,#d9cd92);--coink:light-dark(#f3edd3,#08130f);--good:light-dark(#2f6b3e,#9ccf9f);--ok:light-dark(#86560e,#e3b46a);--weak:light-dark(#a23b2c,#ec907f);--teal:light-dark(#15332f,#d9cd92);--mono:"IBM Plex Mono",ui-monospace,monospace;
+--kelp:linear-gradient(180deg,#08130f 0%,#15332f 45%,#2c4a3e 100%);--ribs:linear-gradient(90deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,0) 32%,rgba(0,0,0,0) 60%,rgba(0,0,0,.24) 100%)}
+a{color:var(--co)}a:visited{color:var(--co)}
+.k.lbl,.lbl,.gh,#crumb,.cnt,.gtag,.dkind,.dterms .lbl,#dict-cnt,.mut.gen{font-family:var(--mono);letter-spacing:0}
+.k.lbl{font-size:12px;text-transform:none}
+h2,h3{letter-spacing:-.015em}
+.pintro h2{font-weight:400;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em}
+/* fluted glass hero on every page */
+.pintro{position:relative;margin-top:18px;margin-bottom:8px;width:calc(100% - 2*max(4vw,16px));max-width:calc(var(--cw) - 2*max(4vw,16px));box-sizing:border-box;padding:26px 28px 22px;border-radius:14px;background:var(--ribs),linear-gradient(105deg,#08130f 0%,#15332f 48%,#3d5546 88%,#51664d 100%);background-size:14px 100%,100% 100%;color:#e9e1bd;
+--bg:#0d1d18;--panel:#11261f;--zone:#163029;--ink:#e9e1bd;--mute:#b3b892;--line:rgba(227,215,164,.22);--co:#e3d7a4;--coink:#08130f}
+.pintro p,.pintro .mut{color:#cfd0ab}
+.pintro a{color:#e3d7a4}
+.pintro input{background:rgba(8,19,15,.55);color:#e9e1bd;border-color:rgba(227,215,164,.28)}
+.pintro input::placeholder{color:#9ea387}
+@media(min-width:901px){
+.snav{background:var(--ribs),var(--kelp);background-size:14px 100%,100% 100%;border-right:0;
+--ink:#e9e1bd;--mute:#a9b08a;--line:rgba(227,215,164,.16);--bg:rgba(227,215,164,.10);--co:#e3d7a4}
+.snav .brand{font-weight:400;font-size:21px;letter-spacing:-.02em;color:#e9e1bd}
+.snav .brand small{font-family:var(--mono);font-size:11px;color:#a9b08a}
+.tabs button:hover{background:rgba(227,215,164,.07)}
+.tabs button[aria-current=page]{background:rgba(227,215,164,.12);box-shadow:inset 2px 0 0 #e3d7a4}
+.snav .cnt{color:#a9b08a}
+}
+header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
 </style>
 </head>
 <body>
