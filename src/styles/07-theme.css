@@ -7,7 +7,7 @@ a{color:var(--co)}a:visited{color:var(--co)}
 h2,h3{letter-spacing:-.015em}
 .pintro h2{font-weight:400;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em}
 /* fluted glass hero on every page */
-.pintro{position:relative;margin-top:18px;margin-bottom:8px;width:calc(100% - 2*max(4vw,16px));max-width:calc(var(--cw) - 2*max(4vw,16px));box-sizing:border-box;padding:26px 28px 22px;border-radius:14px;background:var(--ribs),linear-gradient(105deg,#08130f 0%,#15332f 48%,#3d5546 88%,#51664d 100%);background-size:14px 100%,100% 100%;color:#e9e1bd;
+.pintro{position:relative;margin-top:18px;margin-bottom:8px;width:calc(100% - 2*clamp(16px,2.5vw,40px));max-width:calc(var(--cw) - 2*clamp(16px,2.5vw,40px));box-sizing:border-box;padding:26px 28px 22px;border-radius:14px;background:var(--ribs),linear-gradient(105deg,#08130f 0%,#15332f 48%,#3d5546 88%,#51664d 100%);background-size:14px 100%,100% 100%;color:#e9e1bd;
 --bg:#0d1d18;--panel:#11261f;--zone:#163029;--ink:#e9e1bd;--mute:#b3b892;--line:rgba(227,215,164,.22);--co:#e3d7a4;--coink:#08130f}
 .pintro p,.pintro .mut{color:#cfd0ab}
 .pintro a{color:#e3d7a4}

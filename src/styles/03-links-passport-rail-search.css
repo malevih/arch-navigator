@@ -19,6 +19,6 @@ a:hover{text-decoration-thickness:2px}
 #tab-arch .pass h2{font-size:20px;padding:18px 18px 4px}
 #tab-arch .pass .sub{padding:0 18px 12px}
 #tab-arch .layer{padding:7px 18px}
-.top{padding-right:max(max(4vw,16px),calc((100% - var(--cw))/2 + max(4vw,16px)))}
-body:has(#tab-arch:not([hidden])) .top{--x:max(max(4vw,16px),calc((100% - var(--pass) - var(--cw))/2 + max(4vw,16px)));padding-left:var(--x);padding-right:calc(var(--pass) + var(--x))}
+.top{padding-right:max(clamp(16px,2.5vw,40px),calc((100% - var(--cw))/2 + clamp(16px,2.5vw,40px)))}
+body:has(#tab-arch:not([hidden])) .top{--x:max(clamp(16px,2.5vw,40px),calc((100% - var(--pass) - var(--cw))/2 + clamp(16px,2.5vw,40px)));padding-left:var(--x);padding-right:calc(var(--pass) + var(--x))}
 }
