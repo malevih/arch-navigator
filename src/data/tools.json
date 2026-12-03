@@ -51,7 +51,7 @@
     "https://dev.to/_6638a39c349d7e9c85ee20/vector-database-comparison-2026-pinecone-vs-weaviate-vs-qdrant-vs-milvus-vs-pgvector-2b0o"
    ]
   ],
-  "tip": "Для старта и для ProCheck-подобных систем почти всегда pgvector: одна база, фильтр по клиенту обычным WHERE. Переезд — когда упрёшься в цифры, а не заранее."
+  "tip": "Для старта и для систем вроде DocCheck почти всегда pgvector: одна база, фильтр по клиенту обычным WHERE. Переезд — когда упрёшься в цифры, а не заранее."
  },
  {
   "id": "agents",
