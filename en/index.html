@@ -410,10 +410,91 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 .langs a[aria-current]{color:var(--coink);background:var(--co)}
 @media(max-width:900px){.langs a{min-width:30px;min-height:36px;padding:0 4px}}
 
+.thome{margin:0 0 10px}
+.hm-lead{max-width:62ch;font-size:clamp(16px,1.5vw,19px);line-height:1.55}
+.hm-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hm-btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-weight:500}
+.hm-btn:visited{color:inherit}
+.hm-btn.hm-main{background:#e9e1bd;color:#08130f;border-color:#e9e1bd}
+.hm-btn:focus-visible{outline:2px solid #e9e1bd;outline-offset:3px}
+.hm{max-width:1100px}
+.hm-blk{margin:8px 0 34px}
+.hm-blk h3{font-size:clamp(20px,2vw,24px);margin:0 0 10px}
+.hm-blk>.mut{margin:0 0 16px;max-width:70ch}
+.hm-who,.hm-facts{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:78ch}
+.hm-who li,.hm-facts li{padding-left:18px;position:relative;line-height:1.5}
+.hm-who li::before,.hm-facts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--co)}
+.hm-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hm-part{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-top:4px solid var(--hc);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--bg)}
+.hm-part:visited{color:var(--ink)}
+.hm-part:hover{background:var(--zone)}
+.hm-part b{font-size:18px}
+.hm-part small{color:var(--mute);font-size:13px;line-height:1.45;margin-top:auto;padding-top:6px}
+.hm-links{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hm-links p{margin:0;padding:12px 14px;background:var(--zone);border-radius:10px;line-height:1.5;font-size:15px}
+.hm-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hm-goals a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.hm-goals a:visited{color:var(--ink)}
+.hm-goals a:hover{background:var(--zone)}
+.hm-goals span{color:var(--mute);font-size:14px}
+.hm-goals b{font-size:17px}
+.hm-goals b::after{content:" →"}
+@media(max-width:1100px){.hm-map{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-links,.hm-goals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.thome{display:none}body[data-sec=home] .snav{display:none}.bnav{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:520px){.hm-map{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Search the reference: N+1, cache, queue, RAG…" aria-label="Search the reference" autocomplete="off"><button id="qclr" type="button" aria-label="Clear search" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Language"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Reference navigation"><a class="brand" href="#route">AI&#8209;Engineer Navigator<small>Reference, practice, prep</small></a><nav class="tabs" aria-label="Sections"><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Learn</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Roadmap</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Glossary</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Review</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Drill</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Reference</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Architecture</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Common tasks</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Problems & fixes</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Tools</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM in production</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI engineering</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Code patterns</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Practice</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Find the bug</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">System walkthroughs</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Testing</button><button id="t-project" data-tab="project" aria-controls="tab-project">Building a product</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Career</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Interview</button></div></nav></aside><nav class="bnav" aria-label="Sections"><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Learn</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Reference</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Practice</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Career</button></nav><span id="content" tabindex="-1"></span>
+<a class="skip" href="#content">Skip to content</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Search the reference: N+1, cache, queue, RAG…" aria-label="Search the reference" autocomplete="off"><button id="qclr" type="button" aria-label="Clear search" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Language"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Reference navigation"><a class="brand" href="#home">AI&#8209;Engineer Navigator<small>Reference, practice, prep</small></a><nav class="tabs" aria-label="Sections"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Home</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Learn</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Roadmap</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Glossary</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Review</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Drill</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Reference</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Architecture</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Common tasks</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Problems & fixes</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Tools</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM in production</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI engineering</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Code patterns</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Practice</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Find the bug</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">System walkthroughs</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Testing</button><button id="t-project" data-tab="project" aria-controls="tab-project">Building a product</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Career</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Interview</button></div></nav></aside><nav class="bnav" aria-label="Sections"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Learn</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Reference</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Practice</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Career</button></nav><span id="content" tabindex="-1"></span>
+<div id="tab-home" role="region" class="tp" aria-labelledby="t-home" hidden>
+<section class="pintro hm-hero">
+<h2>AI Engineer Navigator</h2>
+<p class="hm-lead">A free reference for developers who want to build systems on large language models (LLMs). How such systems work, which decisions go into them and why — and how to explain all that in an interview.</p>
+<div class="hm-acts"><a class="hm-btn hm-main" id="hm-go" href="#route">Start with week 1</a><a class="hm-btn" href="#dict">Open the glossary</a></div>
+</section>
+<div class="pmain hm">
+<section class="hm-blk"><h3>Who it’s for</h3>
+<ul class="hm-who">
+<li><b>Backend developer</b>, who knows the basics of Python and databases and wants to move into AI engineering.</li>
+<li><b>Candidate</b> preparing for a system design, LLM or coding interview.</li>
+<li><b>Founder of an LLM product</b>, choosing how to build it.</li>
+</ul>
+</section>
+<section class="hm-blk"><h3>How the site works</h3>
+<p class="mut">Four parts. Follow the roadmap week by week, or jump straight to the one you need right now.</p>
+<div class="hm-map">
+<a class="hm-part" href="#route" style="--hc:var(--good)"><b>Learn</b><span>Learning and checking yourself</span><small>Roadmap · Glossary · Review · Drill</small></a>
+<a class="hm-part" href="#arch" style="--hc:var(--co)"><b>Reference</b><span>Looking for a solution to a specific problem</span><small>Architecture · Common tasks · Problems & fixes · Tools · LLM in production · AI engineering · Code patterns</small></a>
+<a class="hm-part" href="#bugs" style="--hc:var(--ok)"><b>Practice</b><span>Trying things hands-on</span><small>Find the bug · System walkthroughs · Testing · Building a product</small></a>
+<a class="hm-part" href="#interview" style="--hc:var(--weak)"><b>Career</b><span>Preparing for interviews</span><small>Interview</small></a>
+</div>
+<div class="hm-links">
+<p><b>Roadmap</b> ties everything into a 20-week plan: each week says what to read in the reference, what to build and how to check yourself.</p>
+<p><b>Glossary</b> is the site’s shared language: every term shows which sections it appears in, and you can jump there.</p>
+<p><b>Review and Drill</b> reinforce what you’ve read: cards bring back what you forget, and the drill asks questions like a real interview.</p>
+</div>
+</section>
+<section class="hm-blk"><h3>Where to start</h3>
+<div class="hm-goals">
+<a href="#route"><span>I want to learn step by step</span><b>Roadmap</b></a>
+<a href="#dict"><span>Came across an unfamiliar word</span><b>Glossary</b></a>
+<a href="#arch"><span>Designing a system</span><b>Architecture</b></a>
+<a href="#fixes"><span>Something broke or is slow</span><b>Problems & fixes</b></a>
+<a href="#drill"><span>I want to test myself</span><b>Drill</b></a>
+<a href="#interview"><span>Interview coming up</span><b>Interview</b></a>
+</div>
+</section>
+<section class="hm-blk"><h3>Good to know</h3>
+<ul class="hm-facts">
+<li><b>No sign-up.</b> Your progress — finished weeks, cards, drill answers — is stored in your browser. You can move it to another device with a file on the “Review” tab.</li>
+<li><b>Search in the header</b> searches the whole site at once: terms, problems, questions.</li>
+<li><b>Three languages</b> — Russian, English and Ukrainian. Switching keeps the open section.</li>
+<li><b>Works offline.</b> The whole site is one page: save it and open it offline.</li>
+</ul>
+</section>
+</div>
+</div>
 <div id="tab-cases" role="region" class="tp" aria-labelledby="t-cases" hidden>
 <section class="pintro">
 <h2>System walkthroughs, interview style</h2>
@@ -1243,17 +1324,18 @@ let rtS={};try{rtS=JSON.parse(localStorage.getItem("archnav-route")||"{}")||{}}c
 const rtWeek=()=>{const i=RT.findIndex((_,k)=>!rtS[k]);return i<0?RT.length:i};
 const rtLbl=id=>{const s=el(id);if(!s)return null;const h=s.querySelector("h3,h2");return [s.closest(".tp").id.slice(4),(h?h.textContent:id).replace("Learned","").trim()]};
 {let lg="";el("rt-list").innerHTML=RT.map((w,i)=>{const h=w.g!==lg?`<h2 class="fxsec">${w.g}</h2>`:"";lg=w.g;return h+`<section class="cdw rtw" id="w-${i+1}"><h3>Week ${i+1} · ${w.n}</h3><div class="sg"><div><span class="k lbl">Read</span><ul>${w.r.map(id=>{const l=rtLbl(id);return l?`<li><a href="#${l[0]}" data-go-tab="${l[0]}" data-go-id="${id}">${l[1]}</a> <span class="mut">· ${TABN0[l[0]]||""}</span></li>`:""}).join("")}</ul></div><div><span class="k lbl">Do</span><p>${w.d}</p><span class="k lbl">Check yourself</span><p>${w.c}</p></div></div><label class="rtok"><input type="checkbox" data-rt="${i}"${rtS[i]?" checked":""}> Week done</label></section>`}).join("")}
-const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("rt-fill").style.width=(n/RT.length*100)+"%";el("rt-txt").textContent=`Weeks done: ${n} of ${RT.length}.`+(cw<RT.length?` Next — week ${cw+1}: ${RT[cw].n}.`:" All weeks done.");document.querySelectorAll(".rtw").forEach((s,i)=>{s.classList.toggle("now",i===cw);s.classList.toggle("ok",!!rtS[i])});const cn=el("t-route").querySelector(".cnt");if(cn)cn.textContent=`${n}/${RT.length}`};
+const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("hm-go").textContent=n===0?"Start with week 1":cw<RT.length?`Continue: week ${cw+1}`:"Open the roadmap";el("rt-fill").style.width=(n/RT.length*100)+"%";el("rt-txt").textContent=`Weeks done: ${n} of ${RT.length}.`+(cw<RT.length?` Next — week ${cw+1}: ${RT[cw].n}.`:" All weeks done.");document.querySelectorAll(".rtw").forEach((s,i)=>{s.classList.toggle("now",i===cw);s.classList.toggle("ok",!!rtS[i])});const cn=el("t-route").querySelector(".cnt");if(cn)cn.textContent=`${n}/${RT.length}`};
 el("rt-list").addEventListener("change",e=>{const c=e.target.closest("[data-rt]");if(!c)return;rtS[c.dataset.rt]=c.checked;try{localStorage.setItem("archnav-route",JSON.stringify(rtS))}catch(err){}rtProg()});
 el("rt-now").addEventListener("click",()=>{const cw=Math.max(0,Math.min(RT.length-1,rtWeek()));el("w-"+(cw+1)).scrollIntoView({behavior:"smooth",block:"start"})});
 rtProg();
-const SECOF={route:"learn",dict:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={learn:"Learn",ref:"Reference",prac:"Practice",car:"Career"},lastIn={};
-const show=t=>{const sec=SECOF[t];Object.keys(SECOF).forEach(x=>{el("tab-"+x).hidden=x!==t;const b=el("t-"+x);if(x===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});lastIn[sec]=t;document.body.dataset.sec=sec;document.querySelectorAll(".bnav [data-sec]").forEach(b=>b.setAttribute("aria-current",b.dataset.sec===sec));el("crumb").innerHTML=`<i>${SECN[sec]} <span aria-hidden="true">/</span> </i><b>${el("t-"+t).firstChild.textContent}</b>`;document.title=`${el("t-"+t).firstChild.textContent} — AI Engineer Navigator`;el("bott").style.display=t==="arch"?"":"none";const cb=el("t-"+t),r=cb.closest(".snav");if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=cb.offsetLeft-16;if(t==="cards")cdStart()};
+const SECOF={home:"home",route:"learn",dict:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Learn",ref:"Reference",prac:"Practice",car:"Career"},lastIn={};
+const show=t=>{const sec=SECOF[t];Object.keys(SECOF).forEach(x=>{el("tab-"+x).hidden=x!==t;const b=el("t-"+x);if(x===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});lastIn[sec]=t;document.body.dataset.sec=sec;document.querySelectorAll(".bnav [data-sec]").forEach(b=>b.setAttribute("aria-current",b.dataset.sec===sec));el("crumb").innerHTML=(SECN[sec]?`<i>${SECN[sec]} <span aria-hidden="true">/</span> </i>`:"")+`<b>${el("t-"+t).firstChild.textContent}</b>`;document.title=t==="home"?"AI Engineer Navigator":`${el("t-"+t).firstChild.textContent} — AI Engineer Navigator`;el("bott").style.display=t==="arch"?"":"none";const cb=el("t-"+t),r=cb.closest(".snav");if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=cb.offsetLeft-16;if(t==="cards")cdStart()};
 document.querySelector(".bnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const t=lastIn[b.dataset.sec]||Object.keys(SECOF).find(k=>SECOF[k]===b.dataset.sec);history.replaceState(null,"","#"+t);show(t);window.scrollTo(0,0)});
 const setTop=()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px");setTop();window.addEventListener("resize",setTop);
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,0)});
-const tabOf=()=>["#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"route";
-window.addEventListener("hashchange",()=>show(tabOf()));
+const tabOf=()=>["#home","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
+el("hm-go").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"","#route");show("route");const cw=Math.min(RT.length-1,rtWeek());if(cw>0)el("w-"+(cw+1)).scrollIntoView({block:"start"});else window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{show(tabOf());window.scrollTo(0,0)});
 show(tabOf());
 const TABN={arch:"Architecture",route:"Roadmap",dict:"Glossary",project:"Building a product",patterns:"Common tasks",fixes:"Problems & fixes",cases:"System walkthroughs",tests:"Testing",interview:"Interview",drill:"Drill",tools:"Tools",bugs:"Find the bug",llmops:"LLM in production",cards:"Review",gof:"Code patterns",ai:"AI engineering"};
 const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
