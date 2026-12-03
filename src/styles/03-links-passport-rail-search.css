@@ -22,3 +22,6 @@ a:hover{text-decoration-thickness:2px}
 .top{padding-right:max(clamp(16px,2.5vw,40px),calc((100% - var(--cw))/2 + clamp(16px,2.5vw,40px)))}
 body:has(#tab-arch:not([hidden])) .top{--x:max(clamp(16px,2.5vw,40px),calc((100% - var(--pass) - var(--cw))/2 + clamp(16px,2.5vw,40px)));padding-left:var(--x);padding-right:calc(var(--pass) + var(--x))}
 }
+
+.crumb i{font-style:normal}
+body:has(#tab-arch:not([hidden])) .crumb i{display:none}

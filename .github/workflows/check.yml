@@ -16,7 +16,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: index.html собран из src/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Зависимости сборки
+        run: npm ci
+
+      - name: Все три языка собраны из src/ и переведены целиком
         run: python build.py --check
 
       - name: Установка Playwright

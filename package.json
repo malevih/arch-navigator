@@ -1,0 +1,8 @@
+{
+  "name": "arch-navigator",
+  "private": true,
+  "description": "Сборка переводов: разбор строк в JS",
+  "devDependencies": {
+    "acorn": "^8.14.0"
+  }
+}

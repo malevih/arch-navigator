@@ -1,0 +1,6 @@
+/* переключатель языка в шапке */
+.langs{display:flex;flex:none;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:13px}
+.langs a{display:grid;place-items:center;min-width:34px;min-height:34px;padding:0 6px;border-radius:6px;color:var(--mute);text-decoration:none}
+.langs a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.langs a[aria-current]{color:var(--coink);background:var(--co)}
+@media(max-width:900px){.langs a{min-width:30px;min-height:36px;padding:0 4px}}

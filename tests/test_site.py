@@ -1,4 +1,4 @@
-"""Проверки собранного index.html в настоящем браузере.
+"""Проверки собранных страниц (ru, en, uk) в настоящем браузере.
 
     pip install pytest playwright && playwright install chromium
     pytest tests
@@ -11,7 +11,9 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
 
-URL = (Path(__file__).parent.parent / "index.html").resolve().as_uri()
+ROOT = Path(__file__).parent.parent
+PAGES = {"ru": ROOT / "index.html", "en": ROOT / "en" / "index.html", "uk": ROOT / "uk" / "index.html"}
+OF = {"ru": " из ", "en": " of ", "uk": " з "}
 TABS = ("route dict cards drill arch patterns fixes tools llmops ai gof "
         "bugs cases tests project interview").split()
 SIZES = [(390, 844), (1280, 800)]
@@ -26,22 +28,32 @@ def browser():
         b.close()
 
 
+@pytest.fixture(params=list(PAGES))
+def lang(request):
+    return request.param
+
+
+@pytest.fixture
+def url(lang):
+    return PAGES[lang].resolve().as_uri()
+
+
 @pytest.fixture(params=SIZES, ids=lambda s: f"{s[0]}px")
-def page(browser, request):
+def page(browser, request, url):
     w, h = request.param
     pg = browser.new_page(viewport={"width": w, "height": h})
     pg.errors = []
     pg.on("pageerror", lambda e: pg.errors.append(str(e)))
-    pg.goto(URL)
+    pg.goto(url)
     pg.wait_for_timeout(500)
     yield pg
     pg.close()
 
 
-def test_every_tab_opens_without_errors_or_side_scroll(page):
+def test_every_tab_opens_without_errors_or_side_scroll(page, url):
     width = page.viewport_size["width"]
     for tab in TABS:
-        page.goto(f"{URL}#{tab}")
+        page.goto(f"{url}#{tab}")
         page.wait_for_timeout(150)
         assert not page.locator(f"#tab-{tab}").is_hidden(), f"вкладка {tab} не открылась"
         scroll = page.evaluate("document.documentElement.scrollWidth")
@@ -58,8 +70,8 @@ def test_search_finds_and_opens_result(page):
     assert page.errors == []
 
 
-def test_dictionary_dialog_and_compare(page):
-    page.goto(f"{URL}#dict")
+def test_dictionary_dialog_and_compare(page, url):
+    page.goto(f"{url}#dict")
     page.wait_for_timeout(300)
     page.click(".dttl >> nth=0")
     assert page.evaluate("document.getElementById('dlg').open")
@@ -77,9 +89,32 @@ def test_theme_toggle_is_remembered(page):
     assert page.evaluate("document.documentElement.dataset.theme") == first
 
 
-def test_drill_shop_chain_runs_in_order(page):
-    page.goto(f"{URL}#drill")
+def test_drill_shop_chain_runs_in_order(page, url, lang):
+    page.goto(f"{url}#drill")
     page.wait_for_timeout(300)
     page.click("[data-drchain]")
-    assert "1 из 7" in page.inner_text("#dr-box .cdn") or "1/7" in page.inner_text("#dr-box .cdn")
+    assert f"1{OF[lang]}7" in page.inner_text("#dr-box .cdn") or "1/7" in page.inner_text("#dr-box .cdn")
     assert page.errors == []
+
+
+def test_language_switcher_keeps_section(page, lang):
+    page.goto(page.url.split("#")[0] + "#dict")
+    page.wait_for_timeout(200)
+    other = "en" if lang != "en" else "uk"
+    page.click(f'.langs a[data-lang="{other}"]')
+    page.wait_for_load_state()
+    page.wait_for_timeout(300)
+    assert page.url.endswith(f"/{other}/index.html#dict") or page.url.endswith(f"/{other}/#dict")
+    assert page.evaluate("document.documentElement.lang").startswith(other)
+    assert page.errors == []
+
+
+def test_translations_have_no_russian_left(lang):
+    if lang == "ru":
+        return
+    import re
+    text = PAGES[lang].read_text(encoding="utf-8")
+    left = re.findall(r".{0,30}[ыэъЫЭЪёЁ].{0,30}", text)
+    if lang == "en":
+        left += re.findall(r".{0,30}[А-Яа-яІіЇїЄєҐґ].{0,30}", text)
+    assert left == [], left[:5]
