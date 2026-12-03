@@ -1,0 +1,28 @@
+name: Проверка сайта
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: index.html собран из src/
+        run: python build.py --check
+
+      - name: Установка Playwright
+        run: |
+          pip install pytest playwright
+          playwright install --with-deps chromium
+
+      - name: Тесты в браузере
+        run: pytest -q tests

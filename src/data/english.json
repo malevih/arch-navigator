@@ -1,0 +1,122 @@
+[
+ [
+  "Начало звонка",
+  "Thanks for taking the time. Before I suggest anything, I'd like to understand how you handle this today.",
+  "Начать с вопросов, а не с презентации"
+ ],
+ [
+  "Начало звонка",
+  "What does success look like for you in three months?",
+  "Узнать цель и критерий «готово»"
+ ],
+ [
+  "Требования",
+  "Roughly how many documents do you process per day or per month?",
+  "Объём — основа всех оценок"
+ ],
+ [
+  "Требования",
+  "Can the data leave your servers, or does everything have to stay on-premises?",
+  "Конфиденциальность определяет архитектуру"
+ ],
+ [
+  "Требования",
+  "Who will use it, and what happens if the system makes a mistake?",
+  "Цена ошибки — нужен ли человек в процессе"
+ ],
+ [
+  "Требования",
+  "Could you share two or three real examples, including a difficult one?",
+  "Получить настоящие данные"
+ ],
+ [
+  "Уточнить",
+  "Just to make sure I understood correctly: you need X, and Y is out of scope. Is that right?",
+  "Подтвердить своими словами"
+ ],
+ [
+  "Уточнить",
+  "Sorry, could you say that again a bit more slowly?",
+  "Если не понял речь"
+ ],
+ [
+  "Объяснить решение",
+  "I'd start with the simplest version that works and measure it on your data.",
+  "Простота и измерение"
+ ],
+ [
+  "Объяснить решение",
+  "There's a trade-off here: option A is cheaper, option B is more accurate. Which matters more to you?",
+  "Отдать решение клиенту с понятным выбором"
+ ],
+ [
+  "Объяснить решение",
+  "The main risk is X, so I'd test that first in a small pilot.",
+  "Показать, что видишь риски"
+ ],
+ [
+  "Объяснить решение",
+  "I chose X over Y because of Z. If Z changes, I'd switch to Y.",
+  "Формула защиты решения"
+ ],
+ [
+  "Не знаешь ответа",
+  "I haven't used that exact tool in production, but I've solved a similar problem with X. Here's how I'd approach it.",
+  "Честно и без паники"
+ ],
+ [
+  "Не знаешь ответа",
+  "Good question. Let me check and get back to you by tomorrow.",
+  "Не выдумывать на ходу"
+ ],
+ [
+  "Цена и сроки",
+  "I'd suggest a small paid pilot first: one week, a fixed price, and a clear accuracy target.",
+  "Снизить риск для обеих сторон"
+ ],
+ [
+  "Цена и сроки",
+  "For the full build, I'll send a breakdown by milestones after the pilot.",
+  "Не называть итоговую цену вслепую"
+ ],
+ [
+  "Цена и сроки",
+  "That's outside the original scope. I can add it as a separate milestone.",
+  "Вежливо остановить расползание задачи"
+ ],
+ [
+  "Отчёт о работе",
+  "Quick update: X is done, Y is in progress, and I'm blocked on Z — could you help with access?",
+  "Короткий статус"
+ ],
+ [
+  "Отчёт о работе",
+  "I found an issue: X. Impact: Y. My suggestion: Z.",
+  "Сообщить о проблеме с решением"
+ ],
+ [
+  "Собеседование",
+  "Let me clarify the requirements first: expected load, latency, and data sensitivity.",
+  "Начало system design"
+ ],
+ [
+  "Собеседование",
+  "Let me do a quick back-of-the-envelope estimate.",
+  "Перейти к цифрам"
+ ],
+ [
+  "Собеседование",
+  "The first bottleneck would probably be the database connections, so I'd monitor X.",
+  "Говорить об узких местах"
+ ],
+ [
+  "Собеседование",
+  "In hindsight, I would have added evaluation earlier.",
+  "Признать ошибку"
+ ],
+ [
+  "Собеседование",
+  "Could I take a moment to think about this?",
+  "Взять паузу — это нормально"
+ ]
+]

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("archnav-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Навигатор архитектурных решений</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*@styles*/
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержимому</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Поиск по справочнику: N+1, кеш, очередь, RAG…" aria-label="Поиск по справочнику" autocomplete="off"><button id="qclr" type="button" aria-label="Очистить поиск" hidden>×</button><ul id="qres" hidden></ul></div><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Навигация по справочнику"><a class="brand" href="#route">Навигатор AI&#8209;инженера<small>Справочник, практика, подготовка</small></a><nav class="tabs" aria-label="Разделы"><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Учёба</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Словарь</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторение</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажёр</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Справочник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Инструменты</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM в проде</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI-инженерия</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Паттерны кода</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Найди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Разборы систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестирование</button><button id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Карьера</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Собеседование</button></div></nav></aside><nav class="bnav" aria-label="Разделы"><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Учёба</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Справочник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Карьера</button></nav><span id="content" tabindex="-1"></span>
+<div id="tab-cases" role="region" class="tp" aria-labelledby="t-cases" hidden>
+<section class="pintro">
+<h2>Разборы систем в формате собеседования</h2>
+<p>Пять систем по одному порядку: требования → цифры → базовая схема → узкие места → итоговая схема → вопросы интервьюера. Попробуй сначала пройти каждый шаг сам, потом сверься.</p>
+</section>
+<div class="pmain" id="cs-list"></div>
+</div>
+<div id="tab-interview" role="region" class="tp" aria-labelledby="t-interview" hidden>
+<section class="pintro">
+<h2>Подготовка к собеседованию и разговору с клиентом</h2>
+<p>Какие бывают раунды, основы LLM, задачи coding-раунда с подсказками, истории по STAR, рабочий лист для защиты своего проекта и первый разговор с клиентом на Upwork.</p>
+</section>
+<div class="pmain" id="iv-list"></div>
+</div>
+<div id="tab-drill" role="region" class="tp" aria-labelledby="t-drill" hidden>
+<section class="pintro">
+<h2>Тренажёр собеседования</h2>
+<p>45 вопросов в формате интервью: system design, Python, защита своего проекта, проблемы в продакшене, LLM и RAG, поведенческие. Плюс сквозная цепочка из 7 вопросов про один интернет-магазин. Таймер, чек-лист «что должен был упомянуть» и история попыток.</p>
+</section>
+<div class="pmain"><section class="cdw" id="dr-main"></section><section class="cdw" id="dr-box" aria-live="polite"></section><section class="cdw" id="dr-hist"></section></div>
+</div>
+<div id="tab-route" role="region" class="tp" aria-labelledby="t-route" hidden>
+<section class="pintro">
+<h2>Маршрут: декабрь 2026 — апрель 2027</h2>
+<p>20 недель по справочнику: что читать, что сделать руками и как проверить себя. Основы → LLM и RAG → продакшен → портфолио и Upwork → собеседования. Неделю можно сдвигать — важен порядок, а не даты.</p>
+<div class="rtbar"><div class="rttrack"><div id="rt-fill"></div></div><p id="rt-txt" class="q"></p><button id="rt-now" class="cdmain">К текущей неделе</button></div>
+</section>
+<div class="pmain" id="rt-list"></div>
+</div>
+<div id="tab-dict" role="region" class="tp" aria-labelledby="t-dict" hidden>
+<section class="pintro">
+<h2>Словарь: термины по темам</h2>
+<p>Прежде чем читать тему, пробеги её словарь: что значит слово, зачем его используют и как оно выглядит в коде или на схеме. Нажми на термин, чтобы увидеть, с чем он связан. Отметь два-три термина кнопкой «Сравнить» — и увидишь, что у них общего, в чём разница и как они работают вместе.</p>
+<div class="dbar"><label class="vh" for="dict-q">Найти термин</label><div class="dqw"><input id="dict-q" type="search" placeholder="Найти термин: индекс, идемпотентность, эмбеддинг…" autocomplete="off"><button id="dict-clr" type="button" aria-label="Очистить поиск по словарю" hidden>×</button></div><p id="dict-cnt" class="mut" aria-live="polite"></p></div>
+<div class="opts dchips" id="dict-chips" role="group" aria-label="Темы словаря"></div>
+</section>
+<div class="pmain" id="dict-list"></div>
+<div id="dtray" class="dtray" hidden role="region" aria-label="Сравнение терминов"><span class="k lbl">Сравнение</span><span id="dtray-items"></span><span id="dtray-hint" class="mut"></span><button id="dtray-go" class="cdmain">Сравнить</button><button id="dtray-clr">Очистить</button></div>
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-h"><div class="dlg-in"><button class="dlg-x" aria-label="Закрыть">×</button><div id="dlg-body"></div></div></dialog>
+</div>
+<div id="tab-tools" role="region" class="tp" aria-labelledby="t-tools" hidden>
+<section class="pintro">
+<h2>Инструменты и цифры</h2>
+<p>Чем реализовать каждую часть AI-системы: векторный поиск, агенты, разбор документов, запуск моделей, очереди, речь. Что это, когда брать и чем платишь. Плюс цифры для оценок на system design.</p>
+</section>
+<div class="pmain" id="tl-list"></div>
+</div>
+<div id="tab-ai" role="region" class="tp" aria-labelledby="t-ai" hidden>
+<section class="pintro">
+<h2>AI-инженерия: глубже</h2>
+<p>Пять тем, за которые платят AI-инженеру сверх «умею вызвать API»: как собирать контекст и попадать в кеш, как мерить качество продукта, своего кода и своих промптов, когда и как дообучать маленькую модель, как строить агентов и как защищать архитектуру системы с ИИ — каждое решение с причиной, альтернативой и ценой.</p>
+</section>
+<div class="pmain" id="ai-list"></div>
+</div>
+<div id="tab-gof" role="region" class="tp" aria-labelledby="t-gof" hidden>
+<section class="pintro">
+<h2>Паттерны кода</h2>
+<p>23 паттерна из книги «Design Patterns» (1994), её авторов называют «бандой четырёх» (Gang of Four). Три группы: порождающие — как создавать объекты, структурные — как их соединять, поведенческие — как они общаются. В Python многие паттерны проще, чем в книге: функции можно передавать как значения, модуль уже одиночка, а итератор встроен в язык. Поэтому у каждого паттерна есть пометка, как часто он встречается в Python-бэкенде, и пример на ProCheck.</p>
+<div class="opts" id="gof-f" role="group" aria-label="Фильтр паттернов"><button class="opt" data-gf="all" aria-pressed="true">Все</button><button class="opt" data-gf="cr" aria-pressed="false">Порождающие</button><button class="opt" data-gf="st" aria-pressed="false">Структурные</button><button class="opt" data-gf="bh" aria-pressed="false">Поведенческие</button><button class="opt" data-gf="f3" aria-pressed="false">Часто в Python</button></div>
+</section>
+<div class="pmain" id="gof-list"></div>
+</div>
+<div id="tab-bugs" role="region" class="tp" aria-labelledby="t-bugs" hidden>
+<section class="pintro">
+<h2>Найди баг: разбор кода как на собеседовании</h2>
+<p>20 коротких кусков кода на Python, SQL, FastAPI и с вызовами LLM. Каждый работает на простом примере и ломается в жизни: под нагрузкой, на больших данных или у злого пользователя. Найди проблему, объясни последствия и предложи исправление.</p>
+</section>
+<div class="pmain" id="bg-list"></div>
+</div>
+<div id="tab-llmops" role="region" class="tp" aria-labelledby="t-llmops" hidden>
+<section class="pintro">
+<h2>LLM в продакшене: деньги, сбои, качество</h2>
+<p>Что меняется, когда прототип с вызовом модели становится продуктом: из чего складывается счёт, как работают кеши, что делать при сбое провайдера, как следить за качеством и защищаться. Именно за это платят заказчики, у которых «демо работало, а в проде нет».</p>
+</section>
+<div class="pmain" id="lo-list"></div>
+</div>
+<div id="tab-cards" role="region" class="tp" aria-labelledby="t-cards" hidden>
+<section class="pintro">
+<h2>Карточки для повторения</h2>
+<p>Вопросы и ответы из всего справочника: термины, основы LLM, вопросы интервью, проблемы, баги и LLM в продакшене. Помогают закрепить пройденное за 10–15 минут в день.</p>
+</section>
+<div class="pmain"><section class="cdw" id="cd-main"></section><section class="cdw" id="cd-how"></section></div>
+</div>
+<div id="tab-tests" role="region" class="tp" aria-labelledby="t-tests" hidden>
+<section class="pintro">
+<h2>Тестирование: что, как и зачем</h2>
+<p>Виды тестов, как устроен pytest, когда подменять зависимости и как тесты защищают продакшен. Это главный способ проверять код, написанный с помощью AI.</p>
+</section>
+<div class="pmain" id="tt-list"></div>
+</div>
+<div id="tab-fixes" role="region" class="tp" aria-labelledby="t-fixes" hidden>
+<section class="pintro">
+<h2>Когда уже сломалось или тормозит</h2>
+<p>Справочник с ответами к задачнику: 19 частых проблем в базе данных, приложении, безопасности и AI-системах. У каждой — симптом, две схемы «как сломано» и «как починено», как найти причину, как чинить и как не допустить снова.</p>
+</section>
+<div class="pmain" id="fx-list"></div>
+</div>
+<div id="tab-patterns" role="region" class="tp" aria-labelledby="t-patterns" hidden>
+<section class="pintro">
+<h2>Задачи, которые встречаются почти в каждом продукте</h2>
+<p>Долгие операции, уведомления, файлы, поиск, права, конфликты правок. У каждой задачи несколько решений: что видит пользователь, как это устроено, когда брать и чем платишь. Людей чаще волнует, насколько удобно, а не какой там бэкенд, — поэтому у каждой задачи есть советы по удобству.</p>
+</section>
+<div class="pmain" id="pt-list"></div>
+</div>
+<div id="tab-project" role="region" class="tp" aria-labelledby="t-project" hidden>
+<section class="pintro">
+<h2>Как проект проходит путь от идеи до пользователей</h2>
+<p>11 этапов. На каждом — что сделать, какие вопросы себе задать, что должно получиться на выходе, инструменты и частые ошибки. Галочки сохраняются в этом браузере.</p>
+<div class="rail" id="rail"></div>
+<div class="prog"><span class="pbar"><i id="pfill"></i></span><b id="ptxt"></b></div>
+</section>
+<div class="pmain" id="stages"></div>
+</div>
+<div id="tab-arch" role="region" class="tp" aria-labelledby="t-arch">
+<section class="pintro"><h2>Архитектура: 14 развилок system design</h2><p>По каждой развилке — варианты, плюсы и минусы, с чем сочетается и схема. Выбери приоритет проекта, и цветные точки покажут, что ему подходит. Справа собирается паспорт архитектуры с проверкой конфликтов.</p></section>
+<section class="ctl" aria-label="Настройки">
+<div class="grp"><span class="lbl" id="pl">Что важнее всего в этом проекте</span><div class="row" id="prio" role="group" aria-labelledby="pl"></div></div>
+<div class="grp"><span class="lbl" id="prl">Готовые наборы</span><div class="row" id="presets" role="group" aria-labelledby="prl"></div></div>
+</section>
+<div class="main">
+<div id="steps"><p class="hint">Цветная точка у варианта — насколько он подходит под выбранный приоритет: зелёная — хорошо, жёлтая — нормально, красная — слабо. Повторный клик снимает выбор.</p></div>
+<aside class="side" id="top" aria-label="Паспорт архитектуры">
+<div class="pass">
+<h2>Паспорт архитектуры</h2>
+<div class="sub" id="cnt"></div>
+<div id="layers"></div>
+<div class="meters" id="meters"></div>
+<div class="warns" id="warns"></div>
+<div class="acts"><button id="copy">Скопировать паспорт</button><button id="reset">Сбросить всё</button></div>
+</div>
+</aside>
+</div>
+</div>
+<div class="bott" id="bott"><span id="bc"></span><a href="#top" style="color:inherit" id="up">К паспорту</a></div>
+<script>
+/*@scripts*/
+</script>
+</body>
+</html>

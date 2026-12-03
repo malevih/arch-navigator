@@ -1,0 +1,24 @@
+/* ---- links, passport rail, search ---- */
+a{color:var(--co);text-decoration-thickness:1px;text-underline-offset:3px}
+a:visited{color:var(--co)}
+a:hover{text-decoration-thickness:2px}
+.rtw li a,.xl a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.rtw li a:hover,.xl a:hover{text-decoration-color:var(--ink)}
+.srch input{padding-right:44px}
+.srch input::-webkit-search-cancel-button{display:none}
+#qclr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:6px;background:none;color:var(--mute);font-size:20px;line-height:1;display:grid;place-items:center}
+#qclr[hidden]{display:none}
+#qclr:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#qres{max-height:min(420px,60vh)}
+#qres .more{padding:8px 10px;font-size:13px;color:var(--mute)}
+@media(min-width:1200px){
+#tab-arch{padding-right:var(--pass)}
+#tab-arch .main{grid-template-columns:minmax(0,1fr)}
+#tab-arch .side{position:fixed;top:var(--toph,64px);right:0;bottom:0;align-self:stretch;height:auto;width:var(--pass);max-height:none;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);z-index:10}
+#tab-arch .pass{border:0;border-radius:0}
+#tab-arch .pass h2{font-size:20px;padding:18px 18px 4px}
+#tab-arch .pass .sub{padding:0 18px 12px}
+#tab-arch .layer{padding:7px 18px}
+.top{padding-right:max(max(4vw,16px),calc((100% - var(--cw))/2 + max(4vw,16px)))}
+body:has(#tab-arch:not([hidden])) .top{--x:max(max(4vw,16px),calc((100% - var(--pass) - var(--cw))/2 + max(4vw,16px)));padding-left:var(--x);padding-right:calc(var(--pass) + var(--x))}
+}
