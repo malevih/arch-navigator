@@ -89,6 +89,19 @@ def test_theme_toggle_is_remembered(page):
     assert page.evaluate("document.documentElement.dataset.theme") == first
 
 
+@pytest.mark.parametrize("system,first", [("dark", "light"), ("light", "dark")])
+def test_theme_flips_on_every_click(browser, url, system, first):
+    pg = browser.new_page(color_scheme=system)
+    pg.goto(url)
+    pg.wait_for_timeout(300)
+    assert pg.evaluate("document.documentElement.dataset.theme") is None, "при первом заходе должна быть тема системы"
+    pg.click("#theme")
+    assert pg.evaluate("document.documentElement.dataset.theme") == first, "первое нажатие — противоположная системе"
+    pg.click("#theme")
+    assert pg.evaluate("document.documentElement.dataset.theme") == system, "второе нажатие — обратно"
+    pg.close()
+
+
 def test_drill_shop_chain_runs_in_order(page, url, lang):
     page.goto(f"{url}#drill")
     page.wait_for_timeout(300)
