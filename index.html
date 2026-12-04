@@ -95,7 +95,8 @@ button[aria-pressed=true]{background:color-mix(in srgb,var(--co) 11%,var(--bg));
 .ex{border-left:4px solid var(--co);padding:8px 12px;background:color-mix(in srgb,var(--co) 7%,var(--bg));border-radius:0;margin-top:8px}
 @media(max-width:700px){.sg{grid-template-columns:minmax(0,1fr)}}
 .fx2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
-.fx2 .scn svg{max-width:none}
+.fx2 .scn svg,.fx2 .scn .cap{margin-left:0}
+
 .sym{border-left:4px solid var(--weak);padding:8px 12px;background:color-mix(in srgb,var(--weak) 7%,var(--bg));margin:8px 0 10px}
 .fxsec{font-size:24px;margin:28px 0 12px}
 .ol{margin:0 0 10px;padding-left:22px}.ol li{margin:4px 0}
@@ -419,7 +420,7 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 .hm-btn:visited{color:inherit}
 .hm-btn.hm-main{background:#e9e1bd;color:#08130f;border-color:#e9e1bd}
 .hm-btn:focus-visible{outline:2px solid #e9e1bd;outline-offset:3px}
-.hm{max-width:1100px}
+.hm{max-width:1100px;margin-inline:0}
 .hm-blk{margin:8px 0 34px}
 .hm-blk h3{font-size:clamp(20px,2vw,24px);margin:0 0 10px}
 .hm-blk>.mut{margin:0 0 16px;max-width:70ch}
@@ -450,6 +451,7 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 .eli-toc .k.lbl{flex:0 0 100%;opacity:.8}
 .eli-toc a{color:inherit}
 .eli p{line-height:1.6;max-width:80ch}
+.eli p.dterms,.eli p.xl{max-width:none}
 .eli-a{padding:12px 16px;border-radius:10px;background:var(--zone);font-size:17px;line-height:1.6}
 .eli-a .k.lbl,.eli-v .k.lbl,.eli-s .k.lbl{display:block;margin-bottom:2px}
 .eli-top{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 22px;align-items:start}

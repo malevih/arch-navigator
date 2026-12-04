@@ -85,7 +85,8 @@ button[aria-pressed=true]{background:color-mix(in srgb,var(--co) 11%,var(--bg));
 .ex{border-left:4px solid var(--co);padding:8px 12px;background:color-mix(in srgb,var(--co) 7%,var(--bg));border-radius:0;margin-top:8px}
 @media(max-width:700px){.sg{grid-template-columns:minmax(0,1fr)}}
 .fx2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
-.fx2 .scn svg{max-width:none}
+.fx2 .scn svg,.fx2 .scn .cap{margin-left:0}
+
 .sym{border-left:4px solid var(--weak);padding:8px 12px;background:color-mix(in srgb,var(--weak) 7%,var(--bg));margin:8px 0 10px}
 .fxsec{font-size:24px;margin:28px 0 12px}
 .ol{margin:0 0 10px;padding-left:22px}.ol li{margin:4px 0}
