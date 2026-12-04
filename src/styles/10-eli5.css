@@ -5,6 +5,12 @@
 .eli p{line-height:1.6;max-width:80ch}
 .eli-a{padding:12px 16px;border-radius:10px;background:var(--zone);font-size:17px;line-height:1.6}
 .eli-a .k.lbl,.eli-v .k.lbl,.eli-s .k.lbl{display:block;margin-bottom:2px}
+.eli-top{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 22px;align-items:start}
+@media(min-width:800px){.eli-top{grid-template-columns:repeat(2,minmax(0,1fr))}.eli-top .eli-a{grid-column:1/-1}}
+@media(min-width:1500px){.eli-top{grid-template-columns:repeat(3,minmax(0,1fr))}.eli-top .eli-a{grid-column:auto}}
+.eli-top p{margin:0;max-width:none}
+.eli-top>p:not(.eli-a){padding:12px 0}
+.eli-top .k.lbl{display:block;margin-bottom:2px}
 .eli-h{margin:20px 0 10px;font-size:17px}
 .eli-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .eli-v>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}

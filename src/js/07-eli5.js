@@ -8,9 +8,9 @@ const stepN=id=>{const i=D.findIndex(d=>d.id===id);return i<0?"":`Шаг ${i+1}.
 const SC=["Маленький проект","Растущий продукт","Огромный сервис"];
 el("eli-toc").innerHTML=Object.keys(EG).map(g=>`<p><span class="k lbl">${EG[g]}</span>${ET.filter(t=>t.g===g).map(t=>`<a href="#eli5" data-go-tab="eli5" data-go-id="e-${t.id}">${t.n}</a>`).join("")}</p>`).join("");
 el("eli-list").innerHTML=Object.keys(EG).map(g=>`<h2 class="fxsec">${EG[g]}</h2>`+ET.filter(t=>t.g===g).map(t=>`<section class="step eli" id="e-${t.id}"><h3>${t.n}</h3>
-<p class="eli-a"><span class="k lbl">На пальцах</span>${t.a}</p>
+<div class="eli-top"><p class="eli-a"><span class="k lbl">На пальцах</span>${t.a}</p>
 <p><span class="k lbl">Что это. </span>${t.w}</p>
-<p><span class="k lbl">Почему решают именно так. </span>${t.y}</p>
+<p><span class="k lbl">Почему решают именно так. </span>${t.y}</p></div>
 <h4 class="eli-h">Варианты и к чему они приводят</h4>
 <div class="eli-v">${t.v.map(v=>`<div><b>${v[0]}</b><p><span class="k lbl">Подходит</span>${v[1]}</p><p class="eli-bad"><span class="k lbl">Не к месту</span>${v[2]}</p></div>`).join("")}</div>
 <h4 class="eli-h">По размеру проекта</h4>

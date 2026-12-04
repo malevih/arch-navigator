@@ -449,6 +449,12 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 .eli p{line-height:1.6;max-width:80ch}
 .eli-a{padding:12px 16px;border-radius:10px;background:var(--zone);font-size:17px;line-height:1.6}
 .eli-a .k.lbl,.eli-v .k.lbl,.eli-s .k.lbl{display:block;margin-bottom:2px}
+.eli-top{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 22px;align-items:start}
+@media(min-width:800px){.eli-top{grid-template-columns:repeat(2,minmax(0,1fr))}.eli-top .eli-a{grid-column:1/-1}}
+@media(min-width:1500px){.eli-top{grid-template-columns:repeat(3,minmax(0,1fr))}.eli-top .eli-a{grid-column:auto}}
+.eli-top p{margin:0;max-width:none}
+.eli-top>p:not(.eli-a){padding:12px 0}
+.eli-top .k.lbl{display:block;margin-bottom:2px}
 .eli-h{margin:20px 0 10px;font-size:17px}
 .eli-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .eli-v>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -1416,9 +1422,9 @@ const stepN=id=>{const i=D.findIndex(d=>d.id===id);return i<0?"":`Step ${i+1}. $
 const SC=["Small project","Growing product","Huge service"];
 el("eli-toc").innerHTML=Object.keys(EG).map(g=>`<p><span class="k lbl">${EG[g]}</span>${ET.filter(t=>t.g===g).map(t=>`<a href="#eli5" data-go-tab="eli5" data-go-id="e-${t.id}">${t.n}</a>`).join("")}</p>`).join("");
 el("eli-list").innerHTML=Object.keys(EG).map(g=>`<h2 class="fxsec">${EG[g]}</h2>`+ET.filter(t=>t.g===g).map(t=>`<section class="step eli" id="e-${t.id}"><h3>${t.n}</h3>
-<p class="eli-a"><span class="k lbl">In plain words</span>${t.a}</p>
+<div class="eli-top"><p class="eli-a"><span class="k lbl">In plain words</span>${t.a}</p>
 <p><span class="k lbl">What it is. </span>${t.w}</p>
-<p><span class="k lbl">Why it’s decided this way. </span>${t.y}</p>
+<p><span class="k lbl">Why it’s decided this way. </span>${t.y}</p></div>
 <h4 class="eli-h">Options and where they lead</h4>
 <div class="eli-v">${t.v.map(v=>`<div><b>${v[0]}</b><p><span class="k lbl">Fits</span>${v[1]}</p><p class="eli-bad"><span class="k lbl">Wrong fit</span>${v[2]}</p></div>`).join("")}</div>
 <h4 class="eli-h">By project size</h4>
