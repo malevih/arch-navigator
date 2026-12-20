@@ -480,15 +480,60 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 .deli p{margin:0 0 6px;line-height:1.55}
 .dlgb .eli-a,#dlg-body .eli-a{margin:8px 0 12px}
 
+.lp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+.lp-summary>div:not(.lp-next){display:grid;gap:3px}
+.lp-summary b{font-size:22px;color:var(--co);font-variant-numeric:tabular-nums}
+.lp-summary .lp-next button{background:var(--co);color:var(--coink);border-color:var(--co);font-weight:600}
+.lp-layout{display:grid;grid-template-columns:minmax(220px, .8fr) minmax(0,2.1fr);gap:22px;align-items:start}
+.lp-map{border:1px solid var(--line);border-radius:12px;padding:12px;position:sticky;top:calc(var(--toph,64px) + 10px);max-height:calc(100vh - var(--toph,64px) - 30px);overflow:auto}
+.lp-stage h3{font-size:13px;color:var(--mute);margin:12px 6px 6px}
+.lp-stage:first-child h3{margin-top:3px}
+.lp-stage button{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) 10px;align-items:center;gap:8px;text-align:left;border-color:transparent;background:none;padding:8px 7px}
+.lp-stage button[aria-current=step]{background:var(--zone);border-color:var(--co)}
+.lp-stepno{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lp-stage button b{font-size:14px;font-weight:600;line-height:1.3;display:block}
+.lp-stage button small{display:block;color:var(--mute);font-size:11px;line-height:1.3;margin-top:4px}
+.lp-dot{width:9px;height:9px;border:1px solid var(--line);border-radius:50%}.lp-dot.lp-tested{border:2px solid var(--co)}.lp-dot.lp-done{background:var(--good);border-color:var(--good)}
+.lp-lesson{border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.4vw,24px);scroll-margin-top:calc(var(--toph,64px) + 12px)}
+.lp-title h3{font-size:clamp(22px,2.2vw,30px);margin:4px 0 14px}
+.lp-model{border-left:3px solid var(--co);padding:2px 12px}
+.lp-model p{margin:4px 0 10px}.lp-model p:last-child{color:var(--mute);font-size:14px;margin-bottom:0}
+.lp-graph{border:1px solid var(--line);border-radius:8px;margin:16px 0;padding:9px 12px}
+.lp-graph summary{cursor:pointer;font-weight:600}
+.lp-graph-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lp-graph h4{font-size:13px;color:var(--mute);margin:10px 0 5px}
+.lp-graph ul{list-style:none;padding:0;margin:0}
+.lp-graph li{padding:6px 0;border-top:1px solid var(--line);line-height:1.35}
+.lp-graph li span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.lp-graph .lp-link{display:inline;min-height:32px;padding:4px 0;border:0;text-align:left;color:var(--co);background:transparent;font-weight:600}
+.lp-ref{border-top:1px solid var(--line);font-size:13px;margin:10px 0 0;padding-top:8px}
+.lp-questions{display:grid;gap:12px}
+.lp-question{border:1px solid var(--line);border-radius:9px;padding:14px}
+.lp-qtop{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.lp-question h4{font-size:16px;line-height:1.45;margin:7px 0 12px}
+.lp-options{display:grid;gap:6px}.lp-options button{text-align:left;font-size:14px}
+.lp-feedback{border-left:3px solid currentColor;padding:8px 10px;background:var(--zone);font-size:14px}
+.lp-feedback b{display:block}.lp-feedback p{color:var(--ink);margin:4px 0 0}
+.lp-good{color:var(--good)}.lp-wrong{color:var(--weak)}
+.lp-result,.lp-attempt{font-size:12px;font-weight:500}.lp-attempt{color:var(--mute);margin:8px 0}
+.lp-design textarea{width:100%;font:inherit;font-size:15px;display:block;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;margin:5px 0 8px}
+.lp-rubric{background:var(--zone);padding:12px;border-radius:8px;margin-top:12px}
+.lp-rubric p{font-size:13px;color:var(--mute);margin:0 0 8px}.lp-rubric label{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:4px 0}
+.lp-rubric input{accent-color:var(--co);width:18px;height:18px;flex:none;margin-top:3px}
+.lp-footer{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.lp-footer button{font-size:13px}
+.lp-backrefs{display:flex;flex-wrap:wrap;gap:4px}
+@media(max-width:1050px){.lp-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.lp-next{grid-column:1/-1}}
+@media(max-width:799px){.lp-layout{grid-template-columns:minmax(0,1fr)}.lp-map{position:static;max-height:none;display:grid;gap:2px}.lp-summary{padding:12px;gap:8px}.lp-summary .lbl{font-size:11px;line-height:1.3}.lp-summary b{font-size:18px}.lp-map .lp-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.lp-stage h3{grid-column:1/-1}.lp-stage button{grid-template-columns:15px minmax(0,1fr) 8px;padding:7px 4px}.lp-stage button b{font-size:12px}.lp-graph-cols{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Search the reference: N+1, cache, queue, RAG…" aria-label="Search the reference" autocomplete="off"><button id="qclr" type="button" aria-label="Clear search" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Language"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Reference navigation"><a class="brand" href="#home">AI&#8209;Engineer Navigator<small>Reference, practice, prep</small></a><nav class="tabs" aria-label="Sections"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Home</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Learn</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Roadmap</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Glossary</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Explained simply</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Review</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Drill</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Reference</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Architecture</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Common tasks</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Problems & fixes</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Tools</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM in production</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI engineering</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Code patterns</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Practice</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Find the bug</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">System walkthroughs</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Testing</button><button id="t-project" data-tab="project" aria-controls="tab-project">Building a product</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Career</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Interview</button></div></nav></aside><nav class="bnav" aria-label="Sections"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Learn</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Reference</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Practice</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Career</button></nav><span id="content" tabindex="-1"></span>
+<a class="skip" href="#content">Skip to content</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Search the reference: N+1, cache, queue, RAG…" aria-label="Search the reference" autocomplete="off"><button id="qclr" type="button" aria-label="Clear search" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Language"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Reference navigation"><a class="brand" href="#home">AI&#8209;Engineer Navigator<small>Reference, practice, prep</small></a><nav class="tabs" aria-label="Sections"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Home</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Learn</h2><button id="t-learning" data-tab="learning" aria-controls="tab-learning">Understanding path</button><button id="t-route" data-tab="route" aria-controls="tab-route">Roadmap</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Glossary</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Explained simply</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Review</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Drill</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Reference</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Architecture</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Common tasks</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Problems & fixes</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Tools</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM in production</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI engineering</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Code patterns</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Practice</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Find the bug</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">System walkthroughs</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Testing</button><button id="t-project" data-tab="project" aria-controls="tab-project">Building a product</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Career</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Interview</button></div></nav></aside><nav class="bnav" aria-label="Sections"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Learn</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Reference</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Practice</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Career</button></nav><span id="content" tabindex="-1"></span>
 <div id="tab-home" role="region" class="tp" aria-labelledby="t-home" hidden>
 <section class="pintro hm-hero">
 <h2>AI Engineer Navigator</h2>
 <p class="hm-lead">A free reference for developers who want to build systems on large language models (LLMs). How such systems work, which decisions go into them and why — and how to explain all that in an interview.</p>
-<div class="hm-acts"><a class="hm-btn hm-main" id="hm-go" href="#route">Start with week 1</a><a class="hm-btn" href="#dict">Open the glossary</a></div>
+<div class="hm-acts"><a class="hm-btn hm-main" href="#learning">Start the understanding path</a><a class="hm-btn" id="hm-go" href="#route">Start with week 1</a><a class="hm-btn" href="#dict">Open the glossary</a></div>
 </section>
 <div class="pmain hm">
 <section class="hm-blk"><h3>Who it’s for</h3>
@@ -561,6 +606,13 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 <p>45 interview-style questions: system design, Python, defending your project, production problems, LLM and RAG, behavioral. Plus an end-to-end chain of 7 questions about one online store. Timer, a “what you should have mentioned” checklist and attempt history.</p>
 </section>
 <div class="pmain"><section class="cdw" id="dr-main"></section><section class="cdw" id="dr-box" aria-live="polite"></section><section class="cdw" id="dr-hist"></section></div>
+</div>
+<div id="tab-learning" role="region" class="tp" aria-labelledby="t-learning" hidden>
+<section class="pintro">
+<h2>Understanding path</h2>
+<p>One end-to-end example: an audio transcription service. From foundations to design and operations. Answer in your own words, then review.</p>
+</section>
+<div class="pmain" id="lp-root"></div>
 </div>
 <div id="tab-route" role="region" class="tp" aria-labelledby="t-route" hidden>
 <section class="pintro">
@@ -1374,17 +1426,18 @@ const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("hm-go"
 el("rt-list").addEventListener("change",e=>{const c=e.target.closest("[data-rt]");if(!c)return;rtS[c.dataset.rt]=c.checked;try{localStorage.setItem("archnav-route",JSON.stringify(rtS))}catch(err){}rtProg()});
 el("rt-now").addEventListener("click",()=>{const cw=Math.max(0,Math.min(RT.length-1,rtWeek()));el("w-"+(cw+1)).scrollIntoView({behavior:"smooth",block:"start"})});
 rtProg();
-const SECOF={home:"home",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Learn",ref:"Reference",prac:"Practice",car:"Career"},lastIn={};
+const SECOF={home:"home",learning:"learn",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Learn",ref:"Reference",prac:"Practice",car:"Career"},lastIn={};
 const show=t=>{const sec=SECOF[t];Object.keys(SECOF).forEach(x=>{el("tab-"+x).hidden=x!==t;const b=el("t-"+x);if(x===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});lastIn[sec]=t;document.body.dataset.sec=sec;document.querySelectorAll(".bnav [data-sec]").forEach(b=>b.setAttribute("aria-current",b.dataset.sec===sec));el("crumb").innerHTML=(SECN[sec]?`<i>${SECN[sec]} <span aria-hidden="true">/</span> </i>`:"")+`<b>${el("t-"+t).firstChild.textContent}</b>`;document.title=t==="home"?"AI Engineer Navigator":`${el("t-"+t).firstChild.textContent} — AI Engineer Navigator`;el("bott").style.display=t==="arch"?"":"none";const cb=el("t-"+t),r=cb.closest(".snav");if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=cb.offsetLeft-16;if(t==="cards")cdStart()};
 document.querySelector(".bnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const t=lastIn[b.dataset.sec]||Object.keys(SECOF).find(k=>SECOF[k]===b.dataset.sec);history.replaceState(null,"","#"+t);show(t);window.scrollTo(0,0)});
 const setTop=()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px");setTop();window.addEventListener("resize",setTop);
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,0)});
-const tabOf=()=>["#home","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
+const tabOf=()=>["#home","#learning","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
 el("hm-go").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"","#route");show("route");const cw=Math.min(RT.length-1,rtWeek());if(cw>0)el("w-"+(cw+1)).scrollIntoView({block:"start"});else window.scrollTo(0,0)});
 window.addEventListener("hashchange",()=>{show(tabOf());window.scrollTo(0,0)});
 show(tabOf());
-const TABN={eli5:"Explained simply",arch:"Architecture",route:"Roadmap",dict:"Glossary",project:"Building a product",patterns:"Common tasks",fixes:"Problems & fixes",cases:"System walkthroughs",tests:"Testing",interview:"Interview",drill:"Drill",tools:"Tools",bugs:"Find the bug",llmops:"LLM in production",cards:"Review",gof:"Code patterns",ai:"AI engineering"};
-const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
+const TABN={learning:"Understanding path",eli5:"Explained simply",arch:"Architecture",route:"Roadmap",dict:"Glossary",project:"Building a product",patterns:"Common tasks",fixes:"Problems & fixes",cases:"System walkthroughs",tests:"Testing",interview:"Interview",drill:"Drill",tools:"Tools",bugs:"Find the bug",llmops:"LLM in production",cards:"Review",gof:"Code patterns",ai:"AI engineering"};
+let learningOpen=null;
+const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);if(t==="learning"&&learningOpen){learningOpen(id);return}const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go-tab]");if(!a)return;e.preventDefault();el("qres").hidden=true;document.querySelectorAll("dialog[open]").forEach(d=>d.close());go(a.dataset.goTab,a.dataset.goId)});
 const IX=[];
 D.forEach(d=>IX.push({t:"arch",id:"s-"+d.id,n:"Step: "+d.n,x:[d.n,d.q,I[d.id],...d.o.map(o=>[o.n,W[o.id],o.when,...o.pro,...o.con].join(" ")),...(IQ[d.id]||[]).flat()].join(" ")}));
@@ -1439,6 +1492,152 @@ Object.entries(EA).forEach(([sid,e])=>{const d=el("det-"+sid);if(!d)return;const
 const DM={base:"app",net:"net",db:"db",queue:"cache",sec:"auth",ops:"run",llm:"llm",rag:"know",agent:"orch"};
 Object.entries(DM).forEach(([g,e])=>{const s=document.querySelector(`#g-${g} .why`),t=ET.find(x=>x.id===e);if(s&&t)s.insertAdjacentHTML("afterend",`<p class="xl eli-link"><a href="#eli5" data-go-tab="eli5" data-go-id="e-${t.id}">Explain this topic simply →</a></p>`)});
 ET.forEach(t=>{const e={t:"eli5",id:"e-"+t.id,n:"Simply: "+t.n,x:"simple explain like I am five eli5 "+t.n+" "+t.a+" "+t.w+" "+t.k.join(" ")};e.lx=e.x.toLowerCase();IX.push(e)});
+}
+
+/* ---------- learning path ---------- */
+{
+const LP={"version":1,"lessons":[{"id":"runtime","stage":"base","title":"Process, CPU and RAM","model":"Code on disk is instructions. The OS starts a process and gives it a virtual address space; the CPU executes instructions, RAM holds working data.","boundary":"A file survives a process restart; data only in RAM does not. Virtual memory is not the same as physical RAM.","requires":[],"refs":["g-base","e-app"],"questions":[{"id":"runtime-basic","prompt":"What executes program instructions?","options":[{"id":"a","text":"CPU"},{"id":"b","text":"SSD"},{"id":"c","text":"RAM"}],"correct":"a","why":"The CPU executes instructions; memory stores data and instructions."},{"id":"runtime-special","prompt":"What happens to an in-memory Python job dictionary after a process crash and restart?","options":[{"id":"a","text":"It is lost unless persisted outside the process"},{"id":"b","text":"The OS automatically restores the values"},{"id":"c","text":"Another process gets the same dictionary"}],"correct":"a","why":"Processes have isolated address spaces; durability requires external storage."}],"design":"Sketch where code, audio, model and job status live before and after a service restart.","rubric":["Disk, RAM and data outside the process are distinguished.","Identifies what must be reloaded and what survives a crash."]},{"id":"network","stage":"base","title":"Network, DNS and HTTP","model":"A client resolves an address via DNS; for HTTPS it establishes a secure connection and sends an HTTP request. The server replies with a status and data.","boundary":"An HTTP response confirms only the stated operation outcome, not every later action. A timeout does not prove the server did nothing.","requires":[{"id":"runtime","why":"A running process receives requests on a network interface."}],"refs":["e-net","g-net"],"questions":[{"id":"network-basic","prompt":"What is the role of DNS?","options":[{"id":"a","text":"Resolve names into network addresses and other records"},{"id":"b","text":"Encrypt the HTTP request body"},{"id":"c","text":"Execute API code"}],"correct":"a","why":"DNS helps locate an address; TLS protects HTTPS traffic."},{"id":"network-special","prompt":"POST /jobs returns 202 Accepted. What does the client know?","options":[{"id":"a","text":"The request was accepted for processing; completion is not guaranteed"},{"id":"b","text":"Transcription definitely finished"},{"id":"c","text":"A GPU is definitely already running this job"}],"correct":"a","why":"202 indicates acceptance, not successful completion."}],"design":"Design an API for long transcription: submit, check status, retrieve result. What does the client see on timeout?","rubric":["A job identifier and separate status lookup exist.","Acceptance or timeout is not treated as completion."]},{"id":"storage","stage":"base","title":"Storage, databases and transactions","model":"Audio can be stored as an object; the database holds metadata, owner and status. A transaction groups database changes into an atomic operation.","boundary":"A transaction in one database does not make writes to an independent object store atomic.","requires":[{"id":"runtime","why":"Job status must outlive the process."},{"id":"network","why":"The API returns status read from storage."}],"refs":["e-db","e-files","g-db"],"questions":[{"id":"storage-basic","prompt":"Where should job status live so two processes can see it and it survives restart?","options":[{"id":"a","text":"In a durable database accessible to both"},{"id":"b","text":"In a variable in one process"},{"id":"c","text":"In a previous request's HTTP header"}],"correct":"a","why":"A shared durable database keeps state independently of a particular process."},{"id":"storage-special","prompt":"A database transaction rolls back after a successful upload to an independent S3-compatible store. What about the object?","options":[{"id":"a","text":"It may remain without a database record"},{"id":"b","text":"The database rollback automatically deletes it"},{"id":"c","text":"The whole database is now unavailable"}],"correct":"a","why":"Operations in different systems have different atomicity boundaries."}],"design":"Design a minimal job schema and a cleanup strategy for audio without a matching record.","rubric":["Includes job_id, owner_id, object_key, status and status transitions.","Handles a failure between writes and repeatable cleanup with a safe grace period."]},{"id":"concurrency","stage":"special","title":"Asynchrony and parallelism","model":"Async I/O lets tasks switch while waiting. Parallelism uses multiple compute resources simultaneously.","boundary":"A blocking call inside an event loop stalls other tasks on that loop; async alone does not speed up CPU work.","requires":[{"id":"runtime","why":"Computation and waiting use different process resources."},{"id":"network","why":"Requests often wait for the network or database, not CPU."}],"refs":["g-py","e-scale"],"questions":[{"id":"concurrency-basic","prompt":"Why use async while waiting for a database response?","options":[{"id":"a","text":"To serve other tasks while waiting"},{"id":"b","text":"To make SQL itself ten times faster"},{"id":"c","text":"To increase physical RAM"}],"correct":"a","why":"Async improves waiting efficiency but does not speed up the external operation."},{"id":"concurrency-special","prompt":"An async handler runs a synchronous CPU loop for 30 seconds. What happens to other coroutines on the same event loop?","options":[{"id":"a","text":"They wait until the loop is free"},{"id":"b","text":"They are guaranteed to continue without delay"},{"id":"c","text":"Python automatically moves the loop to the GPU"}],"correct":"a","why":"Without yielding control, the event loop cannot switch to another coroutine."}],"design":"Split file upload, decoding and inference between API and worker. Explain what can be awaited asynchronously.","rubric":["Long compute work does not block the API event loop.","Explains the difference between I/O waiting and compute load."]},{"id":"queue","stage":"special","title":"Queue and workers","model":"The API accepts a job, a broker buffers a message, a worker consumes and processes it. A queue separates intake rate from compute rate.","boundary":"A queue does not create compute capacity: if arrivals continuously exceed throughput, backlog grows.","requires":[{"id":"concurrency","why":"A queue moves heavy work out of the API handler."},{"id":"storage","why":"A message can reference a persisted job_id and audio."}],"refs":["e-jobs","g-queue"],"questions":[{"id":"queue-basic","prompt":"What should an API usually enqueue for a large audio file?","options":[{"id":"a","text":"A job identifier or reference to the stored file"},{"id":"b","text":"Always the entire file in the message"},{"id":"c","text":"All user data and password"}],"correct":"a","why":"A small message connects the worker to durable data."},{"id":"queue-special","prompt":"12 jobs/min arrive; all workers finish 8 jobs/min. How does backlog change over 5 minutes under continuous load?","options":[{"id":"a","text":"Grows by 20 jobs"},{"id":"b","text":"Shrinks by 20 jobs"},{"id":"c","text":"Remains unchanged because of the queue"}],"correct":"a","why":"(12 − 8) × 5 = 20; the queue only accumulates the difference."}],"design":"Choose intake limits and worker count for 12 jobs/min with each worker processing 4 jobs/min.","rubric":["Three workers give exactly 12 jobs/min with no headroom; add headroom or limit intake.","States what to measure: job throughput, queue age and resource utilization."]},{"id":"reliability","stage":"special","title":"Retry, idempotency and failure","model":"With at-least-once delivery a message can arrive again. Idempotency limits the effect of repeated execution; ACK confirms processing to the broker.","boundary":"Unbounded retries can overload a system. ACK after writing the result reduces loss risk, but does not eliminate duplicates.","requires":[{"id":"queue","why":"Redelivery arises at the broker–worker boundary."},{"id":"storage","why":"A unique key and atomic write protect results from duplicates."}],"refs":["e-jobs","g-queue","g-db"],"questions":[{"id":"reliability-basic","prompt":"A worker writes a result but crashes before ACK. What is possible?","options":[{"id":"a","text":"The broker redelivers the message"},{"id":"b","text":"The result is guaranteed to be deleted"},{"id":"c","text":"The broker definitely knows about the database write"}],"correct":"a","why":"A database write and broker acknowledgment are separate operations."},{"id":"reliability-special","prompt":"How do you prevent two concurrent workers from creating duplicate result rows for one job_id?","options":[{"id":"a","text":"A unique job_id constraint and atomic write with conflict handling"},{"id":"b","text":"Check rows with separate SELECTs and no constraint"},{"id":"c","text":"Always repeat INSERT on any error"}],"correct":"a","why":"A pre-write check alone is race-prone; uniqueness must be enforced at write time."}],"design":"Describe recovery for three failures: DB stored job but publishing failed; worker crashed; audio is invalid.","rubric":["Uses an outbox or another reliable way to retry publication.","Retries are bounded; result writes are idempotent; permanent errors do not loop forever."]},{"id":"gpu","stage":"special","title":"GPU, VRAM and inference","model":"A GPU performs many similar computations in parallel. VRAM holds model weights, inputs and intermediates; CPU and RAM also participate in the pipeline.","boundary":"More VRAM does not guarantee faster inference. Batching can improve throughput but increase memory use or individual job latency.","requires":[{"id":"runtime","why":"VRAM is a separate resource from RAM and disk."},{"id":"queue","why":"A worker schedules jobs within limited GPU memory and compute."}],"refs":["e-where","g-base"],"questions":[{"id":"gpu-basic","prompt":"Why keep model weights in VRAM between jobs?","options":[{"id":"a","text":"To avoid reloading them for every job"},{"id":"b","text":"To automatically improve model accuracy"},{"id":"c","text":"To eliminate the need for a CPU"}],"correct":"a","why":"Reusing weights saves loading and transfer; residency alone does not change accuracy."},{"id":"gpu-special","prompt":"Increasing batch size causes more GPU OOM errors. Which first experiment is most useful?","options":[{"id":"a","text":"Measure peak VRAM, throughput and latency at several smaller batch sizes"},{"id":"b","text":"Add HTTP servers without GPU measurements"},{"id":"c","text":"Increase timeout and keep batch unchanged"}],"correct":"a","why":"OOM concerns memory allocation; measurements separate memory limits from performance."}],"design":"Propose a one-GPU experiment: faster-whisper and diarization, a fixed audio set, multiple batch and concurrency settings.","rubric":["Measures RTF, p95 job latency, peak VRAM and errors.","Dataset and model are fixed; quality is evaluated separately if numerical precision changes."]},{"id":"cache","stage":"special","title":"Cache and data freshness","model":"A cache stores a copy of a result or data to reduce latency and load. The key determines which requests are equivalent.","boundary":"TTL limits how long a cache entry is valid but does not itself guarantee freshness or user isolation.","requires":[{"id":"storage","why":"A cache is a derived copy; the source of truth is defined separately."},{"id":"gpu","why":"Reusing a result can avoid expensive inference."}],"refs":["e-cache","g-queue"],"questions":[{"id":"cache-basic","prompt":"What is lost when a cache is cleared and the source of truth is available?","options":[{"id":"a","text":"Fast access to copies; data can be reconstructed"},{"id":"b","text":"Always all original data"},{"id":"c","text":"The CPU's ability to execute instructions"}],"correct":"a","why":"A cache should not be the only copy of data that must persist."},{"id":"cache-special","prompt":"Can transcripts be cached by audio hash alone if the model version or language changes?","options":[{"id":"a","text":"No, the key must include parameters that affect the result"},{"id":"b","text":"Yes, audio always determines one result"},{"id":"c","text":"Yes, if TTL is increased"}],"correct":"a","why":"Identical audio with different settings does not represent the same computation."}],"design":"Design a transcript cache key, update after a model change, and result access.","rubric":["Key includes audio, model version, parameters and required access scope.","Defines source of truth, acceptable freshness and invalidation."]},{"id":"security","stage":"engineer","title":"Authentication and authorization","model":"Authentication answers who the client is; authorization checks whether that client may perform the action on the resource.","boundary":"A valid token does not prove access to someone else's job_id. Check permissions on every operation and cached result delivery.","requires":[{"id":"network","why":"Client identity is conveyed and checked on a request."},{"id":"storage","why":"Resource ownership is stored with metadata."},{"id":"cache","why":"A cache must not bypass access checks."}],"refs":["e-auth","g-sec"],"questions":[{"id":"security-basic","prompt":"How does verifying a JWT signature differ from checking access to a job?","options":[{"id":"a","text":"The signature verifies token integrity; access depends on policy and resource"},{"id":"b","text":"They are the same operation"},{"id":"c","text":"The signature automatically grants access to all jobs"}],"correct":"a","why":"Fully validate the token and check resource permissions separately."},{"id":"security-special","prompt":"Client A guesses client B's job_id. How should result retrieval behave?","options":[{"id":"a","text":"Deny the request if A lacks permission to read B's job"},{"id":"b","text":"Return the result because A is logged in"},{"id":"c","text":"Return the result only on a cache hit"}],"correct":"a","why":"Access control applies independently of token presence or cache status."}],"design":"Define checks for upload, status, result and deletion. How would you limit access through an audio URL?","rubric":["Checks permissions on the specific resource for every operation.","URL is issued after authorization, time-limited and kept out of public logs."]},{"id":"ops","stage":"engineer","title":"Deployment and observability","model":"A container packages an application and dependencies; processes run on a host. Metrics show trends, logs show events, traces show a request's path.","boundary":"Two containers on one GPU do not create a second GPU. A healthy HTTP healthcheck does not prove the queue is processed on time.","requires":[{"id":"queue","why":"Queue age reflects processing falling behind intake."},{"id":"gpu","why":"GPU metrics help distinguish compute shortages from I/O."},{"id":"reliability","why":"Failures, retries and redelivery must be observable."}],"refs":["e-run","g-ops"],"questions":[{"id":"ops-basic","prompt":"What best shows how long a job spent in the queue and on a worker?","options":[{"id":"a","text":"A job_id-correlated trace or timestamped events"},{"id":"b","text":"The interface theme color"},{"id":"c","text":"Only the POST /jobs response code"}],"correct":"a","why":"Correlated events let you calculate the duration of each stage."},{"id":"ops-special","prompt":"The API responds quickly, but p95 queue age rises. What should you check first?","options":[{"id":"a","text":"Arrival and completion rates, worker availability and GPU load"},{"id":"b","text":"Scale only the API immediately"},{"id":"c","text":"Delete all waiting jobs"}],"correct":"a","why":"Locate the bottleneck; a fast API can hide slow processing."}],"design":"Choose four alert signals and an action for each. How would you verify a model update before full rollout?","rubric":["Defines limits for queue age, errors, resources and job latency.","Compares quality on fixed data, with gradual rollout and rollback criteria."]},{"id":"system","stage":"engineer","title":"Assemble the system and test the design","model":"Client → API → database and storage → queue → GPU worker → result. Requirements drive component choices, failure boundaries and latency budget.","boundary":"Complexity is justified by measurable requirements, not the size of an architecture diagram. Every added component has an operational cost.","requires":[{"id":"ops","why":"Metrics verify whether the system meets requirements."},{"id":"security","why":"Every data boundary needs access checks."},{"id":"reliability","why":"The end-to-end scenario must survive partial failures."}],"refs":["e-scale","e-run"],"questions":[{"id":"system-basic","prompt":"How should architecture be chosen for new requirements?","options":[{"id":"a","text":"First establish load, latency, reliability, cost and constraints"},{"id":"b","text":"First choose the maximum number of microservices"},{"id":"c","text":"Always use the same design"}],"correct":"a","why":"Architecture responds to requirements and trade-offs; without them a choice lacks justification."},{"id":"system-special","prompt":"20 audio jobs/min arrive; one GPU sustainably handles 5/min. Which conclusion is correct?","options":[{"id":"a","text":"Four such GPUs nominally provide 20/min with no headroom, assuming linear scaling"},{"id":"b","text":"One extra API resolves the GPU capacity shortage"},{"id":"c","text":"A queue guarantees 20/min processing on one GPU"}],"correct":"a","why":"Capacity is determined by the bottleneck; linear scaling and headroom must be measured."}],"design":"Design a service: 20 audio jobs/min, p95 acceptance-to-result ≤ 5 min, worker failures and private audio. Describe minimum components, one calculation, three failures and a verification plan.","rubric":["Shows end-to-end data flow and justified component boundaries.","Capacity estimate includes headroom; p95 is verified by load testing, not arithmetic.","Accounts for duplicates, failures, authorization and observability signals."]}]};
+const lessons=LP.lessons, byId=new Map(lessons.map(l=>[l.id,l])), root=el("lp-root");
+const key="archnav-learning-v1";
+const stageNames={base:"Foundations",special:"Specialization",engineer:"Engineering"};
+const questionNames=["Foundation question","Specialist question"];
+const obj=(v)=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+const txt=(v)=>typeof v==="string"?v.slice(0,6000):"";
+const validOption=(q,id)=>q.options.some(o=>o.id===id);
+let raw={};try{raw=obj(JSON.parse(localStorage.getItem(key)||"{}"))}catch(e){}
+if(raw.version!==LP.version)raw={};
+const state={version:LP.version,selected:byId.has(raw.selected)?raw.selected:lessons[0].id,answers:{},notes:{},reviews:{}};
+for(const l of lessons){
+ for(const q of l.questions){
+  const a=obj(obj(raw.answers)[q.id]);
+  if(validOption(q,a.first)&&validOption(q,a.last)&&Number.isSafeInteger(a.attempts)&&a.attempts>0)state.answers[q.id]={first:a.first,last:a.last,attempts:a.attempts};
+ }
+ const note=txt(obj(raw.notes)[l.id]);if(note)state.notes[l.id]=note;
+ const r=obj(raw.reviews)[l.id];
+ if(note.trim()&&Array.isArray(r))state.reviews[l.id]=[...new Set(r.filter(i=>Number.isInteger(i)&&i>=0&&i<l.rubric.length))];
+}
+let active=state.selected, revealed=new Set(Object.keys(state.reviews)), retrying=new Set(), storageFailed=false;
+const persist=()=>{state.selected=active;try{localStorage.setItem(key,JSON.stringify(state));storageFailed=false}catch(e){storageFailed=true}};
+const passed=q=>state.answers[q.id]?.last===q.correct;
+const checked=l=>l.questions.every(passed);
+const reviewed=l=>Boolean(state.notes[l.id]?.trim())&&(state.reviews[l.id]?.length||0)===l.rubric.length;
+const completed=l=>checked(l)&&reviewed(l);
+const E=esc;
+const status=l=>completed(l)?"Self-review complete":checked(l)?"Quiz passed":l.questions.some(q=>state.answers[q.id])?"In progress":"Not started";
+const ready=l=>l.requires.every(r=>checked(byId.get(r.id)));
+const nextRecommended=()=>lessons.find(l=>!completed(l)&&ready(l))||lessons.find(l=>!completed(l));
+const button=(l,label=l.title)=>`<button type="button" class="lp-link" data-lp-open="${l.id}">${E(label)}</button>`;
+const ordered=q=>{const n=[...q.id].reduce((a,c)=>a+c.charCodeAt(0),0)%q.options.length;return q.options.slice(n).concat(q.options.slice(0,n))};
+function refHTML(l){
+ return l.refs.map(id=>{const s=el(id), h=s?.querySelector("h3,h2");if(!s||!h)return "";
+  const heading=h.cloneNode(true);heading.querySelectorAll("button").forEach(b=>b.remove());
+  return `<a href="#${s.closest(".tp").id.slice(4)}" data-go-tab="${s.closest(".tp").id.slice(4)}" data-go-id="${id}">${E(heading.textContent.trim())}</a>`;
+ }).filter(Boolean).join(" · ");
+}
+function graphHTML(l){
+ const prereq=l.requires.map(r=>`<li>${button(byId.get(r.id))}<span>${E(r.why)}</span></li>`).join("");
+ const dependents=lessons.flatMap(n=>n.requires.filter(r=>r.id===l.id).map(r=>`<li>${button(n)}<span>${E(r.why)}</span></li>`)).join("");
+ return `<details class="lp-graph" ${l.requires.length&&!ready(l)?"open":""}>
+ <summary>Topic connections (${l.requires.length} ← · → ${lessons.filter(n=>n.requires.some(r=>r.id===l.id)).length})</summary>
+ <div class="lp-graph-cols"><div><h4>Depends on</h4>${prereq?`<ul>${prereq}</ul>`:`<p class="mut">Starting topic</p>`}</div>
+ <div><h4>Required for</h4>${dependents?`<ul>${dependents}</ul>`:`<p class="mut">Final challenge</p>`}</div></div>
+ <p class="lp-ref"><b>Further reading:</b> ${refHTML(l)}</p></details>`;
+}
+function questionHTML(q,i){
+ const a=state.answers[q.id], done=a&&!retrying.has(q.id), good=passed(q);
+ return `<section class="lp-question" id="lp-q-${q.id}">
+ <div class="lp-qtop"><span class="k lbl">${E(questionNames[i])}</span>${a?`<span class="lp-result ${good?"lp-good":"lp-wrong"}">${good?"Correct":"Needs review"}</span>`:""}</div>
+ <h4>${E(q.prompt)}</h4>
+ ${done?`<div class="lp-feedback ${good?"lp-good":"lp-wrong"}" role="status"><b>${E(q.options.find(o=>o.id===a.last).text)}</b><p>${E(q.why)}</p></div>
+ <p class="lp-attempt">First attempt: ${a.first===q.correct?"correct":"incorrect"} · ${"Attempts:"} ${a.attempts}</p><button type="button" data-lp-retry="${q.id}">${good?"Answer again":"Try again"}</button>`:
+ `<div class="lp-options">${ordered(q).map(o=>`<button type="button" data-lp-answer="${q.id}" data-option="${o.id}">${E(o.text)}</button>`).join("")}</div>`}
+ </section>`;
+}
+function reflectionHTML(l){
+ const note=state.notes[l.id]||"", seen=revealed.has(l.id), checks=state.reviews[l.id]||[];
+ return `<section class="lp-question lp-design" id="lp-design">
+ <div class="lp-qtop"><span class="k lbl">Engineering challenge</span>${reviewed(l)?'<span class="lp-result lp-good">'+E("Self-reviewed")+'</span>':""}</div>
+ <h4>${E(l.design)}</h4>
+ <label class="lbl" for="lp-note">Your solution (in your own words)</label>
+ <textarea id="lp-note" maxlength="6000" rows="4" placeholder="Explain your solution, reasons and limitations.">${E(note)}</textarea>
+ <button type="button" id="lp-reveal" ${note.trim()?"":"disabled"}>${seen?"Show criteria again":"Compare against criteria"}</button>
+ ${seen?`<div class="lp-rubric"><p>Mark only what your answer actually contains. This is self-review, not automated grading.</p>
+ ${l.rubric.map((r,i)=>`<label><input type="checkbox" data-lp-check="${i}" ${checks.includes(i)?"checked":""} ${note.trim()?"":"disabled"}><span>${E(r)}</span></label>`).join("")}</div>`:""}</section>`;
+}
+function summaryHTML(){
+ const qs=lessons.flatMap(l=>l.questions), attempted=qs.filter(q=>state.answers[q.id]).length, correct=qs.filter(passed).length,
+ first=qs.filter(q=>state.answers[q.id]?.first===q.correct).length, rev=lessons.filter(reviewed).length, next=nextRecommended();
+ return `<div class="lp-summary"><div><span class="lbl">Currently correct answers</span><b data-lp-score>${correct}/${qs.length}</b></div>
+ <div><span class="lbl">Correct on first attempt</span><b>${first}/${attempted||0}</b></div>
+ <div><span class="lbl">Engineering self-reviews</span><b>${rev}/${lessons.length}</b></div>
+ <div class="lp-next">${next?button(next,"Continue in order"):"All tasks reviewed. Repeat them later without hints."}</div></div>
+ ${storageFailed?'<p class="lp-wrong">'+E("Could not save progress in the browser.")+'</p>':""}`;
+}
+function render(focusId){
+ const l=byId.get(active), idx=lessons.indexOf(l);
+ root.innerHTML=`<div id="lp-summary">${summaryHTML()}</div>
+ <div class="lp-layout"><nav class="lp-map" aria-label="Topic sequence">
+ ${Object.entries(stageNames).map(([stage,name])=>`<div class="lp-stage"><h3>${E(name)}</h3>
+ ${lessons.filter(n=>n.stage===stage).map(n=>`<button type="button" id="lp-${n.id}" data-lp-open="${n.id}" aria-current="${n.id===l.id?"step":"false"}"><span class="lp-stepno">${lessons.indexOf(n)+1}</span><span><b>${E(n.title)}</b><small>${E(status(n))}${!ready(n)?" · "+E("Prerequisites pending"):""}</small></span><span class="lp-dot ${completed(n)?"lp-done":checked(n)?"lp-tested":""}" aria-hidden="true"></span></button>`).join("")}</div>`).join("")}
+ </nav>
+ <article class="lp-lesson" id="lp-lesson" tabindex="-1"><div class="lp-title"><span class="lbl">${E(stageNames[l.stage])} · ${idx+1}/${lessons.length}</span><h3>${E(l.title)}</h3></div>
+ <div class="lp-model"><p>${E(l.model)}</p><p><b>Limit:</b> ${E(l.boundary)}</p></div>
+ ${graphHTML(l)}
+ <div class="lp-questions">${l.questions.map(questionHTML).join("")}${reflectionHTML(l)}</div>
+ <div class="lp-footer">${idx?button(lessons[idx-1],"Previous topic"):"<span></span>"}
+ ${idx+1<lessons.length?button(lessons[idx+1],"Next topic"):""}</div></article></div>`;
+ if(focusId){const target=el(focusId);if(target)target.focus({preventScroll:true})}
+}
+function open(id,scroll=true){
+ const n=String(id).replace(/^lp-/,"");if(!byId.has(n))return;
+ active=n;retrying.clear();persist();render(scroll?"lp-lesson":undefined);
+ if(scroll)el("lp-lesson").scrollIntoView({block:"start"});
+}
+learningOpen=id=>open(id,true);
+root.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.lpOpen){open(b.dataset.lpOpen);return}
+ const l=byId.get(active);
+ if(b.dataset.lpAnswer){
+  const q=l.questions.find(x=>x.id===b.dataset.lpAnswer);
+  if(!q||!validOption(q,b.dataset.option)||(state.answers[q.id]&&!retrying.has(q.id)))return;
+  const a=state.answers[q.id];state.answers[q.id]={first:a?.first||b.dataset.option,last:b.dataset.option,attempts:Math.min((a?.attempts||0)+1,Number.MAX_SAFE_INTEGER)};
+  retrying.delete(q.id);persist();render();el("lp-q-"+q.id).querySelector("[data-lp-retry]")?.focus();return;
+ }
+ if(b.dataset.lpRetry){
+  retrying.add(b.dataset.lpRetry);render();el("lp-q-"+b.dataset.lpRetry).querySelector("button")?.focus();return;
+ }
+ if(b.id==="lp-reveal"&&state.notes[l.id]?.trim()){
+  revealed.add(l.id);persist();render("lp-reveal");
+ }
+});
+root.addEventListener("input",e=>{
+ if(e.target.id!=="lp-note")return;
+ const l=byId.get(active);state.notes[l.id]=txt(e.target.value);delete state.reviews[l.id];persist();
+ // Do not replace the textarea during typing. Rubric marks become stale on edit.
+ el("lp-reveal").disabled=!state.notes[l.id].trim();
+ root.querySelectorAll("[data-lp-check]").forEach(c=>{c.checked=false;c.disabled=!state.notes[l.id].trim()});
+ root.querySelector("#lp-design .lp-result")?.remove();
+ el("lp-summary").innerHTML=summaryHTML();
+ const mapNode=el("lp-"+l.id);mapNode.querySelector("small").textContent=status(l)+(ready(l)?"":" · "+"Prerequisites pending");mapNode.querySelector(".lp-dot").className="lp-dot"+(checked(l)?" lp-tested":"");
+});
+root.addEventListener("change",e=>{
+ const c=e.target.closest("[data-lp-check]");if(!c)return;
+ const l=byId.get(active), i=Number(c.dataset.lpCheck);if(!state.notes[l.id]?.trim()||!Number.isInteger(i)||i<0||i>=l.rubric.length)return;
+ const marks=new Set(state.reviews[l.id]||[]);c.checked?marks.add(i):marks.delete(i);state.reviews[l.id]=[...marks];persist();render();
+ root.querySelector('[data-lp-check="'+i+'"]')?.focus({preventScroll:true});
+});
+// Reciprocal links from established reference sections and global search.
+for(const l of lessons){
+ const x=l.title+" "+l.model+" "+l.boundary+" "+l.questions.map(q=>q.prompt).join(" ");
+ IX.push({t:"learning",id:"lp-"+l.id,n:l.title,x,lx:x.toLowerCase()});
+ for(const id of l.refs){
+  const s=el(id);if(!s)continue;
+  let r=s.querySelector(".lp-backrefs");if(!r){r=document.createElement("p");r.className="lp-backrefs xl";s.append(r)}
+  const a=document.createElement("a");a.href="#learning";a.dataset.goTab="learning";a.dataset.goId="lp-"+l.id;a.textContent="Understanding path: "+l.title;r.append(a,document.createTextNode(" · "));
+ }
+}
+render();
 }
 }
 
