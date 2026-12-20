@@ -1,0 +1,2754 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "cpu",
+      "domain": "systems",
+      "level": "foundation",
+      "title": "CPU и исполнение инструкций",
+      "summary": "CPU исполняет команды; ядра, частота, кеш и характер нагрузки влияют на производительность.",
+      "references": [
+        "g-base",
+        "lp-runtime"
+      ]
+    },
+    {
+      "id": "memory",
+      "domain": "systems",
+      "level": "foundation",
+      "title": "RAM, кеш CPU и виртуальная память",
+      "summary": "Иерархия памяти меняет задержку доступа; адресное пространство процесса не равно физической RAM.",
+      "references": [
+        "g-base",
+        "lp-runtime"
+      ]
+    },
+    {
+      "id": "persistent-storage",
+      "domain": "storage",
+      "level": "foundation",
+      "title": "Долговечное хранение",
+      "summary": "Данные на устойчивом носителе могут пережить перезапуск; гарантия зависит от записи и отказоустойчивости.",
+      "references": [
+        "g-db",
+        "lp-storage"
+      ]
+    },
+    {
+      "id": "process",
+      "domain": "systems",
+      "level": "foundation",
+      "title": "Процессы и ОС",
+      "summary": "ОС управляет процессами, памятью, планированием и доступом к аппаратным ресурсам.",
+      "references": [
+        "g-base",
+        "lp-runtime"
+      ]
+    },
+    {
+      "id": "parallelism",
+      "domain": "concurrency",
+      "level": "mechanism",
+      "title": "Потоки и параллелизм",
+      "summary": "Потоки делят адресное пространство процесса; параллелизм требует одновременно доступных вычислительных ресурсов.",
+      "references": [
+        "g-py",
+        "lp-concurrency"
+      ]
+    },
+    {
+      "id": "async-io",
+      "domain": "concurrency",
+      "level": "mechanism",
+      "title": "Асинхронный I/O",
+      "summary": "Во время ожидания ввода-вывода event loop может выполнять другие задачи; это не ускоряет сам CPU-расчёт.",
+      "references": [
+        "g-py",
+        "lp-concurrency"
+      ]
+    },
+    {
+      "id": "race",
+      "domain": "concurrency",
+      "level": "mechanism",
+      "title": "Гонки и критические секции",
+      "summary": "При конкурентном доступе порядок операций влияет на результат; синхронизация защищает инварианты.",
+      "references": [
+        "g-py",
+        "lp-concurrency"
+      ]
+    },
+    {
+      "id": "virtualization",
+      "domain": "systems",
+      "level": "mechanism",
+      "title": "Виртуализация и контейнеры",
+      "summary": "VM виртуализирует машину; контейнер изолирует процессы и ресурсы, обычно разделяя ядро хоста.",
+      "references": [
+        "e-run",
+        "g-ops",
+        "lp-ops"
+      ]
+    },
+    {
+      "id": "gpu",
+      "domain": "systems",
+      "level": "mechanism",
+      "title": "GPU, VRAM и ускорители",
+      "summary": "GPU полезен для параллельных вычислений; память устройства, передачи данных и пропускная способность ограничены.",
+      "references": [
+        "e-where",
+        "lp-gpu"
+      ]
+    },
+    {
+      "id": "network",
+      "domain": "api",
+      "level": "foundation",
+      "title": "Сеть, IP и маршрутизация",
+      "summary": "Пакеты адресуются и проходят через сеть; задержка, потери и доступность могут различаться по пути.",
+      "references": [
+        "g-net",
+        "e-net",
+        "lp-network"
+      ]
+    },
+    {
+      "id": "dns",
+      "domain": "api",
+      "level": "mechanism",
+      "title": "DNS",
+      "summary": "DNS разрешает имена в записи, включая адреса; кеширование влияет на время распространения изменений.",
+      "references": [
+        "g-net",
+        "lp-network"
+      ]
+    },
+    {
+      "id": "tcp-udp",
+      "domain": "api",
+      "level": "mechanism",
+      "title": "TCP и UDP",
+      "summary": "TCP предоставляет упорядоченный надёжный поток байтов; UDP передаёт датаграммы без таких гарантий.",
+      "references": [
+        "g-net",
+        "e-talk"
+      ]
+    },
+    {
+      "id": "tls",
+      "domain": "privacy",
+      "level": "mechanism",
+      "title": "TLS и защищённый транспорт",
+      "summary": "TLS защищает целостность и конфиденциальность канала и проверяет идентичность по настроенному доверию.",
+      "references": [
+        "g-net",
+        "g-sec"
+      ]
+    },
+    {
+      "id": "http",
+      "domain": "api",
+      "level": "foundation",
+      "title": "HTTP и API-контракты",
+      "summary": "HTTP задаёт семантику запросов и ответов; API определяет операции, данные, ошибки и правила совместимости.",
+      "references": [
+        "g-net",
+        "e-talk",
+        "lp-network"
+      ]
+    },
+    {
+      "id": "domain-model",
+      "domain": "model",
+      "level": "foundation",
+      "title": "Доменная модель и инварианты",
+      "summary": "Модель описывает сущности, отношения и условия, которые должны сохраняться при бизнес-операциях.",
+      "references": [
+        "g-patterns",
+        "e-app"
+      ]
+    },
+    {
+      "id": "state-machine",
+      "domain": "model",
+      "level": "mechanism",
+      "title": "Состояния и workflow",
+      "summary": "Явные допустимые переходы не дают произвольно менять состояние заказа, платежа или документа.",
+      "references": [
+        "g-patterns",
+        "e-app"
+      ]
+    },
+    {
+      "id": "schema",
+      "domain": "model",
+      "level": "foundation",
+      "title": "Схема данных и ограничения",
+      "summary": "Первичные и внешние ключи, уникальность и ограничения выражают часть инвариантов на уровне данных.",
+      "references": [
+        "g-db",
+        "e-db",
+        "lp-storage"
+      ]
+    },
+    {
+      "id": "sql",
+      "domain": "storage",
+      "level": "foundation",
+      "title": "Реляционная БД и SQL",
+      "summary": "SQL позволяет читать и изменять связанные данные; план выполнения и индексы определяют стоимость запроса.",
+      "references": [
+        "g-db",
+        "e-db",
+        "lp-storage"
+      ]
+    },
+    {
+      "id": "index",
+      "domain": "search",
+      "level": "mechanism",
+      "title": "Индексы базы данных",
+      "summary": "Индекс ускоряет подходящие запросы ценой места и дополнительной работы при записи.",
+      "references": [
+        "g-db",
+        "e-db"
+      ]
+    },
+    {
+      "id": "transactions",
+      "domain": "consistency",
+      "level": "mechanism",
+      "title": "Транзакции и ACID",
+      "summary": "Транзакция объединяет операции в определённой системе хранения; её гарантии имеют границы.",
+      "references": [
+        "g-db",
+        "lp-storage"
+      ]
+    },
+    {
+      "id": "isolation",
+      "domain": "consistency",
+      "level": "mechanism",
+      "title": "Изоляция транзакций",
+      "summary": "Уровень изоляции определяет, какие эффекты совместного выполнения транзакций могут наблюдаться.",
+      "references": [
+        "g-db",
+        "lp-reliability"
+      ]
+    },
+    {
+      "id": "locking",
+      "domain": "concurrency",
+      "level": "engineering",
+      "title": "Блокировки и optimistic concurrency",
+      "summary": "Блокировки ограничивают совместный доступ; версия или compare-and-swap выявляет конфликт записи и требует обработки.",
+      "references": [
+        "g-db",
+        "g-py"
+      ]
+    },
+    {
+      "id": "idempotency",
+      "domain": "consistency",
+      "level": "mechanism",
+      "title": "Идемпотентность",
+      "summary": "Повтор операции с тем же идентификатором должен иметь согласованный эффект, а не создавать новые побочные действия.",
+      "references": [
+        "g-queue",
+        "lp-reliability"
+      ]
+    },
+    {
+      "id": "ledger",
+      "domain": "consistency",
+      "level": "engineering",
+      "title": "Ledger и двойная запись",
+      "summary": "Журнал проводок хранит изменения; проводки операции должны балансироваться, а исправления отражаться новыми записями.",
+      "references": [
+        "g-db",
+        "lp-storage"
+      ]
+    },
+    {
+      "id": "replication",
+      "domain": "storage",
+      "level": "mechanism",
+      "title": "Репликация и отставание",
+      "summary": "Реплики копируют состояние; режим подтверждения записи определяет возможную потерю и задержку чтения копии.",
+      "references": [
+        "g-db",
+        "e-scale"
+      ]
+    },
+    {
+      "id": "partitioning",
+      "domain": "storage",
+      "level": "mechanism",
+      "title": "Партиционирование и sharding",
+      "summary": "Разделение данных по ключу распределяет нагрузку; плохой ключ создаёт горячие разделы и дорогие межшардовые операции.",
+      "references": [
+        "g-db",
+        "e-scale"
+      ]
+    },
+    {
+      "id": "distributed-consistency",
+      "domain": "consistency",
+      "level": "engineering",
+      "title": "Распределённая согласованность",
+      "summary": "Несколько узлов могут видеть разные версии; гарантия согласованности задаётся контрактом, протоколом и условиями отказа.",
+      "references": [
+        "g-db",
+        "e-scale"
+      ]
+    },
+    {
+      "id": "timeouts",
+      "domain": "reliability",
+      "level": "mechanism",
+      "title": "Таймауты и неопределённый исход",
+      "summary": "Таймаут ограничивает ожидание, но не доказывает, что удалённая операция не выполнена.",
+      "references": [
+        "g-net",
+        "lp-network"
+      ]
+    },
+    {
+      "id": "retry",
+      "domain": "reliability",
+      "level": "engineering",
+      "title": "Retry, backoff и circuit breaker",
+      "summary": "Повтор с ограничением и задержкой помогает при временном сбое; circuit breaker может прекратить обращения к нездоровой зависимости.",
+      "references": [
+        "g-queue",
+        "lp-reliability"
+      ]
+    },
+    {
+      "id": "queue",
+      "domain": "messaging",
+      "level": "mechanism",
+      "title": "Очереди и воркеры",
+      "summary": "Очередь буферизует задачи и отделяет темп приёма от темпа обработки; накопление не создаёт вычислительную мощность.",
+      "references": [
+        "g-queue",
+        "e-jobs",
+        "lp-queue"
+      ]
+    },
+    {
+      "id": "delivery",
+      "domain": "messaging",
+      "level": "mechanism",
+      "title": "Подтверждения и гарантии доставки",
+      "summary": "ACK и повторная доставка зависят от брокера и конфигурации; доставка сообщения не равна ровно одному бизнес-эффекту.",
+      "references": [
+        "g-queue",
+        "lp-reliability"
+      ]
+    },
+    {
+      "id": "pubsub",
+      "domain": "messaging",
+      "level": "mechanism",
+      "title": "Pub/Sub и маршрутизация событий",
+      "summary": "Издатель не обязан знать потребителей; модель подписки определяет, кто получит событие и как оно сохраняется.",
+      "references": [
+        "g-queue",
+        "e-talk"
+      ]
+    },
+    {
+      "id": "event-log",
+      "domain": "messaging",
+      "level": "mechanism",
+      "title": "Журнал событий и replay",
+      "summary": "Упорядоченные в пределах раздела события можно повторно читать; порядок между разделами не гарантирован без дополнительного протокола.",
+      "references": [
+        "g-queue"
+      ]
+    },
+    {
+      "id": "outbox",
+      "domain": "consistency",
+      "level": "engineering",
+      "title": "Transactional outbox",
+      "summary": "Изменение данных и запись события в outbox одной БД атомарны; отдельная публикация может повториться.",
+      "references": [
+        "g-db",
+        "g-queue",
+        "lp-reliability"
+      ]
+    },
+    {
+      "id": "saga",
+      "domain": "consistency",
+      "level": "engineering",
+      "title": "Saga и компенсации",
+      "summary": "Бизнес-процесс между системами использует локальные операции, компенсации и явную модель частичного успеха.",
+      "references": [
+        "g-patterns",
+        "g-queue"
+      ]
+    },
+    {
+      "id": "reconciliation",
+      "domain": "consistency",
+      "level": "engineering",
+      "title": "Сверка и восстановление журнала",
+      "summary": "Сопоставление независимых журналов обнаруживает пропуски и дубли; корректировки должны быть прослеживаемы.",
+      "references": [
+        "g-db"
+      ]
+    },
+    {
+      "id": "latency-throughput",
+      "domain": "performance",
+      "level": "foundation",
+      "title": "Задержка, throughput и p95",
+      "summary": "Задержка — время одной операции, throughput — число операций за единицу времени; хвосты распределения важны.",
+      "references": [
+        "e-scale",
+        "lp-ops"
+      ]
+    },
+    {
+      "id": "capacity",
+      "domain": "performance",
+      "level": "engineering",
+      "title": "Расчёт мощности и запас",
+      "summary": "Сравнивают входной поток с устойчивой скоростью обработки, ресурсами и пиковым спросом.",
+      "references": [
+        "e-scale",
+        "lp-queue",
+        "lp-system"
+      ]
+    },
+    {
+      "id": "backpressure",
+      "domain": "messaging",
+      "level": "engineering",
+      "title": "Backpressure, квоты и сброс нагрузки",
+      "summary": "Ограничение приёма, буферов или потребителей предотвращает бесконтрольный рост работы; политика потерь определяется требованиями.",
+      "references": [
+        "e-jobs",
+        "lp-queue"
+      ]
+    },
+    {
+      "id": "cache",
+      "domain": "performance",
+      "level": "mechanism",
+      "title": "Кеш, TTL и инвалидация",
+      "summary": "Кеш повторно использует данные или результаты; ключи, свежесть и инвалидация определяют допустимый риск устаревания.",
+      "references": [
+        "g-queue",
+        "e-cache",
+        "lp-cache"
+      ]
+    },
+    {
+      "id": "load-balancing",
+      "domain": "performance",
+      "level": "engineering",
+      "title": "Балансировка и масштабирование",
+      "summary": "Распределение запросов между экземплярами помогает только там, где общий ресурс не остаётся узким местом.",
+      "references": [
+        "e-scale",
+        "lp-system"
+      ]
+    },
+    {
+      "id": "object-storage",
+      "domain": "storage",
+      "level": "mechanism",
+      "title": "Объектное хранилище",
+      "summary": "Объекты адресуются ключами; метаданные и права связывают объект с бизнес-ресурсом, а большие файлы требуют продуманной загрузки.",
+      "references": [
+        "e-files",
+        "lp-storage"
+      ]
+    },
+    {
+      "id": "file-integrity",
+      "domain": "storage",
+      "level": "engineering",
+      "title": "Чанки, версии и целостность файлов",
+      "summary": "Поэтапная загрузка, версии и проверка хешей помогают возобновлению и обнаружению повреждений; версия не равна резервной копии.",
+      "references": [
+        "e-files"
+      ]
+    },
+    {
+      "id": "cdn",
+      "domain": "performance",
+      "level": "engineering",
+      "title": "CDN и доставка контента",
+      "summary": "Промежуточные узлы уменьшают путь до кешируемого контента; ключ, свежесть и права влияют на попадание в кеш.",
+      "references": [
+        "e-cache",
+        "g-net"
+      ]
+    },
+    {
+      "id": "websocket",
+      "domain": "realtime",
+      "level": "mechanism",
+      "title": "WebSocket и постоянное соединение",
+      "summary": "Двусторонний канал упрощает push-сообщения, но после разрыва приложению нужны синхронизация и восстановление состояния.",
+      "references": [
+        "g-net"
+      ]
+    },
+    {
+      "id": "media-codec",
+      "domain": "realtime",
+      "level": "mechanism",
+      "title": "Кодеки и транскодирование",
+      "summary": "Кодирование меняет представление медиа и создаёт компромисс размера, качества и вычислительной стоимости.",
+      "references": [
+        "g-base"
+      ]
+    },
+    {
+      "id": "adaptive-streaming",
+      "domain": "realtime",
+      "level": "engineering",
+      "title": "HLS/DASH и адаптивный битрейт",
+      "summary": "Плеер запрашивает сегменты подходящего качества, балансируя пропускную способность, буфер и задержку.",
+      "references": [
+        "e-net",
+        "e-files"
+      ]
+    },
+    {
+      "id": "webrtc",
+      "domain": "realtime",
+      "level": "engineering",
+      "title": "WebRTC и интерактивное медиа",
+      "summary": "Интерактивные медиа требуют настройки соединения, адаптации к сети и выбора топологии ретрансляции.",
+      "references": [
+        "g-net"
+      ]
+    },
+    {
+      "id": "state-sync",
+      "domain": "realtime",
+      "level": "engineering",
+      "title": "Синхронизация состояния и порядок",
+      "summary": "Снимки, версии и последовательности помогают согласовать локальную копию с авторитетным состоянием после разрыва.",
+      "references": [
+        "g-patterns"
+      ]
+    },
+    {
+      "id": "crdt-ot",
+      "domain": "realtime",
+      "level": "engineering",
+      "title": "CRDT и Operational Transformation",
+      "summary": "CRDT и OT решают согласование конкурентных изменений разными моделями; допустимые операции и порядок важны.",
+      "references": [
+        "g-patterns"
+      ]
+    },
+    {
+      "id": "inverted-index",
+      "domain": "search",
+      "level": "mechanism",
+      "title": "Инвертированный индекс",
+      "summary": "Индекс сопоставляет термы с документами; анализ текста и обновления влияют на поиск.",
+      "references": [
+        "g-rag"
+      ]
+    },
+    {
+      "id": "ranking",
+      "domain": "search",
+      "level": "engineering",
+      "title": "Ранжирование и качество поиска",
+      "summary": "Ранжирование упорядочивает кандидатов по сигналам релевантности; качество измеряют на запросах и размеченных результатах.",
+      "references": [
+        "g-rag",
+        "e-know"
+      ]
+    },
+    {
+      "id": "index-freshness",
+      "domain": "search",
+      "level": "engineering",
+      "title": "Свежесть индекса",
+      "summary": "Индекс — производная структура, которую обновляют отдельно; контракт определяет допустимое отставание и переиндексацию.",
+      "references": [
+        "g-rag"
+      ]
+    },
+    {
+      "id": "event-time",
+      "domain": "analytics",
+      "level": "mechanism",
+      "title": "Event time и поздние события",
+      "summary": "Время события отличается от времени обработки; окна и политика опозданий влияют на агрегаты.",
+      "references": [
+        "g-queue"
+      ]
+    },
+    {
+      "id": "stream-processing",
+      "domain": "analytics",
+      "level": "engineering",
+      "title": "Потоковая обработка данных",
+      "summary": "Непрерывные преобразования используют окна, состояние и восстановление; гарантии бизнес-эффекта требуют проверки выходных записей.",
+      "references": [
+        "g-queue"
+      ]
+    },
+    {
+      "id": "etl-cdc",
+      "domain": "analytics",
+      "level": "mechanism",
+      "title": "ETL, ELT и CDC",
+      "summary": "Batch-перенос и захват изменений доставляют данные в аналитические системы; преобразования должны воспроизводиться.",
+      "references": [
+        "g-db",
+        "g-queue"
+      ]
+    },
+    {
+      "id": "olap",
+      "domain": "analytics",
+      "level": "engineering",
+      "title": "OLTP и OLAP",
+      "summary": "Операционная БД оптимизирует бизнес-операции, аналитические системы — сканирование, агрегации и историю.",
+      "references": [
+        "g-db",
+        "e-db"
+      ]
+    },
+    {
+      "id": "time-series",
+      "domain": "analytics",
+      "level": "mechanism",
+      "title": "Временные ряды и retention",
+      "summary": "Временные ряды организуют наблюдения по времени и меткам; кардинальность и политика хранения ограничивают стоимость.",
+      "references": [
+        "g-ops"
+      ]
+    },
+    {
+      "id": "geospatial",
+      "domain": "analytics",
+      "level": "mechanism",
+      "title": "Геоданные и пространственные запросы",
+      "summary": "Координаты, системы отсчёта и пространственные индексы позволяют искать объекты по положению и расстоянию.",
+      "references": [
+        "g-db"
+      ]
+    },
+    {
+      "id": "authn",
+      "domain": "access",
+      "level": "foundation",
+      "title": "Аутентификация",
+      "summary": "Аутентификация проверяет личность или доверенную идентичность клиента; не определяет право на каждый ресурс.",
+      "references": [
+        "g-sec",
+        "e-auth",
+        "lp-security"
+      ]
+    },
+    {
+      "id": "authz",
+      "domain": "access",
+      "level": "mechanism",
+      "title": "Авторизация, RBAC и ABAC",
+      "summary": "Политика доступа определяет разрешение для субъекта, действия и ресурса; роли и атрибуты — разные способы выразить правила.",
+      "references": [
+        "g-sec",
+        "lp-security"
+      ]
+    },
+    {
+      "id": "tokens",
+      "domain": "access",
+      "level": "mechanism",
+      "title": "Сессии, токены и отзыв",
+      "summary": "Сессия или токен переносит контекст доступа между запросами; истечение и отзыв имеют разные механизмы.",
+      "references": [
+        "g-sec",
+        "e-auth"
+      ]
+    },
+    {
+      "id": "oidc",
+      "domain": "access",
+      "level": "engineering",
+      "title": "OAuth 2.0, OIDC и SSO",
+      "summary": "OAuth делегирует доступ; OIDC добавляет идентификационный слой. SSO требует доверия, проверки токенов и управления сессиями.",
+      "references": [
+        "g-sec"
+      ]
+    },
+    {
+      "id": "tenant-isolation",
+      "domain": "access",
+      "level": "engineering",
+      "title": "Мультитенантность и изоляция",
+      "summary": "Изоляция арендаторов охватывает данные, права, кеши и ресурсы; общий backend не должен смешивать контексты.",
+      "references": [
+        "g-sec",
+        "lp-security"
+      ]
+    },
+    {
+      "id": "threat-model",
+      "domain": "privacy",
+      "level": "foundation",
+      "title": "Модель угроз и доверия",
+      "summary": "Определяют активы, границы доверия и вероятные угрозы; защита выбирается по последствиям и риску.",
+      "references": [
+        "g-sec"
+      ]
+    },
+    {
+      "id": "encryption",
+      "domain": "privacy",
+      "level": "mechanism",
+      "title": "Шифрование и целостность",
+      "summary": "Шифрование скрывает содержимое; аутентифицированное шифрование также защищает целостность при корректном использовании.",
+      "references": [
+        "g-sec"
+      ]
+    },
+    {
+      "id": "key-management",
+      "domain": "privacy",
+      "level": "engineering",
+      "title": "Ключи, секреты и ротация",
+      "summary": "Ключи требуют контролируемого хранения, доступа, смены, восстановления и ограниченного радиуса компрометации.",
+      "references": [
+        "g-sec"
+      ]
+    },
+    {
+      "id": "data-minimization",
+      "domain": "privacy",
+      "level": "engineering",
+      "title": "Минимизация и жизненный цикл данных",
+      "summary": "Собирают только необходимые данные, определяют сроки хранения, удаление и допустимые копии, включая логи и кеши.",
+      "references": [
+        "g-sec"
+      ]
+    },
+    {
+      "id": "audit",
+      "domain": "privacy",
+      "level": "engineering",
+      "title": "Аудит и прослеживаемость",
+      "summary": "Аудит фиксирует кто, что и когда сделал; журнал защищают от несанкционированных изменений и лишних чувствительных данных.",
+      "references": [
+        "g-sec",
+        "g-ops"
+      ]
+    },
+    {
+      "id": "fault-domains",
+      "domain": "reliability",
+      "level": "engineering",
+      "title": "Границы отказа и резервирование",
+      "summary": "Резервирование полезно при независимых отказах; общая зависимость может вывести из строя все копии.",
+      "references": [
+        "e-run",
+        "e-scale"
+      ]
+    },
+    {
+      "id": "backup",
+      "domain": "reliability",
+      "level": "engineering",
+      "title": "Backup, restore, RPO и RTO",
+      "summary": "RPO задаёт допустимую потерю данных во времени, RTO — целевое время восстановления; копии проверяют восстановлением.",
+      "references": [
+        "g-ops"
+      ]
+    },
+    {
+      "id": "slo",
+      "domain": "reliability",
+      "level": "engineering",
+      "title": "SLI, SLO и бюджет ошибок",
+      "summary": "SLI измеряет результат для пользователя, SLO задаёт цель за период; бюджет ошибок помогает управлять изменениями.",
+      "references": [
+        "g-ops",
+        "lp-ops"
+      ]
+    },
+    {
+      "id": "observability",
+      "domain": "ops",
+      "level": "mechanism",
+      "title": "Метрики, логи и трассировка",
+      "summary": "Метрики показывают тенденции, логи описывают события, трассировка связывает этапы работы; данные наблюдения тоже имеют стоимость.",
+      "references": [
+        "g-ops",
+        "e-run",
+        "lp-ops"
+      ]
+    },
+    {
+      "id": "deployment",
+      "domain": "ops",
+      "level": "engineering",
+      "title": "Деплой, CI/CD и откат",
+      "summary": "Версионированные сборки, проверки и постепенный rollout снижают риск; изменение схемы требует совместимости между версиями.",
+      "references": [
+        "g-ops",
+        "g-migr",
+        "lp-ops"
+      ]
+    },
+    {
+      "id": "testing",
+      "domain": "ops",
+      "level": "foundation",
+      "title": "Тесты и проверка инвариантов",
+      "summary": "Unit, integration и end-to-end проверки отвечают на разные вопросы; нагрузочные и отказные эксперименты проверяют проектные гипотезы.",
+      "references": [
+        "g-test"
+      ]
+    },
+    {
+      "id": "ml-inference",
+      "domain": "ml",
+      "level": "mechanism",
+      "title": "Инференс и качество модели",
+      "summary": "Модель вычисляет результат из входа и версии параметров; точность, задержка и стоимость измеряются отдельно.",
+      "references": [
+        "e-llm",
+        "e-where",
+        "lp-gpu"
+      ]
+    },
+    {
+      "id": "batching",
+      "domain": "ml",
+      "level": "engineering",
+      "title": "Batching и планирование GPU",
+      "summary": "Объединение запросов может поднять throughput, но меняет задержку и пиковую память; эффекты подтверждаются измерением.",
+      "references": [
+        "e-where",
+        "lp-gpu"
+      ]
+    },
+    {
+      "id": "embeddings",
+      "domain": "ml",
+      "level": "mechanism",
+      "title": "Эмбеддинги и векторный поиск",
+      "summary": "Модель превращает объекты в векторы; метрика близости и индекс помогают найти кандидатов, но не гарантируют релевантность.",
+      "references": [
+        "g-rag",
+        "e-know"
+      ]
+    },
+    {
+      "id": "rag",
+      "domain": "ml",
+      "level": "engineering",
+      "title": "RAG и доказательность",
+      "summary": "Поиск поставляет контекст модели; права, свежесть документов, релевантность и верность ответа оцениваются отдельно.",
+      "references": [
+        "g-rag",
+        "e-know"
+      ]
+    },
+    {
+      "id": "eval",
+      "domain": "ml",
+      "level": "engineering",
+      "title": "Eval, датасеты и регрессии",
+      "summary": "Фиксированные данные, рубрики, версии и повторные измерения позволяют сравнивать качество и неопределённость.",
+      "references": [
+        "e-evals",
+        "g-llm"
+      ]
+    },
+    {
+      "id": "agents",
+      "domain": "ml",
+      "level": "engineering",
+      "title": "Агенты и оркестрация инструментов",
+      "summary": "Модель предлагает действия; приложение управляет полномочиями, состоянием, лимитами и подтверждениями важных операций.",
+      "references": [
+        "g-agent",
+        "e-orch"
+      ]
+    },
+    {
+      "id": "recommender",
+      "domain": "ml",
+      "level": "engineering",
+      "title": "Рекомендации и эксперименты",
+      "summary": "Кандидаты, ранжирование и обратная связь формируют рекомендации; контролируемый эксперимент помогает отличить системный эффект от корреляции.",
+      "references": [
+        "g-rag",
+        "e-evals"
+      ]
+    },
+    {
+      "id": "mqtt",
+      "domain": "realtime",
+      "level": "mechanism",
+      "title": "MQTT и обмен телеметрией",
+      "summary": "MQTT организует обмен через темы и уровни QoS; гарантии сообщения не заменяют идемпотентность обработки.",
+      "references": [
+        "g-net",
+        "g-queue"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "type": "prerequisite",
+      "source": "memory",
+      "target": "persistent-storage",
+      "reason": "Нужно отличать рабочую память от сохранённого состояния."
+    },
+    {
+      "type": "prerequisite",
+      "source": "cpu",
+      "target": "process",
+      "reason": "Процессу нужны вычислительные ресурсы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "memory",
+      "target": "process",
+      "reason": "Каждый процесс имеет адресное пространство."
+    },
+    {
+      "type": "prerequisite",
+      "source": "process",
+      "target": "parallelism",
+      "reason": "Потоки выполняются внутри процесса."
+    },
+    {
+      "type": "prerequisite",
+      "source": "process",
+      "target": "async-io",
+      "reason": "Нужно разделять выполнение и ожидание ресурса."
+    },
+    {
+      "type": "prerequisite",
+      "source": "parallelism",
+      "target": "race",
+      "reason": "Параллельные исполнители могут читать и менять общее состояние."
+    },
+    {
+      "type": "prerequisite",
+      "source": "process",
+      "target": "virtualization",
+      "reason": "Изоляция опирается на границы процессов и ресурсов ОС."
+    },
+    {
+      "type": "prerequisite",
+      "source": "memory",
+      "target": "gpu",
+      "reason": "Нужно различать RAM хоста и память устройства."
+    },
+    {
+      "type": "prerequisite",
+      "source": "cpu",
+      "target": "gpu",
+      "reason": "CPU и GPU выполняют разные части вычислительного пути."
+    },
+    {
+      "type": "prerequisite",
+      "source": "network",
+      "target": "dns",
+      "reason": "Имя используется для нахождения сетевого назначения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "network",
+      "target": "tcp-udp",
+      "reason": "Транспортные протоколы работают поверх сетевой доставки."
+    },
+    {
+      "type": "prerequisite",
+      "source": "network",
+      "target": "tls",
+      "reason": "Нужно различать канал связи и данные в конечных системах."
+    },
+    {
+      "type": "prerequisite",
+      "source": "network",
+      "target": "http",
+      "reason": "Запрос передаётся между сетевыми участниками."
+    },
+    {
+      "type": "prerequisite",
+      "source": "domain-model",
+      "target": "state-machine",
+      "reason": "Переходы определяются бизнес-правилами сущности."
+    },
+    {
+      "type": "prerequisite",
+      "source": "domain-model",
+      "target": "schema",
+      "reason": "Схема реализует выбранную модель сущностей."
+    },
+    {
+      "type": "prerequisite",
+      "source": "schema",
+      "target": "sql",
+      "reason": "Для запросов нужны таблицы и отношения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "sql",
+      "reason": "База данных хранит состояние независимо от процесса."
+    },
+    {
+      "type": "prerequisite",
+      "source": "sql",
+      "target": "index",
+      "reason": "Индекс выбирают по реальному запросу и плану."
+    },
+    {
+      "type": "prerequisite",
+      "source": "sql",
+      "target": "transactions",
+      "reason": "Изменения строк и ограничения должны согласовываться при записи."
+    },
+    {
+      "type": "prerequisite",
+      "source": "transactions",
+      "target": "isolation",
+      "reason": "Нужно знать границы каждой транзакции."
+    },
+    {
+      "type": "prerequisite",
+      "source": "race",
+      "target": "isolation",
+      "reason": "Одновременное изменение данных создаёт гонки."
+    },
+    {
+      "type": "prerequisite",
+      "source": "isolation",
+      "target": "locking",
+      "reason": "Механизм выбирают с учётом гарантий изоляции."
+    },
+    {
+      "type": "prerequisite",
+      "source": "schema",
+      "target": "idempotency",
+      "reason": "Ключ операции помогает атомарно обнаруживать повторы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "transactions",
+      "target": "idempotency",
+      "reason": "Защита от дублей должна учитывать границу записи."
+    },
+    {
+      "type": "prerequisite",
+      "source": "domain-model",
+      "target": "ledger",
+      "reason": "Денежный инвариант задаётся бизнес-моделью."
+    },
+    {
+      "type": "prerequisite",
+      "source": "transactions",
+      "target": "ledger",
+      "reason": "Связанные проводки требуют атомарного изменения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "replication",
+      "reason": "Реплики хранят копии устойчивых данных."
+    },
+    {
+      "type": "prerequisite",
+      "source": "network",
+      "target": "replication",
+      "reason": "Передача изменений между узлами имеет задержку."
+    },
+    {
+      "type": "prerequisite",
+      "source": "schema",
+      "target": "partitioning",
+      "reason": "Ключ разбиения зависит от модели и доступа к данным."
+    },
+    {
+      "type": "prerequisite",
+      "source": "replication",
+      "target": "distributed-consistency",
+      "reason": "Изменения не мгновенно достигают всех копий."
+    },
+    {
+      "type": "prerequisite",
+      "source": "http",
+      "target": "timeouts",
+      "reason": "Запрос и ответ могут иметь разные последствия при обрыве связи."
+    },
+    {
+      "type": "prerequisite",
+      "source": "timeouts",
+      "target": "retry",
+      "reason": "Ошибка ожидания не раскрывает исход операции."
+    },
+    {
+      "type": "prerequisite",
+      "source": "idempotency",
+      "target": "retry",
+      "reason": "Повтор побочного действия должен быть безопасным."
+    },
+    {
+      "type": "prerequisite",
+      "source": "queue",
+      "target": "delivery",
+      "reason": "Нужно понимать жизненный цикл сообщения у воркера."
+    },
+    {
+      "type": "prerequisite",
+      "source": "idempotency",
+      "target": "delivery",
+      "reason": "Повторное сообщение не должно удваивать эффект."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "event-log",
+      "reason": "Replay возможен только в пределах удержанных событий."
+    },
+    {
+      "type": "prerequisite",
+      "source": "partitioning",
+      "target": "event-log",
+      "reason": "Граница порядка часто совпадает с границей раздела."
+    },
+    {
+      "type": "prerequisite",
+      "source": "transactions",
+      "target": "outbox",
+      "reason": "Две записи должны попасть в одну транзакцию."
+    },
+    {
+      "type": "prerequisite",
+      "source": "delivery",
+      "target": "outbox",
+      "reason": "Публикатор и потребитель учитывают повторную доставку."
+    },
+    {
+      "type": "prerequisite",
+      "source": "state-machine",
+      "target": "saga",
+      "reason": "Процесс должен хранить этап и возможные переходы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "distributed-consistency",
+      "target": "saga",
+      "reason": "Единой локальной транзакции для независимых систем нет."
+    },
+    {
+      "type": "prerequisite",
+      "source": "idempotency",
+      "target": "saga",
+      "reason": "Шаги и компенсации могут повторяться."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ledger",
+      "target": "reconciliation",
+      "reason": "Нужна проверяемая история операций."
+    },
+    {
+      "type": "prerequisite",
+      "source": "idempotency",
+      "target": "reconciliation",
+      "reason": "Повторная сверка не должна снова вносить ту же корректировку."
+    },
+    {
+      "type": "prerequisite",
+      "source": "latency-throughput",
+      "target": "capacity",
+      "reason": "Мощность и задержка — разные измерения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "cpu",
+      "target": "capacity",
+      "reason": "Ресурсное ограничение влияет на throughput."
+    },
+    {
+      "type": "prerequisite",
+      "source": "capacity",
+      "target": "backpressure",
+      "reason": "Нужно знать разницу между входным потоком и пропускной способностью."
+    },
+    {
+      "type": "prerequisite",
+      "source": "queue",
+      "target": "backpressure",
+      "reason": "Буфер требует явной границы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "latency-throughput",
+      "target": "cache",
+      "reason": "Кеш оправдан измеряемой задержкой или нагрузкой."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "cache",
+      "reason": "Нужно отделить источник истины от производной копии."
+    },
+    {
+      "type": "prerequisite",
+      "source": "network",
+      "target": "load-balancing",
+      "reason": "Балансировщик направляет сетевой трафик."
+    },
+    {
+      "type": "prerequisite",
+      "source": "capacity",
+      "target": "load-balancing",
+      "reason": "Нужно измерить узкое место и требуемый запас."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "object-storage",
+      "reason": "Объект должен пережить жизнь процесса."
+    },
+    {
+      "type": "prerequisite",
+      "source": "object-storage",
+      "target": "file-integrity",
+      "reason": "Файл и его части имеют устойчивые идентификаторы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "cache",
+      "target": "cdn",
+      "reason": "CDN использует правила кеширования."
+    },
+    {
+      "type": "prerequisite",
+      "source": "network",
+      "target": "cdn",
+      "reason": "География и маршрут влияют на задержку."
+    },
+    {
+      "type": "prerequisite",
+      "source": "tcp-udp",
+      "target": "websocket",
+      "reason": "Канал использует надёжный упорядоченный транспорт при классическом WebSocket."
+    },
+    {
+      "type": "prerequisite",
+      "source": "http",
+      "target": "websocket",
+      "reason": "Начальный handshake связан с HTTP."
+    },
+    {
+      "type": "prerequisite",
+      "source": "cpu",
+      "target": "media-codec",
+      "reason": "Кодирование потребляет вычислительные ресурсы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "media-codec",
+      "reason": "Размер медиа влияет на объём хранения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "media-codec",
+      "target": "adaptive-streaming",
+      "reason": "Нужны несколько представлений одного медиа."
+    },
+    {
+      "type": "prerequisite",
+      "source": "http",
+      "target": "adaptive-streaming",
+      "reason": "Сегменты доставляются HTTP-запросами."
+    },
+    {
+      "type": "prerequisite",
+      "source": "latency-throughput",
+      "target": "adaptive-streaming",
+      "reason": "Скорость сети и буфер определяют возможное качество."
+    },
+    {
+      "type": "prerequisite",
+      "source": "tcp-udp",
+      "target": "webrtc",
+      "reason": "Потери и задержки транспорта влияют на интерактивность."
+    },
+    {
+      "type": "prerequisite",
+      "source": "media-codec",
+      "target": "webrtc",
+      "reason": "Сеть передаёт кодированное аудио и видео."
+    },
+    {
+      "type": "prerequisite",
+      "source": "state-machine",
+      "target": "state-sync",
+      "reason": "Определяются состояния и допустимые переходы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "distributed-consistency",
+      "target": "state-sync",
+      "reason": "Копии могут наблюдать разные версии."
+    },
+    {
+      "type": "prerequisite",
+      "source": "state-sync",
+      "target": "crdt-ot",
+      "reason": "Пользователи редактируют разные версии общего состояния."
+    },
+    {
+      "type": "prerequisite",
+      "source": "race",
+      "target": "crdt-ot",
+      "reason": "Изменения могут выполняться одновременно."
+    },
+    {
+      "type": "prerequisite",
+      "source": "index",
+      "target": "inverted-index",
+      "reason": "Поисковый индекс — специализированная структура доступа."
+    },
+    {
+      "type": "prerequisite",
+      "source": "inverted-index",
+      "target": "index-freshness",
+      "reason": "Нужно знать, какие данные хранятся в индексе."
+    },
+    {
+      "type": "prerequisite",
+      "source": "event-log",
+      "target": "index-freshness",
+      "reason": "Журнал изменений помогает воспроизвести обновление."
+    },
+    {
+      "type": "prerequisite",
+      "source": "event-log",
+      "target": "event-time",
+      "reason": "События поступают и читаются не обязательно в порядке реального времени."
+    },
+    {
+      "type": "prerequisite",
+      "source": "event-time",
+      "target": "stream-processing",
+      "reason": "Агрегаты зависят от времени события и опозданий."
+    },
+    {
+      "type": "prerequisite",
+      "source": "backpressure",
+      "target": "stream-processing",
+      "reason": "Поток может превысить скорость обработки."
+    },
+    {
+      "type": "prerequisite",
+      "source": "schema",
+      "target": "etl-cdc",
+      "reason": "Источники и назначения имеют схемы и версии."
+    },
+    {
+      "type": "prerequisite",
+      "source": "event-log",
+      "target": "etl-cdc",
+      "reason": "При захвате изменений журнал может служить источником."
+    },
+    {
+      "type": "prerequisite",
+      "source": "sql",
+      "target": "olap",
+      "reason": "Нужно различать короткие транзакции и запросы агрегации."
+    },
+    {
+      "type": "prerequisite",
+      "source": "etl-cdc",
+      "target": "olap",
+      "reason": "Аналитическое хранилище получает данные из источников."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "time-series",
+      "reason": "Нужна политика хранения измерений."
+    },
+    {
+      "type": "prerequisite",
+      "source": "event-time",
+      "target": "time-series",
+      "reason": "Измерение может прийти позже своего времени."
+    },
+    {
+      "type": "prerequisite",
+      "source": "schema",
+      "target": "geospatial",
+      "reason": "Положение и время должны храниться в определённом формате."
+    },
+    {
+      "type": "prerequisite",
+      "source": "index",
+      "target": "geospatial",
+      "reason": "Пространственный индекс помогает ограничить область поиска."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authn",
+      "target": "authz",
+      "reason": "Проверка политики использует идентичность или контекст субъекта."
+    },
+    {
+      "type": "prerequisite",
+      "source": "domain-model",
+      "target": "authz",
+      "reason": "Ресурсы и операции выделяются бизнес-моделью."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authn",
+      "target": "tokens",
+      "reason": "Контекст возникает после установления идентичности."
+    },
+    {
+      "type": "prerequisite",
+      "source": "http",
+      "target": "tokens",
+      "reason": "Контекст должен передаваться между HTTP-запросами."
+    },
+    {
+      "type": "prerequisite",
+      "source": "tokens",
+      "target": "oidc",
+      "reason": "Протоколы используют токены и состояние сессии."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authz",
+      "target": "oidc",
+      "reason": "Делегированный доступ ограничен политикой и разрешениями."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authz",
+      "target": "tenant-isolation",
+      "reason": "Политика доступа должна учитывать арендатора ресурса."
+    },
+    {
+      "type": "prerequisite",
+      "source": "schema",
+      "target": "tenant-isolation",
+      "reason": "Данные должны иметь границу принадлежности."
+    },
+    {
+      "type": "prerequisite",
+      "source": "threat-model",
+      "target": "encryption",
+      "reason": "Модель угроз задаёт, от кого защищаются данные."
+    },
+    {
+      "type": "prerequisite",
+      "source": "encryption",
+      "target": "key-management",
+      "reason": "Защита данных зависит от управления ключами."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authz",
+      "target": "key-management",
+      "reason": "Доступ к ключам должен контролироваться отдельно."
+    },
+    {
+      "type": "prerequisite",
+      "source": "threat-model",
+      "target": "data-minimization",
+      "reason": "Нужно понимать последствия раскрытия и лишнего хранения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "domain-model",
+      "target": "data-minimization",
+      "reason": "Цели обработки определяются бизнес-операциями."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authn",
+      "target": "audit",
+      "reason": "Для прослеживаемости нужно установить исполнителя."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "audit",
+      "reason": "События аудита должны сохраняться."
+    },
+    {
+      "type": "prerequisite",
+      "source": "virtualization",
+      "target": "fault-domains",
+      "reason": "Изоляция процессов не гарантирует независимость хостов."
+    },
+    {
+      "type": "prerequisite",
+      "source": "replication",
+      "target": "fault-domains",
+      "reason": "Резервные копии состояния должны иметь понятные гарантии."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "backup",
+      "reason": "Резервирование требует устойчивых копий данных."
+    },
+    {
+      "type": "prerequisite",
+      "source": "fault-domains",
+      "target": "backup",
+      "reason": "Копия должна переживать рассматриваемый отказ."
+    },
+    {
+      "type": "prerequisite",
+      "source": "latency-throughput",
+      "target": "slo",
+      "reason": "Задержка и успех операций дают измеряемые сигналы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "latency-throughput",
+      "target": "observability",
+      "reason": "Нужно измерять результат и распределение задержки."
+    },
+    {
+      "type": "prerequisite",
+      "source": "virtualization",
+      "target": "deployment",
+      "reason": "Нужно понимать среду выполнения приложения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "observability",
+      "target": "deployment",
+      "reason": "Измерения позволяют заметить регрессию после релиза."
+    },
+    {
+      "type": "prerequisite",
+      "source": "cpu",
+      "target": "ml-inference",
+      "reason": "Для инференса нужен вычислительный ресурс."
+    },
+    {
+      "type": "prerequisite",
+      "source": "gpu",
+      "target": "batching",
+      "reason": "Память и вычисления устройства ограничивают размер батча."
+    },
+    {
+      "type": "prerequisite",
+      "source": "capacity",
+      "target": "batching",
+      "reason": "Планирование зависит от потока и требований к задержке."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ml-inference",
+      "target": "batching",
+      "reason": "Пакет объединяет отдельные операции инференса."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ml-inference",
+      "target": "embeddings",
+      "reason": "Эмбеддинг зависит от модели и входных данных."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ranking",
+      "target": "rag",
+      "reason": "Нужно отбирать релевантные кандидаты."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authz",
+      "target": "rag",
+      "reason": "Контекст не должен обходить права на документы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "testing",
+      "target": "eval",
+      "reason": "Методика проверки задаёт воспроизводимый эксперимент."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ml-inference",
+      "target": "eval",
+      "reason": "Изменения модели могут менять качество и скорость."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ml-inference",
+      "target": "agents",
+      "reason": "Результат модели может быть предложением действия."
+    },
+    {
+      "type": "prerequisite",
+      "source": "state-machine",
+      "target": "agents",
+      "reason": "Многошаговая работа требует явного состояния."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authz",
+      "target": "agents",
+      "reason": "Вызов инструмента требует самостоятельной проверки прав."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ranking",
+      "target": "recommender",
+      "reason": "Система ранжирует кандидатов."
+    },
+    {
+      "type": "prerequisite",
+      "source": "eval",
+      "target": "recommender",
+      "reason": "Качество проверяется заранее заданными критериями."
+    },
+    {
+      "type": "prerequisite",
+      "source": "pubsub",
+      "target": "mqtt",
+      "reason": "Темы и подписки задают маршрутизацию сообщений."
+    },
+    {
+      "type": "prerequisite",
+      "source": "delivery",
+      "target": "mqtt",
+      "reason": "QoS необходимо интерпретировать с учётом судьбы сообщения."
+    },
+    {
+      "type": "complements",
+      "source": "capacity",
+      "target": "observability",
+      "reason": "Расчёт мощности уточняют метриками реальной нагрузки и ресурсов."
+    },
+    {
+      "type": "tradeoff",
+      "source": "async-io",
+      "target": "parallelism",
+      "reason": "Async выгоден для I/O, параллелизм — для независимых вычислений; многие системы используют оба."
+    },
+    {
+      "type": "tradeoff",
+      "source": "adaptive-streaming",
+      "target": "webrtc",
+      "reason": "Сегментное видео удобно массово кешировать; интерактивность может потребовать другого протокола и топологии."
+    },
+    {
+      "type": "tradeoff",
+      "source": "cache",
+      "target": "distributed-consistency",
+      "reason": "Кеширование уменьшает задержку, но согласованность копий требует явной политики свежести."
+    },
+    {
+      "type": "complements",
+      "source": "audit",
+      "target": "data-minimization",
+      "reason": "Аудит нужен для контроля, но не должен сохранять лишние чувствительные поля."
+    },
+    {
+      "type": "complements",
+      "source": "index-freshness",
+      "target": "rag",
+      "reason": "Старая версия индекса может снабдить модель недействующим контекстом."
+    },
+    {
+      "type": "complements",
+      "source": "backup",
+      "target": "key-management",
+      "reason": "Восстановление зашифрованных архивов зависит от доступности нужных ключей."
+    },
+    {
+      "type": "tradeoff",
+      "source": "partitioning",
+      "target": "transactions",
+      "reason": "Операция внутри раздела проще; межраздельная атомарность требует отдельных гарантий и затрат."
+    },
+    {
+      "type": "complements",
+      "source": "event-log",
+      "target": "state-sync",
+      "reason": "Журнал помогает дочитать пропущенные изменения, если события ещё доступны."
+    },
+    {
+      "type": "complements",
+      "source": "key-management",
+      "target": "tls",
+      "reason": "Защита канала зависит от корректного управления сертификатами и ключами."
+    },
+    {
+      "type": "complements",
+      "source": "cache",
+      "target": "tenant-isolation",
+      "reason": "Ключ кеша и проверки доступа должны сохранять границу арендатора."
+    },
+    {
+      "source": "async-io",
+      "target": "queue",
+      "type": "complements",
+      "reason": "Async I/O и очередь могут вместе разгрузить API, но очередь не требует event loop."
+    },
+    {
+      "source": "pubsub",
+      "target": "queue",
+      "type": "complements",
+      "reason": "Очередь может распределять работу, а Pub/Sub доставляет события подписчикам; механизмы могут сочетаться."
+    },
+    {
+      "source": "inverted-index",
+      "target": "ranking",
+      "type": "complements",
+      "reason": "Инвертированный индекс даёт кандидатов для текстового ранжирования, но ранжировать можно и другие наборы."
+    },
+    {
+      "source": "embeddings",
+      "target": "rag",
+      "type": "complements",
+      "reason": "Векторный поиск — один из вариантов retrieval; RAG не требует эмбеддингов в каждом случае."
+    },
+    {
+      "source": "embeddings",
+      "target": "index",
+      "type": "complements",
+      "reason": "Векторный индекс может ускорить поиск близких векторов; для малых наборов возможен полный перебор."
+    },
+    {
+      "source": "process",
+      "target": "queue",
+      "type": "prerequisite",
+      "reason": "Воркеры выполняют задачи независимо от процесса приёма."
+    },
+    {
+      "source": "ml-inference",
+      "target": "rag",
+      "type": "prerequisite",
+      "reason": "Модель получает выбранный контекст во время инференса."
+    }
+  ],
+  "projectLinks": [
+    {
+      "project": "crm",
+      "topic": "domain-model",
+      "reason": "Контакты и сделки имеют разные жизненные циклы."
+    },
+    {
+      "project": "crm",
+      "topic": "schema",
+      "reason": "Связи клиента, менеджера и сделки не должны теряться."
+    },
+    {
+      "project": "crm",
+      "topic": "http",
+      "reason": "Клиентское приложение вызывает операции над сделками."
+    },
+    {
+      "project": "crm",
+      "topic": "sql",
+      "reason": "Фильтры, поиск и отчёты по связанным данным."
+    },
+    {
+      "project": "crm",
+      "topic": "authz",
+      "reason": "Менеджеры видят только разрешённые записи."
+    },
+    {
+      "project": "crm",
+      "topic": "audit",
+      "reason": "История изменений сделки остаётся проверяемой."
+    },
+    {
+      "project": "crm",
+      "topic": "testing",
+      "reason": "Проверка основных бизнес-сценариев и правил доступа."
+    },
+    {
+      "project": "erp",
+      "topic": "state-machine",
+      "reason": "Заказ, поставка и расход имеют разрешённые переходы."
+    },
+    {
+      "project": "erp",
+      "topic": "transactions",
+      "reason": "Остаток и движение товара должны обновляться согласованно."
+    },
+    {
+      "project": "erp",
+      "topic": "locking",
+      "reason": "Одновременные складские операции конфликтуют."
+    },
+    {
+      "project": "erp",
+      "topic": "outbox",
+      "reason": "События изменений остатков нельзя терять после записи."
+    },
+    {
+      "project": "erp",
+      "topic": "saga",
+      "reason": "Закупки и несколько отделов требуют обработки частичного успеха."
+    },
+    {
+      "project": "erp",
+      "topic": "audit",
+      "reason": "Нужно проследить изменения товарных остатков."
+    },
+    {
+      "project": "booking",
+      "topic": "state-machine",
+      "reason": "Резерв переходит в оплату, истечение или отмену."
+    },
+    {
+      "project": "booking",
+      "topic": "isolation",
+      "reason": "Одновременные транзакции не должны нарушать наличие места."
+    },
+    {
+      "project": "booking",
+      "topic": "locking",
+      "reason": "Конкуренция за последнее место требует разрешения конфликта."
+    },
+    {
+      "project": "booking",
+      "topic": "idempotency",
+      "reason": "Повтор подтверждения не создаёт второй резерв."
+    },
+    {
+      "project": "booking",
+      "topic": "timeouts",
+      "reason": "При таймауте клиент не знает, состоялся ли резерв."
+    },
+    {
+      "project": "booking",
+      "topic": "testing",
+      "reason": "Конкурентный тест выявляет двойное бронирование."
+    },
+    {
+      "project": "marketplace",
+      "topic": "state-machine",
+      "reason": "Заказ проходит оформление, оплату, отгрузку и возврат."
+    },
+    {
+      "project": "marketplace",
+      "topic": "saga",
+      "reason": "Оплата и резервирование могут завершиться по-разному."
+    },
+    {
+      "project": "marketplace",
+      "topic": "outbox",
+      "reason": "Публикация события заказа связана с записью в БД."
+    },
+    {
+      "project": "marketplace",
+      "topic": "inverted-index",
+      "reason": "Каталог товаров требует быстрого поиска."
+    },
+    {
+      "project": "marketplace",
+      "topic": "index-freshness",
+      "reason": "Цена и наличие в индексе могут отставать."
+    },
+    {
+      "project": "marketplace",
+      "topic": "cache",
+      "reason": "Популярные карточки можно кешировать с учётом свежести."
+    },
+    {
+      "project": "marketplace",
+      "topic": "tenant-isolation",
+      "reason": "Продавцы не должны менять чужие заказы."
+    },
+    {
+      "project": "saas",
+      "topic": "tenant-isolation",
+      "reason": "Одна платформа хранит данные независимых компаний."
+    },
+    {
+      "project": "saas",
+      "topic": "authz",
+      "reason": "Роли сотрудников различаются в каждом арендаторе."
+    },
+    {
+      "project": "saas",
+      "topic": "tokens",
+      "reason": "Контекст пользователя сохраняется между запросами."
+    },
+    {
+      "project": "saas",
+      "topic": "backpressure",
+      "reason": "Квоты ограничивают влияние перегруженного арендатора."
+    },
+    {
+      "project": "saas",
+      "topic": "state-machine",
+      "reason": "Подписка меняет состояние при оплате и отмене."
+    },
+    {
+      "project": "saas",
+      "topic": "deployment",
+      "reason": "Обновление общей платформы не должно ломать клиентов."
+    },
+    {
+      "project": "saas",
+      "topic": "cache",
+      "reason": "Ключи кеша должны учитывать арендатора."
+    },
+    {
+      "project": "documents",
+      "topic": "state-machine",
+      "reason": "Документ проходит согласование, возврат и утверждение."
+    },
+    {
+      "project": "documents",
+      "topic": "file-integrity",
+      "reason": "Каждая версия должна быть однозначно идентифицируема."
+    },
+    {
+      "project": "documents",
+      "topic": "authz",
+      "reason": "Право чтения не означает право согласования."
+    },
+    {
+      "project": "documents",
+      "topic": "audit",
+      "reason": "Связать решение с исполнителем, временем и версией."
+    },
+    {
+      "project": "documents",
+      "topic": "data-minimization",
+      "reason": "Определить сроки хранения документов и истории."
+    },
+    {
+      "project": "documents",
+      "topic": "object-storage",
+      "reason": "Отделить файлы от метаданных согласования."
+    },
+    {
+      "project": "payments",
+      "topic": "idempotency",
+      "reason": "Повтор запроса не должен повторно списывать деньги."
+    },
+    {
+      "project": "payments",
+      "topic": "timeouts",
+      "reason": "Ответ провайдера может потеряться после списания."
+    },
+    {
+      "project": "payments",
+      "topic": "retry",
+      "reason": "Повтор выполняется только по обоснованной политике."
+    },
+    {
+      "project": "payments",
+      "topic": "state-machine",
+      "reason": "Различать ожидающий, подтверждённый и неопределённый платёж."
+    },
+    {
+      "project": "payments",
+      "topic": "delivery",
+      "reason": "Webhook может прийти повторно или с задержкой."
+    },
+    {
+      "project": "payments",
+      "topic": "reconciliation",
+      "reason": "Сопоставить внутренние операции с отчётом провайдера."
+    },
+    {
+      "project": "payments",
+      "topic": "tls",
+      "reason": "Защитить передачу платёжных данных."
+    },
+    {
+      "project": "bank",
+      "topic": "ledger",
+      "reason": "Перевод отражается сбалансированными проводками."
+    },
+    {
+      "project": "bank",
+      "topic": "isolation",
+      "reason": "Конкурентные списания не должны нарушать инварианты."
+    },
+    {
+      "project": "bank",
+      "topic": "locking",
+      "reason": "Определить стратегию конфликта изменений счёта."
+    },
+    {
+      "project": "bank",
+      "topic": "idempotency",
+      "reason": "Повтор перевода не создаёт новые проводки."
+    },
+    {
+      "project": "bank",
+      "topic": "reconciliation",
+      "reason": "Сверка обнаруживает расхождения между системами."
+    },
+    {
+      "project": "bank",
+      "topic": "audit",
+      "reason": "История действий и исправлений должна быть проверяема."
+    },
+    {
+      "project": "bank",
+      "topic": "backup",
+      "reason": "Проверить восстановление журнала и его инвариантов."
+    },
+    {
+      "project": "fraud",
+      "topic": "stream-processing",
+      "reason": "Поток операций обрабатывается с ограниченной задержкой."
+    },
+    {
+      "project": "fraud",
+      "topic": "event-time",
+      "reason": "Учитывать поздние и переупорядоченные операции."
+    },
+    {
+      "project": "fraud",
+      "topic": "ml-inference",
+      "reason": "Модель оценивает риск, но может ошибаться."
+    },
+    {
+      "project": "fraud",
+      "topic": "eval",
+      "reason": "Балансировать ложные срабатывания и пропуски."
+    },
+    {
+      "project": "fraud",
+      "topic": "slo",
+      "reason": "Задать время оценки и политику недоступной модели."
+    },
+    {
+      "project": "fraud",
+      "topic": "data-minimization",
+      "reason": "Признаки не должны раскрывать ненужные данные."
+    },
+    {
+      "project": "exchange",
+      "topic": "event-log",
+      "reason": "Воспроизводить последовательность изменения книги заявок."
+    },
+    {
+      "project": "exchange",
+      "topic": "race",
+      "reason": "Конкурентные запросы не должны менять приоритет произвольно."
+    },
+    {
+      "project": "exchange",
+      "topic": "state-machine",
+      "reason": "Заявка переходит в исполненную, отменённую или частичную."
+    },
+    {
+      "project": "exchange",
+      "topic": "latency-throughput",
+      "reason": "Измерять задержку матчинга и пропускную способность отдельно."
+    },
+    {
+      "project": "exchange",
+      "topic": "cpu",
+      "reason": "Понять ограничения вычислительного пути матчинга."
+    },
+    {
+      "project": "exchange",
+      "topic": "testing",
+      "reason": "Проверять детерминированность на повторном потоке заявок."
+    },
+    {
+      "project": "reconciliation",
+      "topic": "reconciliation",
+      "reason": "Найти лишние, пропущенные и несовпадающие операции."
+    },
+    {
+      "project": "reconciliation",
+      "topic": "ledger",
+      "reason": "Сверка опирается на сохранённую историю проводок."
+    },
+    {
+      "project": "reconciliation",
+      "topic": "etl-cdc",
+      "reason": "Импорт отчётов должен быть повторяемым."
+    },
+    {
+      "project": "reconciliation",
+      "topic": "idempotency",
+      "reason": "Повторный импорт не дублирует корректировки."
+    },
+    {
+      "project": "reconciliation",
+      "topic": "audit",
+      "reason": "Обоснование каждого исправления остаётся доступным."
+    },
+    {
+      "project": "vod",
+      "topic": "media-codec",
+      "reason": "Создать несколько вариантов качества и размера видео."
+    },
+    {
+      "project": "vod",
+      "topic": "adaptive-streaming",
+      "reason": "Плеер адаптирует качество к пропускной способности сети."
+    },
+    {
+      "project": "vod",
+      "topic": "cdn",
+      "reason": "Популярные сегменты доставляются ближе к зрителям."
+    },
+    {
+      "project": "vod",
+      "topic": "object-storage",
+      "reason": "Хранить исходники, сегменты и метаданные отдельно."
+    },
+    {
+      "project": "vod",
+      "topic": "queue",
+      "reason": "Транскодирование медиа выполняется фоновыми задачами."
+    },
+    {
+      "project": "vod",
+      "topic": "capacity",
+      "reason": "Оценивать исходящий трафик и вычисления кодирования."
+    },
+    {
+      "project": "vod",
+      "topic": "dns",
+      "reason": "Направлять зрителя к доступной точке доставки."
+    },
+    {
+      "project": "live",
+      "topic": "webrtc",
+      "reason": "Интерактивная трансляция требует небольших задержек."
+    },
+    {
+      "project": "live",
+      "topic": "adaptive-streaming",
+      "reason": "Массовый просмотр допускает сегментную доставку."
+    },
+    {
+      "project": "live",
+      "topic": "media-codec",
+      "reason": "Настройки качества зависят от сети и обработки."
+    },
+    {
+      "project": "live",
+      "topic": "backpressure",
+      "reason": "При ухудшении сети нельзя бесконечно накапливать кадры."
+    },
+    {
+      "project": "live",
+      "topic": "load-balancing",
+      "reason": "Распределять зрителей и медиаретрансляторы."
+    },
+    {
+      "project": "live",
+      "topic": "slo",
+      "reason": "Измерять задержку до зрителя и частоту прерываний."
+    },
+    {
+      "project": "messenger",
+      "topic": "websocket",
+      "reason": "Доставлять события активным клиентам."
+    },
+    {
+      "project": "messenger",
+      "topic": "pubsub",
+      "reason": "Рассылать сообщения нескольким устройствам."
+    },
+    {
+      "project": "messenger",
+      "topic": "event-log",
+      "reason": "Дочитывать пропущенные сообщения после переподключения."
+    },
+    {
+      "project": "messenger",
+      "topic": "idempotency",
+      "reason": "Предотвращать визуальные дубликаты сообщения."
+    },
+    {
+      "project": "messenger",
+      "topic": "state-sync",
+      "reason": "Синхронизировать прочтение и состояние диалогов."
+    },
+    {
+      "project": "messenger",
+      "topic": "encryption",
+      "reason": "Защита содержимого зависит от выбранной модели доверия."
+    },
+    {
+      "project": "editor",
+      "topic": "crdt-ot",
+      "reason": "Согласовать одновременные и офлайн-изменения текста."
+    },
+    {
+      "project": "editor",
+      "topic": "state-sync",
+      "reason": "Восстановить версию документа после переподключения."
+    },
+    {
+      "project": "editor",
+      "topic": "websocket",
+      "reason": "Рассылать изменения активным редакторам."
+    },
+    {
+      "project": "editor",
+      "topic": "file-integrity",
+      "reason": "Снимки версий поддерживают восстановление истории."
+    },
+    {
+      "project": "editor",
+      "topic": "authz",
+      "reason": "Читатель и редактор имеют разные операции."
+    },
+    {
+      "project": "editor",
+      "topic": "testing",
+      "reason": "Проверять сходимость на перестановках изменений."
+    },
+    {
+      "project": "game",
+      "topic": "tcp-udp",
+      "reason": "Выбрать гарантии доставки по типу игровых событий."
+    },
+    {
+      "project": "game",
+      "topic": "state-sync",
+      "reason": "Авторитетное состояние мира синхронизируется с клиентами."
+    },
+    {
+      "project": "game",
+      "topic": "latency-throughput",
+      "reason": "Измерять tick budget и сетевые задержки."
+    },
+    {
+      "project": "game",
+      "topic": "parallelism",
+      "reason": "Распределять независимые вычисления мира."
+    },
+    {
+      "project": "game",
+      "topic": "capacity",
+      "reason": "Число игроков ограничено вычислениями и сетью."
+    },
+    {
+      "project": "game",
+      "topic": "testing",
+      "reason": "Симулировать потери пакетов и высокую задержку."
+    },
+    {
+      "project": "analytics",
+      "topic": "event-log",
+      "reason": "Поступающие события можно повторно обработать."
+    },
+    {
+      "project": "analytics",
+      "topic": "event-time",
+      "reason": "Поздние события меняют результаты временных окон."
+    },
+    {
+      "project": "analytics",
+      "topic": "stream-processing",
+      "reason": "Непрерывно вычислять агрегаты и поддерживать состояние."
+    },
+    {
+      "project": "analytics",
+      "topic": "etl-cdc",
+      "reason": "Переносить данные из операционных источников."
+    },
+    {
+      "project": "analytics",
+      "topic": "olap",
+      "reason": "Оптимизировать аналитические запросы и отчёты."
+    },
+    {
+      "project": "analytics",
+      "topic": "partitioning",
+      "reason": "Распределять объёмы данных по разделам."
+    },
+    {
+      "project": "analytics",
+      "topic": "data-minimization",
+      "reason": "Ограничить хранение необязательных сырых событий."
+    },
+    {
+      "project": "iot",
+      "topic": "mqtt",
+      "reason": "Устройства публикуют измерения по темам с выбранным QoS."
+    },
+    {
+      "project": "iot",
+      "topic": "backpressure",
+      "reason": "Пики измерений не должны разрушить систему."
+    },
+    {
+      "project": "iot",
+      "topic": "time-series",
+      "reason": "Хранить и запрашивать измерения по времени и устройству."
+    },
+    {
+      "project": "iot",
+      "topic": "stream-processing",
+      "reason": "Обнаруживать аномальные события в потоке."
+    },
+    {
+      "project": "iot",
+      "topic": "tls",
+      "reason": "Защитить передачу телеметрии и команд."
+    },
+    {
+      "project": "iot",
+      "topic": "authz",
+      "reason": "Устройство не должно управлять чужими устройствами."
+    },
+    {
+      "project": "iot",
+      "topic": "observability",
+      "reason": "Отличить отсутствие события от неисправности датчика."
+    },
+    {
+      "project": "search",
+      "topic": "inverted-index",
+      "reason": "Находить документы по словам и фразам."
+    },
+    {
+      "project": "search",
+      "topic": "ranking",
+      "reason": "Упорядочивать результаты по релевантности."
+    },
+    {
+      "project": "search",
+      "topic": "index-freshness",
+      "reason": "Обновление документа должно отражаться в поиске."
+    },
+    {
+      "project": "search",
+      "topic": "partitioning",
+      "reason": "Разделять большие индексы и запросы."
+    },
+    {
+      "project": "search",
+      "topic": "cache",
+      "reason": "Повторяющиеся запросы могут использовать кеш."
+    },
+    {
+      "project": "search",
+      "topic": "eval",
+      "reason": "Проверять качество выдачи на наборе запросов."
+    },
+    {
+      "project": "logistics",
+      "topic": "geospatial",
+      "reason": "Искать ближайшие объекты и маршруты по координатам."
+    },
+    {
+      "project": "logistics",
+      "topic": "event-time",
+      "reason": "Координаты могут прийти с опозданием."
+    },
+    {
+      "project": "logistics",
+      "topic": "state-machine",
+      "reason": "Заказ и доставка проходят разные состояния."
+    },
+    {
+      "project": "logistics",
+      "topic": "stream-processing",
+      "reason": "Агрегировать поток координат и статусов."
+    },
+    {
+      "project": "logistics",
+      "topic": "retry",
+      "reason": "Обновление статуса должно переживать временный разрыв."
+    },
+    {
+      "project": "logistics",
+      "topic": "data-minimization",
+      "reason": "Геолокация требует ограничений на хранение и доступ."
+    },
+    {
+      "project": "files",
+      "topic": "object-storage",
+      "reason": "Хранить объекты отдельно от списка файлов."
+    },
+    {
+      "project": "files",
+      "topic": "file-integrity",
+      "reason": "Возобновление загрузки и проверка целостности частей."
+    },
+    {
+      "project": "files",
+      "topic": "distributed-consistency",
+      "reason": "Синхронизировать версии между устройствами."
+    },
+    {
+      "project": "files",
+      "topic": "authz",
+      "reason": "Доступ к каждому файлу проверяется на выдаче."
+    },
+    {
+      "project": "files",
+      "topic": "replication",
+      "reason": "Переживать потерю диска или части инфраструктуры."
+    },
+    {
+      "project": "files",
+      "topic": "backup",
+      "reason": "Репликация не заменяет проверенное восстановление."
+    },
+    {
+      "project": "monitoring",
+      "topic": "observability",
+      "reason": "Собирать сигналы разных частей системы."
+    },
+    {
+      "project": "monitoring",
+      "topic": "time-series",
+      "reason": "Хранить метрики с ограниченной кардинальностью."
+    },
+    {
+      "project": "monitoring",
+      "topic": "stream-processing",
+      "reason": "Обрабатывать и фильтровать поток событий и логов."
+    },
+    {
+      "project": "monitoring",
+      "topic": "slo",
+      "reason": "Алерты должны отражать пользовательские цели."
+    },
+    {
+      "project": "monitoring",
+      "topic": "data-minimization",
+      "reason": "Не сохранять секреты и лишние данные в логах."
+    },
+    {
+      "project": "monitoring",
+      "topic": "capacity",
+      "reason": "Рассчитать приём данных, хранение и стоимость."
+    },
+    {
+      "project": "passwords",
+      "topic": "threat-model",
+      "reason": "Учитывать компрометацию сервера и устройства."
+    },
+    {
+      "project": "passwords",
+      "topic": "encryption",
+      "reason": "Секреты должны иметь обоснованную модель шифрования."
+    },
+    {
+      "project": "passwords",
+      "topic": "key-management",
+      "reason": "Определить хранение, смену и восстановление ключей."
+    },
+    {
+      "project": "passwords",
+      "topic": "authn",
+      "reason": "Проверить пользователя до доступа к хранилищу."
+    },
+    {
+      "project": "passwords",
+      "topic": "backup",
+      "reason": "Восстановление не должно разрушать модель доверия."
+    },
+    {
+      "project": "passwords",
+      "topic": "tls",
+      "reason": "Защитить обмен с сервером даже при шифровании данных."
+    },
+    {
+      "project": "medical",
+      "topic": "domain-model",
+      "reason": "Разграничить записи пациента и медицинские события."
+    },
+    {
+      "project": "medical",
+      "topic": "authz",
+      "reason": "Выдать доступ сотрудникам по роли и контексту ресурса."
+    },
+    {
+      "project": "medical",
+      "topic": "audit",
+      "reason": "История просмотра и изменения чувствительных записей."
+    },
+    {
+      "project": "medical",
+      "topic": "data-minimization",
+      "reason": "Ограничить копии и сроки хранения чувствительных полей."
+    },
+    {
+      "project": "medical",
+      "topic": "key-management",
+      "reason": "Защищать ключи шифрования записей."
+    },
+    {
+      "project": "medical",
+      "topic": "backup",
+      "reason": "Проверить доступность и целостность восстановления."
+    },
+    {
+      "project": "iam",
+      "topic": "authn",
+      "reason": "Установить доверенную идентичность сотрудника."
+    },
+    {
+      "project": "iam",
+      "topic": "authz",
+      "reason": "Роли и политики определяют права на операции."
+    },
+    {
+      "project": "iam",
+      "topic": "tokens",
+      "reason": "Отзыв доступа должен учитывать действующие сессии."
+    },
+    {
+      "project": "iam",
+      "topic": "oidc",
+      "reason": "Интегрировать вход в независимые приложения."
+    },
+    {
+      "project": "iam",
+      "topic": "audit",
+      "reason": "Фиксировать изменения ролей и выдачу прав."
+    },
+    {
+      "project": "iam",
+      "topic": "tls",
+      "reason": "Защитить каналы обмена удостоверениями и токенами."
+    },
+    {
+      "project": "secure-files",
+      "topic": "tenant-isolation",
+      "reason": "Файлы разных арендаторов изолированы."
+    },
+    {
+      "project": "secure-files",
+      "topic": "key-management",
+      "reason": "Ротация и разделение ключей ограничивают ущерб."
+    },
+    {
+      "project": "secure-files",
+      "topic": "encryption",
+      "reason": "Определить границу шифрования содержимого и метаданных."
+    },
+    {
+      "project": "secure-files",
+      "topic": "object-storage",
+      "reason": "Ссылки на файлы выдаются контролируемо."
+    },
+    {
+      "project": "secure-files",
+      "topic": "audit",
+      "reason": "Выдача, изменение и отзыв доступа прослеживаются."
+    },
+    {
+      "project": "secure-files",
+      "topic": "backup",
+      "reason": "Защищённые копии должны быть восстанавливаемы."
+    },
+    {
+      "project": "backups",
+      "topic": "backup",
+      "reason": "Установить RPO/RTO и провести реальное восстановление."
+    },
+    {
+      "project": "backups",
+      "topic": "fault-domains",
+      "reason": "Копия должна пережить отказ основной площадки."
+    },
+    {
+      "project": "backups",
+      "topic": "file-integrity",
+      "reason": "Выявлять повреждённые или неполные архивы."
+    },
+    {
+      "project": "backups",
+      "topic": "key-management",
+      "reason": "Зашифрованные архивы требуют доступных ключей восстановления."
+    },
+    {
+      "project": "backups",
+      "topic": "testing",
+      "reason": "План восстановления нужно регулярно проверять."
+    },
+    {
+      "project": "rag",
+      "topic": "rag",
+      "reason": "Собрать поисковый контекст и проверять обоснованность ответа."
+    },
+    {
+      "project": "rag",
+      "topic": "embeddings",
+      "reason": "Индексировать фрагменты подходящей моделью."
+    },
+    {
+      "project": "rag",
+      "topic": "index-freshness",
+      "reason": "Отразить новую или удалённую версию документа."
+    },
+    {
+      "project": "rag",
+      "topic": "authz",
+      "reason": "Не передавать модели документы без права доступа."
+    },
+    {
+      "project": "rag",
+      "topic": "eval",
+      "reason": "Отдельно оценивать поиск, верность и качество ответов."
+    },
+    {
+      "project": "rag",
+      "topic": "data-minimization",
+      "reason": "Не сохранять ненужные чувствительные данные в промптах."
+    },
+    {
+      "project": "automation",
+      "topic": "agents",
+      "reason": "Модель предлагает вызовы инструмента, но не получает безусловных прав."
+    },
+    {
+      "project": "automation",
+      "topic": "state-machine",
+      "reason": "Многошаговый процесс сохраняет ход и результат каждого шага."
+    },
+    {
+      "project": "automation",
+      "topic": "saga",
+      "reason": "Компенсировать уже выполненные обратимые действия."
+    },
+    {
+      "project": "automation",
+      "topic": "idempotency",
+      "reason": "Повтор запуска не должен удваивать внешний эффект."
+    },
+    {
+      "project": "automation",
+      "topic": "authz",
+      "reason": "Проверить полномочия каждого вызова инструмента."
+    },
+    {
+      "project": "automation",
+      "topic": "audit",
+      "reason": "Проследить решения и действия с подтверждением пользователя."
+    },
+    {
+      "project": "inference",
+      "topic": "gpu",
+      "reason": "GPU и VRAM ограничивают размещение моделей."
+    },
+    {
+      "project": "inference",
+      "topic": "batching",
+      "reason": "Выбрать размер пакета и конкуренцию по измерениям."
+    },
+    {
+      "project": "inference",
+      "topic": "queue",
+      "reason": "Разделить приём запроса и длительный инференс."
+    },
+    {
+      "project": "inference",
+      "topic": "backpressure",
+      "reason": "Ограничивать входящие задачи при нехватке ресурсов."
+    },
+    {
+      "project": "inference",
+      "topic": "virtualization",
+      "reason": "Изолировать вычислительные процессы и зависимости."
+    },
+    {
+      "project": "inference",
+      "topic": "deployment",
+      "reason": "Обновлять модели по проверке качества и готовности воркеров."
+    },
+    {
+      "project": "inference",
+      "topic": "slo",
+      "reason": "Следить за временем результата, ошибками и очередью."
+    },
+    {
+      "project": "eval",
+      "topic": "eval",
+      "reason": "Сравнение требует заранее заданных рубрик и датасетов."
+    },
+    {
+      "project": "eval",
+      "topic": "testing",
+      "reason": "Проверять детерминированные контракты оценки."
+    },
+    {
+      "project": "eval",
+      "topic": "file-integrity",
+      "reason": "Хранить версии корпуса, результатов и конфигураций."
+    },
+    {
+      "project": "eval",
+      "topic": "olap",
+      "reason": "Агрегировать результаты по моделям, версиям и наборам."
+    },
+    {
+      "project": "eval",
+      "topic": "observability",
+      "reason": "Отслеживать сбои вычислений, стоимость и время."
+    },
+    {
+      "project": "recommendation",
+      "topic": "recommender",
+      "reason": "Кандидаты и ранжирование формируют персональную выдачу."
+    },
+    {
+      "project": "recommendation",
+      "topic": "stream-processing",
+      "reason": "События пользователей обновляют сигналы предпочтений."
+    },
+    {
+      "project": "recommendation",
+      "topic": "ranking",
+      "reason": "Упорядочивать варианты по измеряемой цели."
+    },
+    {
+      "project": "recommendation",
+      "topic": "eval",
+      "reason": "Разделять офлайн-метрики и результат эксперимента."
+    },
+    {
+      "project": "recommendation",
+      "topic": "cache",
+      "reason": "Повторно использовать допустимые результаты с учётом контекста."
+    },
+    {
+      "project": "recommendation",
+      "topic": "data-minimization",
+      "reason": "Не собирать больше поведенческих данных, чем требуется."
+    },
+    {
+      "project": "crm",
+      "topic": "index",
+      "reason": "Подбирать индексы под фильтры и отчёты по сделкам."
+    },
+    {
+      "project": "messenger",
+      "topic": "async-io",
+      "reason": "Обслуживать ожидание множества сетевых соединений."
+    }
+  ]
+}

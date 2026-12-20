@@ -214,13 +214,13 @@ def test_catalog_filters_selection_and_coverage(page, url):
     page.locator('[data-bc-cat="finance"]').click()
     assert page.locator(".bc-card").count() == 5
     page.locator('[data-bc-select="bank"]').click()
-    assert page.locator("[data-bc-coverage]").inner_text() == "6/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == "4/16"
     page.locator('[data-bc-cat="media"]').click()
     page.locator('[data-bc-select="vod"]').click()
-    assert page.locator("[data-bc-coverage]").inner_text() == "11/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == "9/16"
     page.locator("#bc-tabs [data-bc-cat='selected']").click()
     assert page.locator(".bc-card").count() == 2
-    assert page.locator(".bc-domain-grid [data-bc-domain='storage'] b").inner_text() == "2"
+    assert page.locator(".bc-domain-grid [data-bc-domain='storage'] b").inner_text() == "1"
     page.locator(".bc-domain-grid [data-bc-domain='privacy']").click()
     assert page.locator(".bc-card").count() == 1
     assert page.locator("#bc-bank").is_visible()
@@ -228,7 +228,7 @@ def test_catalog_filters_selection_and_coverage(page, url):
     page.locator("#bc-tabs [data-bc-cat='selected']").click()
     assert page.locator(".bc-card").count() == 2
     page.locator('[data-bc-select="bank"]').click()
-    assert page.locator("[data-bc-coverage]").inner_text() == "6/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == "5/16"
     assert page.locator(".bc-card").count() == 1
     page.on("dialog", lambda dlg: dlg.accept())
     page.locator("[data-bc-reset]").click()
@@ -243,7 +243,7 @@ def test_catalog_search_links_and_local_state_validation(page, url):
        version:1, selected:['not-a-project','bank','bank','<img>']
     }))""")
     page.reload()
-    assert page.locator("[data-bc-coverage]").inner_text() == "6/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == "4/16"
     page.fill("#bc-search", "ledger")
     assert page.locator("#bc-bank").is_visible()
     page.locator("#bc-domain").select_option("realtime")
@@ -255,4 +255,79 @@ def test_catalog_search_links_and_local_state_validation(page, url):
     page.locator("[data-bc-cat='ai']").click()
     page.locator("#bc-inference .bc-ref a").click()
     page.locator("#tab-learning").wait_for(state="visible")
+    assert page.errors == []
+
+
+def graph_fixture():
+    import json
+    return json.loads((ROOT / "src/data/knowledge-graph.json").read_text())
+
+
+def graph_scope(graph, projects):
+    direct = {l["topic"] for l in graph["projectLinks"] if l["project"] in projects}
+    all_topics = set(direct)
+    while True:
+        expanded = all_topics | {e["source"] for e in graph["edges"] if e["type"] == "prerequisite" and e["target"] in all_topics}
+        if expanded == all_topics:
+            return direct, all_topics
+        all_topics = expanded
+
+
+def test_knowledge_graph_project_scope_prerequisites_and_filters(page, url):
+    graph = graph_fixture()
+    direct, all_topics = graph_scope(graph, ["bank"])
+    page.goto(f"{url}#catalog")
+    page.locator('[data-bc-cat="finance"]').click()
+    page.locator('#bc-bank [data-kg-scope="bank"]').click()
+    assert page.locator("#kg-scope").input_value() == "bank"
+    assert page.locator("#kg-list > button").count() == len(all_topics)
+    order = page.locator("#kg-list > button").evaluate_all("(els) => els.map(x=>x.dataset.kgTopic)")
+    assert set(order) == all_topics
+    for e in graph["edges"]:
+        if e["type"] == "prerequisite" and e["target"] in all_topics:
+            assert order.index(e["source"]) < order.index(e["target"])
+    page.locator("#kg-direct").check()
+    assert page.locator("#kg-list > button").count() == len(direct)
+    page.locator("#kg-ledger").click()
+    if page.viewport_size["width"] < 800:
+        assert page.evaluate("document.querySelector('#kg-detail').getBoundingClientRect().top >= document.querySelector('.snav').getBoundingClientRect().bottom - 2")
+    assert page.locator('#kg-detail [data-kg-topic="transactions"]').is_visible()
+    assert page.locator('#kg-detail [data-kg-project="bank"]').is_visible()
+    page.locator('#kg-detail [data-kg-topic="transactions"]').click()
+    assert not page.locator("#kg-direct").is_checked()
+    assert page.locator("#kg-transactions").get_attribute("aria-current") == "true"
+    assert page.locator("#kg-scope").input_value() == "bank"
+    page.locator("#kg-domain").select_option("consistency")
+    assert page.locator("#kg-list > button").count() > 0
+    page.fill("#kg-query", "ACID")
+    assert page.locator("#kg-transactions").count() == 1
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.errors == []
+
+
+def test_knowledge_selected_union_global_search_and_reference(page, url):
+    graph = graph_fixture()
+    direct, all_topics = graph_scope(graph, ["bank","vod"])
+    page.goto(f"{url}#catalog")
+    page.locator('[data-bc-cat="finance"]').click()
+    page.locator('[data-bc-select="bank"]').click()
+    page.locator('[data-bc-cat="media"]').click()
+    page.locator('[data-bc-select="vod"]').click()
+    page.locator("#bc-tabs [data-bc-cat='selected']").click()
+    page.locator('#bc-coverage [data-kg-scope="selected"]').click()
+    assert page.locator("#kg-scope").input_value() == "selected"
+    assert page.locator("#kg-list > button").count() == len(all_topics)
+    page.locator("#kg-direct").check()
+    assert page.locator("#kg-list > button").count() == len(direct)
+    page.locator("#kg-scope").select_option("all")
+    page.locator("#kg-direct").uncheck()
+    assert page.locator("#kg-list > button").count() == len(graph["topics"])
+    # All existing section/lesson anchors are real.
+    refs = sorted({r for t in graph["topics"] for r in t["references"]})
+    assert page.evaluate("(ids) => ids.every(id => !!document.getElementById(id))", refs)
+    page.fill("#q", "CRDT")
+    page.locator('#qres button[data-go-id="kg-crdt-ot"]').click()
+    assert page.locator("#kg-crdt-ot").get_attribute("aria-current") == "true"
+    page.locator("#kg-detail .kg-ref a").first.click()
+    page.locator("#tab-dict").wait_for(state="visible")
     assert page.errors == []

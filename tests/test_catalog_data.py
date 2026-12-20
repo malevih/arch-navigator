@@ -17,9 +17,7 @@ def test_catalog_integrity():
     assert len(gids) == 6 and len(pids) == 32 and len(dids) == 16
     for p in projects:
         assert p["group"] in gids
-        assert len(p["domains"]) == len(set(p["domains"])) >= 3
-        assert set(p["domains"]) <= dids
+        assert "domains" not in p, "knowledge graph is the source of truth"
         assert 0 < len(p["problem"]) <= 180
         assert 0 < len(p["question"]) <= 220
     assert {p["group"] for p in projects} == gids
-    assert {d for p in projects for d in p["domains"]} == dids
