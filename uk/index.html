@@ -528,15 +528,48 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 #tab-learning .pintro{min-height:0}
 @media(max-width:799px){#tab-learning .pintro{padding:18px}#tab-learning .pintro h2{font-size:26px}#tab-learning .pintro p{font-size:14px;margin:8px 0 0}}
 
+.bc-summary{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.bc-summary>div{display:grid;gap:4px}.bc-summary b{font-size:22px;color:var(--co);font-variant-numeric:tabular-nums}
+.bc-primary{background:var(--co);color:var(--coink);border-color:var(--co);font-weight:600}
+.bc-error{grid-column:1/-1;color:var(--weak);margin:0}
+.bc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.bc-tabs button{font-size:13px;text-align:left;flex:0 1 auto}
+.bc-tabs button span{font-size:11px;color:var(--mute);margin-left:3px}
+.bc-filters{display:flex;gap:10px;align-items:flex-end;margin:14px 0 18px;flex-wrap:wrap}
+.bc-filters label{display:grid;gap:5px;flex:1 1 220px}
+.bc-filters input,.bc-filters select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+#bc-count{padding-bottom:12px}
+.bc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bc-card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;scroll-margin-top:calc(var(--toph,64px) + 12px)}
+.bc-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.bc-select{font-size:12px;min-height:36px;padding:6px 10px}.bc-select[aria-pressed=true]{color:var(--good)}
+.bc-card h3{font-size:21px;margin:0}
+.bc-card p{font-size:14px;margin:8px 0 12px}
+.bc-question{border-left:3px solid var(--co);padding:3px 10px;background:var(--zone);border-radius:0 6px 6px 0;margin-top:auto}
+.bc-question p{margin:4px 0 6px}
+.bc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.bc-tags button{font-size:11px;min-height:30px;padding:4px 7px;text-align:left}
+.bc-card .bc-ref{font-size:12px;margin:8px 0 0}
+.bc-coverage{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.bc-coverage-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bc-coverage-head h3{font-size:20px}.bc-coverage-head button{font-size:12px}
+.bc-coverage p{margin:8px 0 12px;font-size:13px}
+.bc-domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.bc-domain-grid button{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;font-size:12px}
+.bc-covered{background:var(--zone);border-color:var(--co)}.bc-covered b{color:var(--good)}
+.bc-missing b{color:var(--mute)}.bc-empty{border:1px solid var(--line);border-radius:10px;padding:16px;grid-column:1/-1}
+@media(max-width:900px){.bc-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:799px){.bc-grid{grid-template-columns:minmax(0,1fr)}.bc-summary{grid-template-columns:1fr 1.4fr}.bc-summary>button{grid-column:1/-1}.bc-summary .lbl{font-size:12px}.bc-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.bc-tabs button{flex:none}.bc-filters{gap:6px}.bc-filters label{flex:1 1 140px}.bc-card h3{font-size:19px}#tab-catalog .pintro{padding:18px}#tab-catalog .pintro h2{font-size:26px}#tab-catalog .pintro p{font-size:14px;margin:8px 0 0}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Перейти до вмісту</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Пошук у довіднику: N+1, кеш, черга, RAG…" aria-label="Пошук у довіднику" autocomplete="off"><button id="qclr" type="button" aria-label="Очистити пошук" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Мова"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Навігація довідником"><a class="brand" href="#home">Навігатор AI&#8209;інженера<small>Довідник, практика, підготовка</small></a><nav class="tabs" aria-label="Розділи"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Головна</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Навчання</h2><button id="t-learning" data-tab="learning" aria-controls="tab-learning">Шлях розуміння</button><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Словник</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Просто про складне</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторення</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажер</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Довідник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архітектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типові задачі</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблеми й рішення</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Інструменти</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM у продакшені</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI-інженерія</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Патерни коду</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Знайди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Розбори систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестування</button><button id="t-project" data-tab="project" aria-controls="tab-project">Побудова проєкту</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Кар’єра</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Співбесіда</button></div></nav></aside><nav class="bnav" aria-label="Розділи"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Головна</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Навчання</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Довідник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Кар’єра</button></nav><span id="content" tabindex="-1"></span>
+<a class="skip" href="#content">Перейти до вмісту</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Пошук у довіднику: N+1, кеш, черга, RAG…" aria-label="Пошук у довіднику" autocomplete="off"><button id="qclr" type="button" aria-label="Очистити пошук" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Мова"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Навігація довідником"><a class="brand" href="#home">Навігатор AI&#8209;інженера<small>Довідник, практика, підготовка</small></a><nav class="tabs" aria-label="Розділи"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Головна</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Навчання</h2><button id="t-catalog" data-tab="catalog" aria-controls="tab-catalog">Бізнес-проєкти</button><button id="t-learning" data-tab="learning" aria-controls="tab-learning">Шлях розуміння</button><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Словник</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Просто про складне</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторення</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажер</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Довідник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архітектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типові задачі</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблеми й рішення</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Інструменти</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM у продакшені</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI-інженерія</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Патерни коду</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Знайди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Розбори систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестування</button><button id="t-project" data-tab="project" aria-controls="tab-project">Побудова проєкту</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Кар’єра</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Співбесіда</button></div></nav></aside><nav class="bnav" aria-label="Розділи"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Головна</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Навчання</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Довідник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Кар’єра</button></nav><span id="content" tabindex="-1"></span>
 <div id="tab-home" role="region" class="tp" aria-labelledby="t-home" hidden>
 <section class="pintro hm-hero">
 <h2>Навігатор AI-інженера</h2>
 <p class="hm-lead">Безкоштовний довідник для розробників, які хочуть будувати системи на великих мовних моделях (LLM). Як такі системи влаштовані, які рішення в них ухвалюють і чому — і як потім пояснити це на співбесіді.</p>
-<div class="hm-acts"><a class="hm-btn hm-main" href="#learning">Почати шлях розуміння</a><a class="hm-btn" id="hm-go" href="#route">Почати з тижня 1</a><a class="hm-btn" href="#dict">Відкрити словник</a></div>
+<div class="hm-acts"><a class="hm-btn hm-main" href="#catalog">Обрати бізнес-проєкт</a><a class="hm-btn" href="#learning">Почати шлях розуміння</a><a class="hm-btn" id="hm-go" href="#route">Почати з тижня 1</a><a class="hm-btn" href="#dict">Відкрити словник</a></div>
 </section>
 <div class="pmain hm">
 <section class="hm-blk"><h3>Для кого</h3>
@@ -609,6 +642,13 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 <p>45 питань у форматі інтерв’ю: system design, Python, захист свого проєкту, проблеми в продакшені, LLM і RAG, поведінкові. Плюс наскрізний ланцюжок із 7 питань про один інтернет-магазин. Таймер, чек-лист «що мав згадати» та історія спроб.</p>
 </section>
 <div class="pmain"><section class="cdw" id="dr-main"></section><section class="cdw" id="dr-box" aria-live="polite"></section><section class="cdw" id="dr-hist"></section></div>
+</div>
+<div id="tab-catalog" role="region" class="tp" aria-labelledby="t-catalog" hidden>
+<section class="pintro">
+<h2>Бізнес-проєкти</h2>
+<p>Обери продукти для навчального маршруту. Порівняй, які інженерні завдання й області знань вони покривают.</p>
+</section>
+<div class="pmain" id="bc-root"></div>
 </div>
 <div id="tab-learning" role="region" class="tp" aria-labelledby="t-learning" hidden>
 <section class="pintro">
@@ -1385,7 +1425,7 @@ el("dict-list").innerHTML=DT.map(t=>{const ls=t.go.map(goL).filter(Boolean);retu
 const dlg=el("dlg"),body=el("dlg-body");document.body.appendChild(dlg);
 const open=html=>{body.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;el("dlg-h").focus()};
 
-const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning"]);
+const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning","catalog"]);
 const wPart=p=>{p=p.trim();if(p.length<2)return null;const lat=/^[A-Za-z0-9@./+#\-]+( [A-Za-z0-9@./+#\-]+)*$/.test(p);
  if(lat){const esc=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+");return new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`,/^[A-Z0-9\-]{2,5}$/.test(p)?"u":"iu")}
  const ws=p.toLowerCase().split(/\s+/).map(w=>{if(!/^[а-яіїєґ’'\-]+$/.test(w))return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const n=w.length;return n<=4?w+"[а-яіїєґ’]{0,2}":n<=6?w.slice(0,-1)+"[а-яіїєґ’]{0,3}":n<=8?w.slice(0,-2)+"[а-яіїєґ’]{0,4}":w.slice(0,-4)+"[а-яіїєґ’]{0,6}"});
@@ -1429,18 +1469,18 @@ const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("hm-go"
 el("rt-list").addEventListener("change",e=>{const c=e.target.closest("[data-rt]");if(!c)return;rtS[c.dataset.rt]=c.checked;try{localStorage.setItem("archnav-route",JSON.stringify(rtS))}catch(err){}rtProg()});
 el("rt-now").addEventListener("click",()=>{const cw=Math.max(0,Math.min(RT.length-1,rtWeek()));el("w-"+(cw+1)).scrollIntoView({behavior:"smooth",block:"start"})});
 rtProg();
-const SECOF={home:"home",learning:"learn",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Навчання",ref:"Довідник",prac:"Практика",car:"Кар’єра"},lastIn={};
+const SECOF={home:"home",catalog:"learn",learning:"learn",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Навчання",ref:"Довідник",prac:"Практика",car:"Кар’єра"},lastIn={};
 const show=t=>{const sec=SECOF[t];Object.keys(SECOF).forEach(x=>{el("tab-"+x).hidden=x!==t;const b=el("t-"+x);if(x===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});lastIn[sec]=t;document.body.dataset.sec=sec;document.querySelectorAll(".bnav [data-sec]").forEach(b=>b.setAttribute("aria-current",b.dataset.sec===sec));el("crumb").innerHTML=(SECN[sec]?`<i>${SECN[sec]} <span aria-hidden="true">/</span> </i>`:"")+`<b>${el("t-"+t).firstChild.textContent}</b>`;document.title=t==="home"?"Навігатор AI-інженера":`${el("t-"+t).firstChild.textContent} — Навігатор AI-інженера`;el("bott").style.display=t==="arch"?"":"none";const cb=el("t-"+t),r=cb.closest(".snav");if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=cb.offsetLeft-16;if(t==="cards")cdStart()};
 document.querySelector(".bnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const t=lastIn[b.dataset.sec]||Object.keys(SECOF).find(k=>SECOF[k]===b.dataset.sec);history.replaceState(null,"","#"+t);show(t);window.scrollTo(0,0)});
 const setTop=()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px");setTop();window.addEventListener("resize",setTop);
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,0)});
-const tabOf=()=>["#home","#learning","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
+const tabOf=()=>["#home","#catalog","#learning","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
 el("hm-go").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"","#route");show("route");const cw=Math.min(RT.length-1,rtWeek());if(cw>0)el("w-"+(cw+1)).scrollIntoView({block:"start"});else window.scrollTo(0,0)});
 window.addEventListener("hashchange",()=>{show(tabOf());window.scrollTo(0,0)});
 show(tabOf());
-const TABN={learning:"Шлях розуміння",eli5:"Просто про складне",arch:"Архітектура",route:"Маршрут",dict:"Словник",project:"Побудова проєкту",patterns:"Типові задачі",fixes:"Проблеми й рішення",cases:"Розбори систем",tests:"Тестування",interview:"Співбесіда",drill:"Тренажер",tools:"Інструменти",bugs:"Знайди баг",llmops:"LLM у продакшені",cards:"Повторення",gof:"Патерни коду",ai:"AI-інженерія"};
-let learningOpen=null;
-const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);if(t==="learning"&&learningOpen){learningOpen(id);return}const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
+const TABN={catalog:"Бізнес-проєкти",learning:"Шлях розуміння",eli5:"Просто про складне",arch:"Архітектура",route:"Маршрут",dict:"Словник",project:"Побудова проєкту",patterns:"Типові задачі",fixes:"Проблеми й рішення",cases:"Розбори систем",tests:"Тестування",interview:"Співбесіда",drill:"Тренажер",tools:"Інструменти",bugs:"Знайди баг",llmops:"LLM у продакшені",cards:"Повторення",gof:"Патерни коду",ai:"AI-інженерія"};
+let learningOpen=null,catalogOpen=null;
+const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);if(t==="learning"&&learningOpen){learningOpen(id);return}if(t==="catalog"&&catalogOpen){catalogOpen(id);return}const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go-tab]");if(!a)return;e.preventDefault();el("qres").hidden=true;document.querySelectorAll("dialog[open]").forEach(d=>d.close());go(a.dataset.goTab,a.dataset.goId)});
 const IX=[];
 D.forEach(d=>IX.push({t:"arch",id:"s-"+d.id,n:"Крок: "+d.n,x:[d.n,d.q,I[d.id],...d.o.map(o=>[o.n,W[o.id],o.when,...o.pro,...o.con].join(" ")),...(IQ[d.id]||[]).flat()].join(" ")}));
@@ -1639,6 +1679,104 @@ for(const l of lessons){
   let r=s.querySelector(".lp-backrefs");if(!r){r=document.createElement("p");r.className="lp-backrefs xl";s.append(r)}
   const a=document.createElement("a");a.href="#learning";a.dataset.goTab="learning";a.dataset.goId="lp-"+l.id;a.textContent="Шлях розуміння: "+l.title;r.append(a,document.createTextNode(" · "));
  }
+}
+render();
+}
+
+/* ---------- business product catalogue ---------- */
+{
+const BC={"version":1,"groups":[{"id":"business","name":"Бізнес-застосунки"},{"id":"finance","name":"Фінансові системи"},{"id":"media","name":"Медіа та real-time"},{"id":"data","name":"Дані та інфраструктура"},{"id":"security","name":"Безпека та приватність"},{"id":"ai","name":"AI-системи"}],"domains":[{"id":"api","name":"API та мережа"},{"id":"model","name":"Моделювання даних і процесів"},{"id":"consistency","name":"Транзакції та узгодженість"},{"id":"concurrency","name":"Конкурентність"},{"id":"messaging","name":"Черги та події"},{"id":"realtime","name":"Real-time та протоколи"},{"id":"search","name":"Пошук та індексація"},{"id":"analytics","name":"Великі дані та аналітика"},{"id":"storage","name":"Сховища, версії, реплікація"},{"id":"performance","name":"Продуктивність і кеш"},{"id":"access","name":"Ідентичність та права"},{"id":"privacy","name":"Приватність та криптографія"},{"id":"reliability","name":"Надійність та відновлення"},{"id":"ops","name":"Деплой і спостережуваність"},{"id":"ml","name":"AI і ML-інженерія"},{"id":"systems","name":"ОС, CPU, пам’ять та ресурси"}],"projects":[{"id":"crm","group":"business","title":"CRM для продажів","problem":"Клієнти, угоди, історія спілкування та доступ працівників.","question":"Як зберегти історію угоди, якщо менеджер змінився або клієнта видалено?","domains":["api","model","access"]},{"id":"erp","group":"business","title":"ERP та склад","problem":"Замовлення, залишки, закупівлі та узгодження між відділами.","question":"Як зберегти узгодженість залишків, замовлень і постачань у разі часткового збою?","domains":["model","consistency","messaging","reliability"]},{"id":"booking","group":"business","title":"Бронювання","problem":"Два клієнти одночасно бронюють останнє місце.","question":"Як запобігти подвійному бронюванню та повернути місце після завершення резерву?","domains":["api","model","consistency","concurrency","reliability"]},{"id":"marketplace","group":"business","title":"Маркетплейс","problem":"Продавці, кошики, замовлення, доставка та повернення.","question":"Що робити, якщо замовлення оплачено, але резервування товару не вдалося?","domains":["api","model","consistency","messaging","search","performance","reliability"]},{"id":"saas","group":"business","title":"B2B SaaS","problem":"Компанії користуються однією платформою та різними тарифами.","question":"Як ізолювати дані компаній та обмежити споживання ресурсів однією з них?","domains":["api","model","access","privacy","performance","ops"]},{"id":"documents","group":"business","title":"Документообіг","problem":"Версії, погодження, ролі та історія змін.","question":"Як відновити, хто, коли та яку версію документа погодив?","domains":["model","storage","access","privacy","reliability"]},{"id":"payments","group":"finance","title":"Платіжний шлюз","problem":"Тайм-аут провайдера: невідомо, чи списано кошти.","question":"Як безпечно повторити запит, не списавши кошти двічі?","domains":["api","consistency","messaging","reliability","access"]},{"id":"bank","group":"finance","title":"Банківський ledger","problem":"Перекази, баланси, одночасні списання та журнал.","question":"Яких інваріантів має дотримуватися переказ і як довести коректність після збою?","domains":["model","consistency","concurrency","storage","privacy","reliability"]},{"id":"fraud","group":"finance","title":"Антифрод","problem":"Оцінювання ризику операцій за обмеженої затримки.","question":"Що робити, коли модель ризику недоступна або помилково блокує клієнта?","domains":["messaging","realtime","analytics","privacy","ml","reliability"]},{"id":"exchange","group":"finance","title":"Симулятор біржі","problem":"Порядок заявок, конкуренція за ресурси та малі затримки.","question":"Як забезпечити детермінований порядок виконання та відновити стан з журналу?","domains":["concurrency","realtime","storage","performance","systems","reliability"]},{"id":"reconciliation","group":"finance","title":"Фінансова звірка","problem":"Внутрішній журнал і звіти провайдера розходяться.","question":"Як знайти пропущену або повторну операцію та усунути розбіжність з аудитом?","domains":["model","consistency","analytics","storage","reliability"]},{"id":"vod","group":"media","title":"Відео на вимогу","problem":"Користувачі переглядають відео в різних мережах і на різних пристроях.","question":"Як пов’язані кодування, сегменти, CDN, адаптивний бітрейт і буферизація?","domains":["api","realtime","storage","performance","systems","ops"]},{"id":"live","group":"media","title":"Прямі трансляції","problem":"Глядачі хочуть низької затримки та стабільного відео.","question":"Як зміниться архітектура, якщо потрібна інтерактивність, а не лише перегляд?","domains":["api","realtime","performance","systems","reliability","ops"]},{"id":"messenger","group":"media","title":"Месенджер","problem":"Повідомлення, доставка, кілька пристроїв і offline.","question":"Як відновити порядок повідомлень після повторного підключення й не показати дублікати?","domains":["api","messaging","realtime","consistency","storage","privacy","reliability"]},{"id":"editor","group":"media","title":"Спільний редактор","problem":"Кілька користувачів одночасно змінюють один документ.","question":"Як об’єднувати конфліктні зміни, зокрема роботу без мережі?","domains":["concurrency","realtime","consistency","storage"]},{"id":"game","group":"media","title":"Багатокористувацька гра","problem":"Гравці бачать спільний стан світу за різної затримки мережі.","question":"Які події потребують надійної доставки, а які можна замінити свіжішим станом?","domains":["api","realtime","concurrency","performance","systems"]},{"id":"analytics","group":"data","title":"Аналітична платформа","problem":"Мільярди подій, звіти та дані, що надходять із запізненням.","question":"Як отримати відтворювані агрегати за дублікатів і запізнілих подій?","domains":["messaging","analytics","storage","consistency","performance","ops"]},{"id":"iot","group":"data","title":"IoT і телеметрія","problem":"Потік вимірювань пристроїв, розриви зв’язку та піки навантаження.","question":"Як обмежити вхідний потік, не втрачаючи критичні події, та виявити збій датчика?","domains":["api","messaging","realtime","analytics","storage","reliability","ops"]},{"id":"search","group":"data","title":"Пошукова система","problem":"Індексація документів, швидкий пошук та актуальність.","question":"Як оновлювати індекс без блокування запитів та вимірювати якість видачі?","domains":["search","storage","performance","analytics","ops"]},{"id":"logistics","group":"data","title":"Логістика","problem":"Координати транспорту, маршрути та замовлення, що постійно змінюються.","question":"Як обробляти застарілі координати та перераховувати маршрут після збою зв’язку?","domains":["model","realtime","messaging","analytics","reliability"]},{"id":"files","group":"data","title":"Хмарне сховище","problem":"Великі файли, синхронізація, версії та відмова диска.","question":"Як відновити завантаження файлу, перевірити цілісність та вирішити конфлікт версій?","domains":["api","storage","consistency","access","privacy","systems","reliability"]},{"id":"monitoring","group":"data","title":"Моніторинг систем","problem":"Мільйони метрик і логів за обмеженого бюджету зберігання.","question":"Як обрати кардинальність метрик, строки зберігання та алерти без втрати важливих сигналів?","domains":["messaging","analytics","storage","performance","ops","systems"]},{"id":"passwords","group":"security","title":"Менеджер паролів","problem":"Секрети мають залишатися закритими після витоку серверних даних.","question":"Де містяться ключі, хто може розшифрувати дані та як відновити доступ?","domains":["access","privacy","storage","reliability"]},{"id":"medical","group":"security","title":"Медична інформаційна система","problem":"Чутливі записи, ролі та мінімізація розкриття даних.","question":"Як надати доступ лікарю та фіксувати історію доступу без зайвого розкриття?","domains":["model","access","privacy","storage","reliability"]},{"id":"iam","group":"security","title":"Корпоративна IAM","problem":"Приєднання, зміна ролей і звільнення працівників.","question":"Як відкликати доступ працівника, включно з уже виданими сесіями?","domains":["api","access","privacy","messaging","reliability"]},{"id":"secure-files","group":"security","title":"Захищене сховище","problem":"Розділення орендарів, доступ до файлів та ротація ключів.","question":"Що станеться за компрометації одного ключа та як обмежити наслідки?","domains":["access","privacy","storage","reliability","ops"]},{"id":"backups","group":"security","title":"Резервне копіювання","problem":"Видалення, пошкодження даних і втрата інфраструктури.","question":"Як довести, що резервні копії дають змогу відновити систему в заданий термін?","domains":["storage","privacy","reliability","ops","systems"]},{"id":"rag","group":"ai","title":"Корпоративна база знань","problem":"Пошук у документах із правами доступу та актуальними версіями.","question":"Як запобігти потраплянню чужих документів до моделі та перевірити обґрунтованість відповіді?","domains":["search","access","privacy","ml","storage","reliability"]},{"id":"automation","group":"ai","title":"AI Automation","problem":"Багатокрокові дії із зовнішніми інструментами та людьми.","question":"Які дії агента мають бути оборотними, обмеженими або потребувати підтвердження?","domains":["api","model","messaging","access","reliability","ml"]},{"id":"inference","group":"ai","title":"Платформа ML-інференсу","problem":"Моделі ділять ресурси GPU і CPU за змінного навантаження.","question":"Як обрати ізоляцію, batch size та ліміти ресурсів за вимірюваними вимогами?","domains":["systems","performance","messaging","reliability","ops","ml"]},{"id":"eval","group":"ai","title":"Платформа AI Eval","problem":"Оновлення моделей і промптів можуть погіршувати якість.","question":"Як відрізнити справжню регресію від шуму вимірювання та відтворити експеримент?","domains":["model","analytics","storage","ops","ml"]},{"id":"recommendation","group":"ai","title":"Рекомендаційна система","problem":"Персоналізація, нові користувачі та зворотний зв’язок.","question":"Як виміряти користь рекомендацій, не змішуючи кореляцію з ефектом зміни?","domains":["messaging","analytics","search","performance","privacy","ml"]}]};
+const root=el("bc-root"), products=BC.projects, groups=BC.groups, domains=BC.domains;
+const byId=new Map(products.map(p=>[p.id,p])), byDomain=new Map(domains.map(d=>[d.id,d]));
+const key="archnav-catalog-v1", E=esc;
+let raw={};try{raw=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){}
+const selected=new Set(raw.version===BC.version&&Array.isArray(raw.selected)?raw.selected.filter(x=>byId.has(x)):[]);
+let category="all", domain="", query="", failed=false;
+function persist(){try{localStorage.setItem(key,JSON.stringify({version:BC.version,selected:[...selected]}));failed=false}catch(e){failed=true}}
+const labels={all:"Усі продукти",selected:"Мій набір"};
+const categoryName=id=>groups.find(g=>g.id===id)?.name||labels[id]||"";
+const counts=()=>domains.map(d=>({...d,count:products.filter(p=>selected.has(p.id)&&p.domains.includes(d.id)).length}));
+function visible(){
+ const terms=query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+ return products.filter(p=>(category==="all"||category==="selected"&&selected.has(p.id)||p.group===category)&&
+  (!domain||p.domains.includes(domain))&&terms.every(t=>[p.title,p.problem,p.question,...p.domains.map(id=>byDomain.get(id).name)].join(" ").toLocaleLowerCase().includes(t)));
+}
+function renderTabs(){
+ el("bc-tabs").innerHTML=[{id:"all",name:labels.all},...groups,{id:"selected",name:labels.selected}].map(g=>{
+ const count=g.id==="all"?products.length:g.id==="selected"?selected.size:products.filter(p=>p.group===g.id).length;
+ return `<button type="button" data-bc-cat="${g.id}" aria-pressed="${category===g.id}">${E(g.name)} <span>${count}</span></button>`
+ }).join("");
+}
+function renderSummary(){
+ const cs=counts(), covered=cs.filter(d=>d.count>0).length;
+ el("bc-summary").innerHTML=`<div><span class="lbl">Обрано проєктів</span><b>${selected.size}/${products.length}</b></div>
+ <div><span class="lbl">Області знань в обраних проєктах</span><b data-bc-coverage>${covered}/${domains.length}</b></div>
+ <button type="button" class="bc-primary" data-bc-cat="selected">${E(labels.selected)}</button>
+ ${failed?`<p class="bc-error">Не вдалося зберегти вибір у браузері.</p>`:""}`;
+}
+function renderCoverage(){
+ const div=el("bc-coverage");
+ div.hidden=category!=="selected";
+ if(div.hidden){div.innerHTML="";return}
+ const cs=counts();
+ div.innerHTML=`<div class="bc-coverage-head"><h3>Карта покриття</h3><button type="button" data-bc-reset ${selected.size?"":"disabled"}>Очистити вибір</button></div>
+ <p class="mut">Кількість обраних проєктів, у яких виникає ця інженерна область. Це не оцінка засвоєння теми.</p>
+ <div class="bc-domain-grid">${cs.map(d=>`<button type="button" data-bc-domain="${d.id}" aria-pressed="${domain===d.id}" class="${d.count?"bc-covered":"bc-missing"}"><span>${E(d.name)}</span><b>${d.count}</b></button>`).join("")}</div>
+ ${domain?`<button type="button" data-bc-domain="">Скинути фільтр області</button>`:""}`;
+}
+function renderCards(){
+ const items=visible(), list=el("bc-list");
+ el("bc-count").textContent=items.length+" / "+products.length;
+ if(!items.length){
+  list.innerHTML=`<div class="bc-empty"><p>${category==="selected"&&!selected.size?"Нічого не обрано. Додай проєкти з каталогу.":"Немає проєктів за такими фільтрами."}</p><button type="button" data-bc-clear>Повернутися до всіх продуктів</button></div>`;return;
+ }
+ list.innerHTML=items.map(p=>`<article class="bc-card" id="bc-${p.id}" tabindex="-1">
+ <div class="bc-card-top"><span class="lbl">${E(categoryName(p.group))}</span><button type="button" class="bc-select" data-bc-select="${p.id}" aria-pressed="${selected.has(p.id)}">${selected.has(p.id)?"✓ Обрано":"+ Обрати"}</button></div>
+ <h3>${E(p.title)}</h3><p>${E(p.problem)}</p>
+ <div class="bc-question"><span class="lbl">Інженерне питання</span><p>${E(p.question)}</p></div>
+ <div class="bc-tags" aria-label="Області знань">${p.domains.map(id=>`<button type="button" data-bc-domain="${id}" aria-pressed="${domain===id}">${E(byDomain.get(id).name)}</button>`).join("")}</div>
+ ${p.id==="inference"?`<p class="bc-ref"><a href="#learning">Відкрити наявний пілот із транскрипції</a></p>`:""}
+ </article>`).join("");
+}
+function render(){
+ renderTabs();renderSummary();renderCoverage();renderCards();el("bc-domain").value=domain;
+}
+function open(cat){
+ category=cat;domain="";query="";el("bc-search").value="";render();
+}
+root.innerHTML=`<div id="bc-summary" class="bc-summary" aria-live="polite"></div>
+ <nav id="bc-tabs" class="bc-tabs" aria-label="Категорії продуктів"></nav>
+ <section id="bc-coverage" class="bc-coverage" hidden></section>
+ <div class="bc-filters"><label><span class="lbl">Пошук за каталогом</span><input id="bc-search" type="search" placeholder="Назва або інженерна проблема"></label>
+ <label><span class="lbl">Область знань</span><select id="bc-domain"><option value="">Усі області</option>${domains.map(d=>`<option value="${d.id}">${E(d.name)}</option>`).join("")}</select></label>
+ <span class="lbl" id="bc-count" aria-live="polite"></span></div>
+ <div class="bc-grid" id="bc-list"></div>`;
+root.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-bc-cat")){open(b.dataset.bcCat);root.querySelector('[data-bc-cat="'+category+'"]')?.focus({preventScroll:true});return}
+ if(b.hasAttribute("data-bc-clear")){open("all");return}
+ if(b.hasAttribute("data-bc-reset")){
+  if(selected.size&&!confirm("Вилучити всі проєкти з обраного набору?"))return;
+  selected.clear();persist();render();return;
+ }
+ if(b.hasAttribute("data-bc-domain")){
+  const d=b.dataset.bcDomain;domain=domain===d?"":d;render();el("bc-domain").focus({preventScroll:true});return;
+ }
+ if(b.hasAttribute("data-bc-select")){
+  const id=b.dataset.bcSelect;if(!byId.has(id))return;
+  selected.has(id)?selected.delete(id):selected.add(id);persist();render();
+  (root.querySelector('[data-bc-select="'+id+'"]')||el("bc-summary")?.querySelector("button"))?.focus({preventScroll:true});
+ }
+});
+el("bc-search").addEventListener("input",e=>{query=e.target.value;renderCards()});
+el("bc-domain").addEventListener("change",e=>{domain=e.target.value;renderCoverage();renderCards()});
+catalogOpen=id=>{
+ const p=byId.get(String(id).replace(/^bc-/,""));if(!p)return;
+ open(p.group);el("bc-"+p.id)?.focus({preventScroll:true});el("bc-"+p.id)?.scrollIntoView({block:"start"});
+};
+for(const p of products){
+ const x=p.title+" "+p.problem+" "+p.question+" "+p.domains.map(d=>byDomain.get(d).name).join(" ");
+ IX.push({t:"catalog",id:"bc-"+p.id,n:p.title,x,lx:x.toLowerCase()});
 }
 render();
 }

@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent.parent
 PAGES = {"ru": ROOT / "index.html", "en": ROOT / "en" / "index.html", "uk": ROOT / "uk" / "index.html"}
 OF = {"ru": " из ", "en": " of ", "uk": " з "}
-TABS = ("learning route dict cards drill arch patterns fixes tools llmops ai gof "
+TABS = ("catalog learning route dict cards drill arch patterns fixes tools llmops ai gof "
         "bugs cases tests project interview").split()
 SIZES = [(390, 844), (1280, 800)]
 
@@ -205,4 +205,54 @@ def test_learning_no_inferred_chips_inside_navigation(page, url):
     page.goto(f"{url}#learning")
     page.wait_for_timeout(1600)
     assert page.locator(".lp-map .dterms, .lp-map button button").count() == 0
+    assert page.errors == []
+
+
+def test_catalog_filters_selection_and_coverage(page, url):
+    page.goto(f"{url}#catalog")
+    assert page.locator(".bc-card").count() == 32
+    page.locator('[data-bc-cat="finance"]').click()
+    assert page.locator(".bc-card").count() == 5
+    page.locator('[data-bc-select="bank"]').click()
+    assert page.locator("[data-bc-coverage]").inner_text() == "6/16"
+    page.locator('[data-bc-cat="media"]').click()
+    page.locator('[data-bc-select="vod"]').click()
+    assert page.locator("[data-bc-coverage]").inner_text() == "11/16"
+    page.locator("#bc-tabs [data-bc-cat='selected']").click()
+    assert page.locator(".bc-card").count() == 2
+    assert page.locator(".bc-domain-grid [data-bc-domain='storage'] b").inner_text() == "2"
+    page.locator(".bc-domain-grid [data-bc-domain='privacy']").click()
+    assert page.locator(".bc-card").count() == 1
+    assert page.locator("#bc-bank").is_visible()
+    page.reload()
+    page.locator("#bc-tabs [data-bc-cat='selected']").click()
+    assert page.locator(".bc-card").count() == 2
+    page.locator('[data-bc-select="bank"]').click()
+    assert page.locator("[data-bc-coverage]").inner_text() == "6/16"
+    assert page.locator(".bc-card").count() == 1
+    page.on("dialog", lambda dlg: dlg.accept())
+    page.locator("[data-bc-reset]").click()
+    assert page.locator(".bc-card").count() == 0
+    assert page.locator("[data-bc-coverage]").inner_text() == "0/16"
+    assert page.errors == []
+
+
+def test_catalog_search_links_and_local_state_validation(page, url):
+    page.goto(f"{url}#catalog")
+    page.evaluate("""localStorage.setItem('archnav-catalog-v1', JSON.stringify({
+       version:1, selected:['not-a-project','bank','bank','<img>']
+    }))""")
+    page.reload()
+    assert page.locator("[data-bc-coverage]").inner_text() == "6/16"
+    page.fill("#bc-search", "ledger")
+    assert page.locator("#bc-bank").is_visible()
+    page.locator("#bc-domain").select_option("realtime")
+    assert page.locator("#bc-bank").count() == 0
+    page.fill("#q", "ledger")
+    page.locator('#qres button[data-go-id="bc-bank"]').click()
+    assert page.locator("#bc-bank").is_visible()
+    assert page.locator("#bc-tabs [data-bc-cat='finance']").get_attribute("aria-pressed") == "true"
+    page.locator("[data-bc-cat='ai']").click()
+    page.locator("#bc-inference .bc-ref a").click()
+    page.locator("#tab-learning").wait_for(state="visible")
     assert page.errors == []

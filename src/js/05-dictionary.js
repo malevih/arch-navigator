@@ -12,7 +12,7 @@ el("dict-list").innerHTML=DT.map(t=>{const ls=t.go.map(goL).filter(Boolean);retu
 const dlg=el("dlg"),body=el("dlg-body");document.body.appendChild(dlg);
 const open=html=>{body.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;el("dlg-h").focus()};
 /* где термин встречается в остальном навигаторе: считаем один раз, при первом открытии */
-const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning"]);
+const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning","catalog"]);
 const wPart=p=>{p=p.trim();if(p.length<2)return null;const lat=/^[A-Za-z0-9@./+#\-]+( [A-Za-z0-9@./+#\-]+)*$/.test(p);
  if(lat){const esc=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+");return new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`,/^[A-Z0-9\-]{2,5}$/.test(p)?"u":"iu")}
  const ws=p.toLowerCase().split(/\s+/).map(w=>{if(!/^[а-яё\-]+$/.test(w))return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const n=w.length;return n<=4?w+"[а-яё]{0,2}":n<=6?w.slice(0,-1)+"[а-яё]{0,3}":n<=8?w.slice(0,-2)+"[а-яё]{0,4}":w.slice(0,-4)+"[а-яё]{0,6}"});
