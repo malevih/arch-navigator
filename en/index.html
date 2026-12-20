@@ -528,15 +528,48 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 #tab-learning .pintro{min-height:0}
 @media(max-width:799px){#tab-learning .pintro{padding:18px}#tab-learning .pintro h2{font-size:26px}#tab-learning .pintro p{font-size:14px;margin:8px 0 0}}
 
+.bc-summary{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.bc-summary>div{display:grid;gap:4px}.bc-summary b{font-size:22px;color:var(--co);font-variant-numeric:tabular-nums}
+.bc-primary{background:var(--co);color:var(--coink);border-color:var(--co);font-weight:600}
+.bc-error{grid-column:1/-1;color:var(--weak);margin:0}
+.bc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.bc-tabs button{font-size:13px;text-align:left;flex:0 1 auto}
+.bc-tabs button span{font-size:11px;color:var(--mute);margin-left:3px}
+.bc-filters{display:flex;gap:10px;align-items:flex-end;margin:14px 0 18px;flex-wrap:wrap}
+.bc-filters label{display:grid;gap:5px;flex:1 1 220px}
+.bc-filters input,.bc-filters select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+#bc-count{padding-bottom:12px}
+.bc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bc-card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;scroll-margin-top:calc(var(--toph,64px) + 12px)}
+.bc-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.bc-select{font-size:12px;min-height:36px;padding:6px 10px}.bc-select[aria-pressed=true]{color:var(--good)}
+.bc-card h3{font-size:21px;margin:0}
+.bc-card p{font-size:14px;margin:8px 0 12px}
+.bc-question{border-left:3px solid var(--co);padding:3px 10px;background:var(--zone);border-radius:0 6px 6px 0;margin-top:auto}
+.bc-question p{margin:4px 0 6px}
+.bc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.bc-tags button{font-size:11px;min-height:30px;padding:4px 7px;text-align:left}
+.bc-card .bc-ref{font-size:12px;margin:8px 0 0}
+.bc-coverage{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.bc-coverage-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bc-coverage-head h3{font-size:20px}.bc-coverage-head button{font-size:12px}
+.bc-coverage p{margin:8px 0 12px;font-size:13px}
+.bc-domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.bc-domain-grid button{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;font-size:12px}
+.bc-covered{background:var(--zone);border-color:var(--co)}.bc-covered b{color:var(--good)}
+.bc-missing b{color:var(--mute)}.bc-empty{border:1px solid var(--line);border-radius:10px;padding:16px;grid-column:1/-1}
+@media(max-width:900px){.bc-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:799px){.bc-grid{grid-template-columns:minmax(0,1fr)}.bc-summary{grid-template-columns:1fr 1.4fr}.bc-summary>button{grid-column:1/-1}.bc-summary .lbl{font-size:12px}.bc-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.bc-tabs button{flex:none}.bc-filters{gap:6px}.bc-filters label{flex:1 1 140px}.bc-card h3{font-size:19px}#tab-catalog .pintro{padding:18px}#tab-catalog .pintro h2{font-size:26px}#tab-catalog .pintro p{font-size:14px;margin:8px 0 0}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Search the reference: N+1, cache, queue, RAG…" aria-label="Search the reference" autocomplete="off"><button id="qclr" type="button" aria-label="Clear search" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Language"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Reference navigation"><a class="brand" href="#home">AI&#8209;Engineer Navigator<small>Reference, practice, prep</small></a><nav class="tabs" aria-label="Sections"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Home</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Learn</h2><button id="t-learning" data-tab="learning" aria-controls="tab-learning">Understanding path</button><button id="t-route" data-tab="route" aria-controls="tab-route">Roadmap</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Glossary</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Explained simply</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Review</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Drill</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Reference</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Architecture</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Common tasks</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Problems & fixes</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Tools</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM in production</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI engineering</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Code patterns</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Practice</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Find the bug</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">System walkthroughs</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Testing</button><button id="t-project" data-tab="project" aria-controls="tab-project">Building a product</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Career</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Interview</button></div></nav></aside><nav class="bnav" aria-label="Sections"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Learn</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Reference</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Practice</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Career</button></nav><span id="content" tabindex="-1"></span>
+<a class="skip" href="#content">Skip to content</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Search the reference: N+1, cache, queue, RAG…" aria-label="Search the reference" autocomplete="off"><button id="qclr" type="button" aria-label="Clear search" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Language"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Reference navigation"><a class="brand" href="#home">AI&#8209;Engineer Navigator<small>Reference, practice, prep</small></a><nav class="tabs" aria-label="Sections"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Home</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Learn</h2><button id="t-catalog" data-tab="catalog" aria-controls="tab-catalog">Business projects</button><button id="t-learning" data-tab="learning" aria-controls="tab-learning">Understanding path</button><button id="t-route" data-tab="route" aria-controls="tab-route">Roadmap</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Glossary</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Explained simply</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Review</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Drill</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Reference</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Architecture</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Common tasks</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Problems & fixes</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Tools</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM in production</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI engineering</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Code patterns</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Practice</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Find the bug</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">System walkthroughs</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Testing</button><button id="t-project" data-tab="project" aria-controls="tab-project">Building a product</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Career</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Interview</button></div></nav></aside><nav class="bnav" aria-label="Sections"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Learn</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Reference</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Practice</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Career</button></nav><span id="content" tabindex="-1"></span>
 <div id="tab-home" role="region" class="tp" aria-labelledby="t-home" hidden>
 <section class="pintro hm-hero">
 <h2>AI Engineer Navigator</h2>
 <p class="hm-lead">A free reference for developers who want to build systems on large language models (LLMs). How such systems work, which decisions go into them and why — and how to explain all that in an interview.</p>
-<div class="hm-acts"><a class="hm-btn hm-main" href="#learning">Start the understanding path</a><a class="hm-btn" id="hm-go" href="#route">Start with week 1</a><a class="hm-btn" href="#dict">Open the glossary</a></div>
+<div class="hm-acts"><a class="hm-btn hm-main" href="#catalog">Choose a business project</a><a class="hm-btn" href="#learning">Start the understanding path</a><a class="hm-btn" id="hm-go" href="#route">Start with week 1</a><a class="hm-btn" href="#dict">Open the glossary</a></div>
 </section>
 <div class="pmain hm">
 <section class="hm-blk"><h3>Who it’s for</h3>
@@ -609,6 +642,13 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 <p>45 interview-style questions: system design, Python, defending your project, production problems, LLM and RAG, behavioral. Plus an end-to-end chain of 7 questions about one online store. Timer, a “what you should have mentioned” checklist and attempt history.</p>
 </section>
 <div class="pmain"><section class="cdw" id="dr-main"></section><section class="cdw" id="dr-box" aria-live="polite"></section><section class="cdw" id="dr-hist"></section></div>
+</div>
+<div id="tab-catalog" role="region" class="tp" aria-labelledby="t-catalog" hidden>
+<section class="pintro">
+<h2>Business projects</h2>
+<p>Choose products for your learning path. Compare their engineering challenges and knowledge areas.</p>
+</section>
+<div class="pmain" id="bc-root"></div>
 </div>
 <div id="tab-learning" role="region" class="tp" aria-labelledby="t-learning" hidden>
 <section class="pintro">
@@ -1385,7 +1425,7 @@ el("dict-list").innerHTML=DT.map(t=>{const ls=t.go.map(goL).filter(Boolean);retu
 const dlg=el("dlg"),body=el("dlg-body");document.body.appendChild(dlg);
 const open=html=>{body.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;el("dlg-h").focus()};
 
-const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning"]);
+const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning","catalog"]);
 const wPart=p=>{p=p.trim();if(p.length<2)return null;const lat=/^[A-Za-z0-9@./+#\-]+( [A-Za-z0-9@./+#\-]+)*$/.test(p);
  if(lat){const esc=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+");return new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`,/^[A-Z0-9\-]{2,5}$/.test(p)?"u":"iu")}
  const ws=p.toLowerCase().split(/\s+/).map(w=>{if(!/^[a-z\-]+$/.test(w))return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const n=w.length;return n<=4?w+"[a-z]{0,2}":n<=6?w.slice(0,-1)+"[a-z]{0,3}":n<=8?w.slice(0,-2)+"[a-z]{0,4}":w.slice(0,-4)+"[a-z]{0,6}"});
@@ -1429,18 +1469,18 @@ const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("hm-go"
 el("rt-list").addEventListener("change",e=>{const c=e.target.closest("[data-rt]");if(!c)return;rtS[c.dataset.rt]=c.checked;try{localStorage.setItem("archnav-route",JSON.stringify(rtS))}catch(err){}rtProg()});
 el("rt-now").addEventListener("click",()=>{const cw=Math.max(0,Math.min(RT.length-1,rtWeek()));el("w-"+(cw+1)).scrollIntoView({behavior:"smooth",block:"start"})});
 rtProg();
-const SECOF={home:"home",learning:"learn",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Learn",ref:"Reference",prac:"Practice",car:"Career"},lastIn={};
+const SECOF={home:"home",catalog:"learn",learning:"learn",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Learn",ref:"Reference",prac:"Practice",car:"Career"},lastIn={};
 const show=t=>{const sec=SECOF[t];Object.keys(SECOF).forEach(x=>{el("tab-"+x).hidden=x!==t;const b=el("t-"+x);if(x===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});lastIn[sec]=t;document.body.dataset.sec=sec;document.querySelectorAll(".bnav [data-sec]").forEach(b=>b.setAttribute("aria-current",b.dataset.sec===sec));el("crumb").innerHTML=(SECN[sec]?`<i>${SECN[sec]} <span aria-hidden="true">/</span> </i>`:"")+`<b>${el("t-"+t).firstChild.textContent}</b>`;document.title=t==="home"?"AI Engineer Navigator":`${el("t-"+t).firstChild.textContent} — AI Engineer Navigator`;el("bott").style.display=t==="arch"?"":"none";const cb=el("t-"+t),r=cb.closest(".snav");if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=cb.offsetLeft-16;if(t==="cards")cdStart()};
 document.querySelector(".bnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const t=lastIn[b.dataset.sec]||Object.keys(SECOF).find(k=>SECOF[k]===b.dataset.sec);history.replaceState(null,"","#"+t);show(t);window.scrollTo(0,0)});
 const setTop=()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px");setTop();window.addEventListener("resize",setTop);
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,0)});
-const tabOf=()=>["#home","#learning","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
+const tabOf=()=>["#home","#catalog","#learning","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
 el("hm-go").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"","#route");show("route");const cw=Math.min(RT.length-1,rtWeek());if(cw>0)el("w-"+(cw+1)).scrollIntoView({block:"start"});else window.scrollTo(0,0)});
 window.addEventListener("hashchange",()=>{show(tabOf());window.scrollTo(0,0)});
 show(tabOf());
-const TABN={learning:"Understanding path",eli5:"Explained simply",arch:"Architecture",route:"Roadmap",dict:"Glossary",project:"Building a product",patterns:"Common tasks",fixes:"Problems & fixes",cases:"System walkthroughs",tests:"Testing",interview:"Interview",drill:"Drill",tools:"Tools",bugs:"Find the bug",llmops:"LLM in production",cards:"Review",gof:"Code patterns",ai:"AI engineering"};
-let learningOpen=null;
-const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);if(t==="learning"&&learningOpen){learningOpen(id);return}const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
+const TABN={catalog:"Business projects",learning:"Understanding path",eli5:"Explained simply",arch:"Architecture",route:"Roadmap",dict:"Glossary",project:"Building a product",patterns:"Common tasks",fixes:"Problems & fixes",cases:"System walkthroughs",tests:"Testing",interview:"Interview",drill:"Drill",tools:"Tools",bugs:"Find the bug",llmops:"LLM in production",cards:"Review",gof:"Code patterns",ai:"AI engineering"};
+let learningOpen=null,catalogOpen=null;
+const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);if(t==="learning"&&learningOpen){learningOpen(id);return}if(t==="catalog"&&catalogOpen){catalogOpen(id);return}const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go-tab]");if(!a)return;e.preventDefault();el("qres").hidden=true;document.querySelectorAll("dialog[open]").forEach(d=>d.close());go(a.dataset.goTab,a.dataset.goId)});
 const IX=[];
 D.forEach(d=>IX.push({t:"arch",id:"s-"+d.id,n:"Step: "+d.n,x:[d.n,d.q,I[d.id],...d.o.map(o=>[o.n,W[o.id],o.when,...o.pro,...o.con].join(" ")),...(IQ[d.id]||[]).flat()].join(" ")}));
@@ -1639,6 +1679,104 @@ for(const l of lessons){
   let r=s.querySelector(".lp-backrefs");if(!r){r=document.createElement("p");r.className="lp-backrefs xl";s.append(r)}
   const a=document.createElement("a");a.href="#learning";a.dataset.goTab="learning";a.dataset.goId="lp-"+l.id;a.textContent="Understanding path: "+l.title;r.append(a,document.createTextNode(" · "));
  }
+}
+render();
+}
+
+/* ---------- business product catalogue ---------- */
+{
+const BC={"version":1,"groups":[{"id":"business","name":"Business applications"},{"id":"finance","name":"Financial systems"},{"id":"media","name":"Media and real-time"},{"id":"data","name":"Data and infrastructure"},{"id":"security","name":"Security and privacy"},{"id":"ai","name":"AI systems"}],"domains":[{"id":"api","name":"API and networking"},{"id":"model","name":"Data and process modeling"},{"id":"consistency","name":"Transactions and consistency"},{"id":"concurrency","name":"Concurrency"},{"id":"messaging","name":"Queues and events"},{"id":"realtime","name":"Real-time and protocols"},{"id":"search","name":"Search and indexing"},{"id":"analytics","name":"Large-scale data and analytics"},{"id":"storage","name":"Storage, versions and replication"},{"id":"performance","name":"Performance and caching"},{"id":"access","name":"Identity and access"},{"id":"privacy","name":"Privacy and cryptography"},{"id":"reliability","name":"Reliability and recovery"},{"id":"ops","name":"Deployment and observability"},{"id":"ml","name":"AI and ML engineering"},{"id":"systems","name":"OS, CPU, memory and resources"}],"projects":[{"id":"crm","group":"business","title":"Sales CRM","problem":"Customers, deals, communication history and staff access.","question":"How do you preserve deal history if the manager changes or the customer is deleted?","domains":["api","model","access"]},{"id":"erp","group":"business","title":"ERP and inventory","problem":"Orders, inventory, purchasing and coordination across departments.","question":"How do you keep inventory, orders and deliveries consistent during partial failure?","domains":["model","consistency","messaging","reliability"]},{"id":"booking","group":"business","title":"Booking","problem":"Two customers simultaneously reserve the last spot.","question":"How do you prevent double booking and release a spot when a reservation expires?","domains":["api","model","consistency","concurrency","reliability"]},{"id":"marketplace","group":"business","title":"Marketplace","problem":"Sellers, carts, orders, delivery and returns.","question":"What if payment succeeds but inventory reservation fails?","domains":["api","model","consistency","messaging","search","performance","reliability"]},{"id":"saas","group":"business","title":"B2B SaaS","problem":"Companies share one platform and use different subscription plans.","question":"How do you isolate company data and limit resource consumption by one tenant?","domains":["api","model","access","privacy","performance","ops"]},{"id":"documents","group":"business","title":"Document workflows","problem":"Versions, approvals, roles and change history.","question":"How do you reconstruct who approved which version of a document and when?","domains":["model","storage","access","privacy","reliability"]},{"id":"payments","group":"finance","title":"Payment gateway","problem":"Provider timeout: it is unclear whether payment was charged.","question":"How do you retry safely without double charging?","domains":["api","consistency","messaging","reliability","access"]},{"id":"bank","group":"finance","title":"Bank ledger","problem":"Transfers, balances, concurrent debits and a ledger.","question":"Which invariants must a transfer preserve, and how can correctness be proved after a failure?","domains":["model","consistency","concurrency","storage","privacy","reliability"]},{"id":"fraud","group":"finance","title":"Fraud detection","problem":"Risk scoring under latency constraints.","question":"What if the risk model is unavailable or incorrectly blocks a customer?","domains":["messaging","realtime","analytics","privacy","ml","reliability"]},{"id":"exchange","group":"finance","title":"Exchange simulator","problem":"Order sequencing, resource contention and low latency.","question":"How do you ensure deterministic execution order and recover state from a log?","domains":["concurrency","realtime","storage","performance","systems","reliability"]},{"id":"reconciliation","group":"finance","title":"Financial reconciliation","problem":"Internal ledger and provider reports disagree.","question":"How do you find missing or duplicate transactions and reconcile them with an audit trail?","domains":["model","consistency","analytics","storage","reliability"]},{"id":"vod","group":"media","title":"Video on demand","problem":"Users watch video over different networks and devices.","question":"How are encoding, segments, CDN, adaptive bitrate and buffering connected?","domains":["api","realtime","storage","performance","systems","ops"]},{"id":"live","group":"media","title":"Live streaming","problem":"Viewers want low latency and stable video.","question":"How does the architecture change if interaction is required rather than viewing only?","domains":["api","realtime","performance","systems","reliability","ops"]},{"id":"messenger","group":"media","title":"Messenger","problem":"Messages, delivery, multiple devices and offline behavior.","question":"How do you restore message order after reconnecting without displaying duplicates?","domains":["api","messaging","realtime","consistency","storage","privacy","reliability"]},{"id":"editor","group":"media","title":"Collaborative editor","problem":"Multiple users edit one document simultaneously.","question":"How do you merge conflicting edits, including offline work?","domains":["concurrency","realtime","consistency","storage"]},{"id":"game","group":"media","title":"Multiplayer game","problem":"Players see a shared world despite different network latency.","question":"Which events require reliable delivery and which can be replaced with fresher state?","domains":["api","realtime","concurrency","performance","systems"]},{"id":"analytics","group":"data","title":"Analytics platform","problem":"Billions of events, reports and late-arriving data.","question":"How do you obtain repeatable aggregates with duplicate and late events?","domains":["messaging","analytics","storage","consistency","performance","ops"]},{"id":"iot","group":"data","title":"IoT and telemetry","problem":"Device measurements, connection loss and load spikes.","question":"How do you limit intake without losing critical events and detect a sensor failure?","domains":["api","messaging","realtime","analytics","storage","reliability","ops"]},{"id":"search","group":"data","title":"Search engine","problem":"Document indexing, fast search and freshness.","question":"How do you update an index without blocking queries and measure retrieval quality?","domains":["search","storage","performance","analytics","ops"]},{"id":"logistics","group":"data","title":"Logistics","problem":"Vehicle locations, routes and constantly changing orders.","question":"How do you handle stale locations and recalculate a route after connectivity failure?","domains":["model","realtime","messaging","analytics","reliability"]},{"id":"files","group":"data","title":"Cloud file storage","problem":"Large files, synchronization, versions and disk failure.","question":"How do you resume uploads, verify integrity and resolve version conflicts?","domains":["api","storage","consistency","access","privacy","systems","reliability"]},{"id":"monitoring","group":"data","title":"System monitoring","problem":"Millions of metrics and logs under a storage budget.","question":"How do you choose metric cardinality, retention and alerts without losing vital signals?","domains":["messaging","analytics","storage","performance","ops","systems"]},{"id":"passwords","group":"security","title":"Password manager","problem":"Secrets must remain protected after server data leakage.","question":"Where are the keys, who can decrypt data, and how can access be recovered?","domains":["access","privacy","storage","reliability"]},{"id":"medical","group":"security","title":"Medical information system","problem":"Sensitive records, roles and minimization of data disclosure.","question":"How do you grant access to a treating clinician and audit it without unnecessary disclosure?","domains":["model","access","privacy","storage","reliability"]},{"id":"iam","group":"security","title":"Enterprise IAM","problem":"Employee onboarding, role changes and offboarding.","question":"How do you revoke employee access, including existing sessions?","domains":["api","access","privacy","messaging","reliability"]},{"id":"secure-files","group":"security","title":"Secure storage","problem":"Tenant separation, file access and key rotation.","question":"What happens if one key is compromised, and how do you limit the blast radius?","domains":["access","privacy","storage","reliability","ops"]},{"id":"backups","group":"security","title":"Backup and recovery","problem":"Deletion, corruption and infrastructure loss.","question":"How do you prove backups can restore the system within a target time?","domains":["storage","privacy","reliability","ops","systems"]},{"id":"rag","group":"ai","title":"Corporate knowledge base","problem":"Document search with permissions and current versions.","question":"How do you prevent unauthorized documents reaching a model and check answer grounding?","domains":["search","access","privacy","ml","storage","reliability"]},{"id":"automation","group":"ai","title":"AI Automation","problem":"Multi-step actions involving external tools and people.","question":"Which agent actions must be reversible, bounded or require approval?","domains":["api","model","messaging","access","reliability","ml"]},{"id":"inference","group":"ai","title":"ML inference platform","problem":"Models share GPU and CPU resources under changing load.","question":"How do you choose isolation, batch size and resource limits against measured requirements?","domains":["systems","performance","messaging","reliability","ops","ml"]},{"id":"eval","group":"ai","title":"AI evaluation platform","problem":"Model and prompt updates may degrade quality.","question":"How do you distinguish a real regression from measurement noise and reproduce the experiment?","domains":["model","analytics","storage","ops","ml"]},{"id":"recommendation","group":"ai","title":"Recommendation system","problem":"Personalization, new users and feedback.","question":"How do you measure recommendation benefit without confusing correlation with intervention effect?","domains":["messaging","analytics","search","performance","privacy","ml"]}]};
+const root=el("bc-root"), products=BC.projects, groups=BC.groups, domains=BC.domains;
+const byId=new Map(products.map(p=>[p.id,p])), byDomain=new Map(domains.map(d=>[d.id,d]));
+const key="archnav-catalog-v1", E=esc;
+let raw={};try{raw=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){}
+const selected=new Set(raw.version===BC.version&&Array.isArray(raw.selected)?raw.selected.filter(x=>byId.has(x)):[]);
+let category="all", domain="", query="", failed=false;
+function persist(){try{localStorage.setItem(key,JSON.stringify({version:BC.version,selected:[...selected]}));failed=false}catch(e){failed=true}}
+const labels={all:"All products",selected:"My selection"};
+const categoryName=id=>groups.find(g=>g.id===id)?.name||labels[id]||"";
+const counts=()=>domains.map(d=>({...d,count:products.filter(p=>selected.has(p.id)&&p.domains.includes(d.id)).length}));
+function visible(){
+ const terms=query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+ return products.filter(p=>(category==="all"||category==="selected"&&selected.has(p.id)||p.group===category)&&
+  (!domain||p.domains.includes(domain))&&terms.every(t=>[p.title,p.problem,p.question,...p.domains.map(id=>byDomain.get(id).name)].join(" ").toLocaleLowerCase().includes(t)));
+}
+function renderTabs(){
+ el("bc-tabs").innerHTML=[{id:"all",name:labels.all},...groups,{id:"selected",name:labels.selected}].map(g=>{
+ const count=g.id==="all"?products.length:g.id==="selected"?selected.size:products.filter(p=>p.group===g.id).length;
+ return `<button type="button" data-bc-cat="${g.id}" aria-pressed="${category===g.id}">${E(g.name)} <span>${count}</span></button>`
+ }).join("");
+}
+function renderSummary(){
+ const cs=counts(), covered=cs.filter(d=>d.count>0).length;
+ el("bc-summary").innerHTML=`<div><span class="lbl">Projects selected</span><b>${selected.size}/${products.length}</b></div>
+ <div><span class="lbl">Knowledge areas in selected projects</span><b data-bc-coverage>${covered}/${domains.length}</b></div>
+ <button type="button" class="bc-primary" data-bc-cat="selected">${E(labels.selected)}</button>
+ ${failed?`<p class="bc-error">Could not save selection in the browser.</p>`:""}`;
+}
+function renderCoverage(){
+ const div=el("bc-coverage");
+ div.hidden=category!=="selected";
+ if(div.hidden){div.innerHTML="";return}
+ const cs=counts();
+ div.innerHTML=`<div class="bc-coverage-head"><h3>Coverage map</h3><button type="button" data-bc-reset ${selected.size?"":"disabled"}>Clear selection</button></div>
+ <p class="mut">Number of selected projects involving this engineering area. It is not a mastery score.</p>
+ <div class="bc-domain-grid">${cs.map(d=>`<button type="button" data-bc-domain="${d.id}" aria-pressed="${domain===d.id}" class="${d.count?"bc-covered":"bc-missing"}"><span>${E(d.name)}</span><b>${d.count}</b></button>`).join("")}</div>
+ ${domain?`<button type="button" data-bc-domain="">Clear area filter</button>`:""}`;
+}
+function renderCards(){
+ const items=visible(), list=el("bc-list");
+ el("bc-count").textContent=items.length+" / "+products.length;
+ if(!items.length){
+  list.innerHTML=`<div class="bc-empty"><p>${category==="selected"&&!selected.size?"Nothing selected. Add projects from the catalogue.":"No products match these filters."}</p><button type="button" data-bc-clear>Back to all products</button></div>`;return;
+ }
+ list.innerHTML=items.map(p=>`<article class="bc-card" id="bc-${p.id}" tabindex="-1">
+ <div class="bc-card-top"><span class="lbl">${E(categoryName(p.group))}</span><button type="button" class="bc-select" data-bc-select="${p.id}" aria-pressed="${selected.has(p.id)}">${selected.has(p.id)?"✓ Selected":"+ Select"}</button></div>
+ <h3>${E(p.title)}</h3><p>${E(p.problem)}</p>
+ <div class="bc-question"><span class="lbl">Engineering question</span><p>${E(p.question)}</p></div>
+ <div class="bc-tags" aria-label="Knowledge areas">${p.domains.map(id=>`<button type="button" data-bc-domain="${id}" aria-pressed="${domain===id}">${E(byDomain.get(id).name)}</button>`).join("")}</div>
+ ${p.id==="inference"?`<p class="bc-ref"><a href="#learning">Open the existing transcription pilot</a></p>`:""}
+ </article>`).join("");
+}
+function render(){
+ renderTabs();renderSummary();renderCoverage();renderCards();el("bc-domain").value=domain;
+}
+function open(cat){
+ category=cat;domain="";query="";el("bc-search").value="";render();
+}
+root.innerHTML=`<div id="bc-summary" class="bc-summary" aria-live="polite"></div>
+ <nav id="bc-tabs" class="bc-tabs" aria-label="Product categories"></nav>
+ <section id="bc-coverage" class="bc-coverage" hidden></section>
+ <div class="bc-filters"><label><span class="lbl">Search catalogue</span><input id="bc-search" type="search" placeholder="Name or engineering problem"></label>
+ <label><span class="lbl">Knowledge area</span><select id="bc-domain"><option value="">All areas</option>${domains.map(d=>`<option value="${d.id}">${E(d.name)}</option>`).join("")}</select></label>
+ <span class="lbl" id="bc-count" aria-live="polite"></span></div>
+ <div class="bc-grid" id="bc-list"></div>`;
+root.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-bc-cat")){open(b.dataset.bcCat);root.querySelector('[data-bc-cat="'+category+'"]')?.focus({preventScroll:true});return}
+ if(b.hasAttribute("data-bc-clear")){open("all");return}
+ if(b.hasAttribute("data-bc-reset")){
+  if(selected.size&&!confirm("Remove all projects from the selection?"))return;
+  selected.clear();persist();render();return;
+ }
+ if(b.hasAttribute("data-bc-domain")){
+  const d=b.dataset.bcDomain;domain=domain===d?"":d;render();el("bc-domain").focus({preventScroll:true});return;
+ }
+ if(b.hasAttribute("data-bc-select")){
+  const id=b.dataset.bcSelect;if(!byId.has(id))return;
+  selected.has(id)?selected.delete(id):selected.add(id);persist();render();
+  (root.querySelector('[data-bc-select="'+id+'"]')||el("bc-summary")?.querySelector("button"))?.focus({preventScroll:true});
+ }
+});
+el("bc-search").addEventListener("input",e=>{query=e.target.value;renderCards()});
+el("bc-domain").addEventListener("change",e=>{domain=e.target.value;renderCoverage();renderCards()});
+catalogOpen=id=>{
+ const p=byId.get(String(id).replace(/^bc-/,""));if(!p)return;
+ open(p.group);el("bc-"+p.id)?.focus({preventScroll:true});el("bc-"+p.id)?.scrollIntoView({block:"start"});
+};
+for(const p of products){
+ const x=p.title+" "+p.problem+" "+p.question+" "+p.domains.map(d=>byDomain.get(d).name).join(" ");
+ IX.push({t:"catalog",id:"bc-"+p.id,n:p.title,x,lx:x.toLowerCase()});
 }
 render();
 }
