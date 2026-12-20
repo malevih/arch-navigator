@@ -483,15 +483,63 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 .deli p{margin:0 0 6px;line-height:1.55}
 .dlgb .eli-a,#dlg-body .eli-a{margin:8px 0 12px}
 
+.lp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+.lp-summary>div:not(.lp-next){display:grid;gap:3px}
+.lp-summary b{font-size:22px;color:var(--co);font-variant-numeric:tabular-nums}
+.lp-summary .lp-next button{background:var(--co);color:var(--coink);border-color:var(--co);font-weight:600}
+.lp-layout{display:grid;grid-template-columns:minmax(220px, .8fr) minmax(0,2.1fr);gap:22px;align-items:start}
+.lp-map{border:1px solid var(--line);border-radius:12px;padding:12px;position:sticky;top:calc(var(--toph,64px) + 10px);max-height:calc(100vh - var(--toph,64px) - 30px);overflow:auto}
+.lp-stage h3{font-size:13px;color:var(--mute);margin:12px 6px 6px}
+.lp-stage:first-child h3{margin-top:3px}
+.lp-stage button{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) 10px;align-items:center;gap:8px;text-align:left;border-color:transparent;background:none;padding:8px 7px}
+.lp-stage button[aria-current=step]{background:var(--zone);border-color:var(--co)}
+.lp-stepno{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lp-stage button b{font-size:14px;font-weight:600;line-height:1.3;display:block}
+.lp-stage button small{display:block;color:var(--mute);font-size:11px;line-height:1.3;margin-top:4px}
+.lp-dot{width:9px;height:9px;border:1px solid var(--line);border-radius:50%}.lp-dot.lp-tested{border:2px solid var(--co)}.lp-dot.lp-done{background:var(--good);border-color:var(--good)}
+.lp-lesson{border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.4vw,24px);scroll-margin-top:calc(var(--toph,64px) + 12px)}
+.lp-title h3{font-size:clamp(22px,2.2vw,30px);margin:4px 0 14px}
+.lp-model{border-left:3px solid var(--co);padding:2px 12px}
+.lp-model p{margin:4px 0 10px}.lp-model p:last-child{color:var(--mute);font-size:14px;margin-bottom:0}
+.lp-graph{border:1px solid var(--line);border-radius:8px;margin:16px 0;padding:9px 12px}
+.lp-graph summary{cursor:pointer;font-weight:600}
+.lp-graph-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lp-graph h4{font-size:13px;color:var(--mute);margin:10px 0 5px}
+.lp-graph ul{list-style:none;padding:0;margin:0}
+.lp-graph li{padding:6px 0;border-top:1px solid var(--line);line-height:1.35}
+.lp-graph li span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.lp-graph .lp-link{display:inline;min-height:32px;padding:4px 0;border:0;text-align:left;color:var(--co);background:transparent;font-weight:600}
+.lp-ref{border-top:1px solid var(--line);font-size:13px;margin:10px 0 0;padding-top:8px}
+.lp-questions{display:grid;gap:12px}
+.lp-question{border:1px solid var(--line);border-radius:9px;padding:14px}
+.lp-qtop{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.lp-question h4{font-size:16px;line-height:1.45;margin:7px 0 12px}
+.lp-options{display:grid;gap:6px}.lp-options button{text-align:left;font-size:14px}
+.lp-feedback{border-left:3px solid currentColor;padding:8px 10px;background:var(--zone);font-size:14px}
+.lp-feedback b{display:block}.lp-feedback p{color:var(--ink);margin:4px 0 0}
+.lp-good{color:var(--good)}.lp-wrong{color:var(--weak)}
+.lp-result,.lp-attempt{font-size:12px;font-weight:500}.lp-attempt{color:var(--mute);margin:8px 0}
+.lp-design textarea{width:100%;font:inherit;font-size:15px;display:block;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;margin:5px 0 8px}
+.lp-rubric{background:var(--zone);padding:12px;border-radius:8px;margin-top:12px}
+.lp-rubric p{font-size:13px;color:var(--mute);margin:0 0 8px}.lp-rubric label{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:4px 0}
+.lp-rubric input{accent-color:var(--co);width:18px;height:18px;flex:none;margin-top:3px}
+.lp-footer{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.lp-footer button{font-size:13px}
+.lp-backrefs{display:flex;flex-wrap:wrap;gap:4px}
+@media(max-width:1050px){.lp-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.lp-next{grid-column:1/-1}}
+@media(max-width:799px){.lp-layout{grid-template-columns:minmax(0,1fr)}.lp-map{position:static;max-height:none;display:grid;gap:2px}.lp-summary{padding:12px;gap:8px}.lp-summary .lbl{font-size:11px;line-height:1.3}.lp-summary b{font-size:18px}.lp-map .lp-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.lp-stage h3{grid-column:1/-1}.lp-stage button{grid-template-columns:15px minmax(0,1fr) 8px;padding:7px 4px}.lp-stage button b{font-size:12px}.lp-graph-cols{grid-template-columns:1fr}}
+/* Keep the pilot's first viewport focused on the next action. */
+#tab-learning .pintro{min-height:0}
+@media(max-width:799px){#tab-learning .pintro{padding:18px}#tab-learning .pintro h2{font-size:26px}#tab-learning .pintro p{font-size:14px;margin:8px 0 0}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Перейти к содержимому</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Поиск по справочнику: N+1, кеш, очередь, RAG…" aria-label="Поиск по справочнику" autocomplete="off"><button id="qclr" type="button" aria-label="Очистить поиск" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Язык"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Навигация по справочнику"><a class="brand" href="#home">Навигатор AI&#8209;инженера<small>Справочник, практика, подготовка</small></a><nav class="tabs" aria-label="Разделы"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Главная</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Учёба</h2><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Словарь</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Просто о сложном</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторение</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажёр</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Справочник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Инструменты</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM в проде</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI-инженерия</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Паттерны кода</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Найди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Разборы систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестирование</button><button id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Карьера</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Собеседование</button></div></nav></aside><nav class="bnav" aria-label="Разделы"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Главная</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Учёба</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Справочник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Карьера</button></nav><span id="content" tabindex="-1"></span>
+<a class="skip" href="#content">Перейти к содержимому</a><header class="top"><p class="crumb" id="crumb"></p><div class="srch"><input id="q" type="search" placeholder="Поиск по справочнику: N+1, кеш, очередь, RAG…" aria-label="Поиск по справочнику" autocomplete="off"><button id="qclr" type="button" aria-label="Очистить поиск" hidden>×</button><ul id="qres" hidden></ul></div><nav class="langs" aria-label="Язык"><a href="./" data-lang="ru" hreflang="ru">RU</a><a href="en/" data-lang="en" hreflang="en">EN</a><a href="uk/" data-lang="uk" hreflang="uk">UA</a></nav><button id="theme" class="thb" type="button"></button></header><aside class="snav" aria-label="Навигация по справочнику"><a class="brand" href="#home">Навигатор AI&#8209;инженера<small>Справочник, практика, подготовка</small></a><nav class="tabs" aria-label="Разделы"><button id="t-home" class="thome" data-tab="home" aria-controls="tab-home">Главная</button><div class="sgrp" data-sec="learn"><h2 class="gh" id="gh-learn">Учёба</h2><button id="t-learning" data-tab="learning" aria-controls="tab-learning">Путь понимания</button><button id="t-route" data-tab="route" aria-controls="tab-route">Маршрут</button><button id="t-dict" data-tab="dict" aria-controls="tab-dict">Словарь</button><button id="t-eli5" data-tab="eli5" aria-controls="tab-eli5">Просто о сложном</button><button id="t-cards" data-tab="cards" aria-controls="tab-cards">Повторение</button><button id="t-drill" data-tab="drill" aria-controls="tab-drill">Тренажёр</button></div><div class="sgrp" data-sec="ref"><h2 class="gh" id="gh-ref">Справочник</h2><button id="t-arch" data-tab="arch" aria-controls="tab-arch">Архитектура</button><button id="t-patterns" data-tab="patterns" aria-controls="tab-patterns">Типовые задачи</button><button id="t-fixes" data-tab="fixes" aria-controls="tab-fixes">Проблемы и решения</button><button id="t-tools" data-tab="tools" aria-controls="tab-tools">Инструменты</button><button id="t-llmops" data-tab="llmops" aria-controls="tab-llmops">LLM в проде</button><button id="t-ai" data-tab="ai" aria-controls="tab-ai">AI-инженерия</button><button id="t-gof" data-tab="gof" aria-controls="tab-gof">Паттерны кода</button></div><div class="sgrp" data-sec="prac"><h2 class="gh" id="gh-prac">Практика</h2><button id="t-bugs" data-tab="bugs" aria-controls="tab-bugs">Найди баг</button><button id="t-cases" data-tab="cases" aria-controls="tab-cases">Разборы систем</button><button id="t-tests" data-tab="tests" aria-controls="tab-tests">Тестирование</button><button id="t-project" data-tab="project" aria-controls="tab-project">Построение проекта</button></div><div class="sgrp" data-sec="car"><h2 class="gh" id="gh-car">Карьера</h2><button id="t-interview" data-tab="interview" aria-controls="tab-interview">Собеседование</button></div></nav></aside><nav class="bnav" aria-label="Разделы"><button data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Главная</button><button data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 12 3l9 3.5-9 3.5z"/><path d="M7 8.3V14c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Учёба</button><button data-sec="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Справочник</button><button data-sec="prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Практика</button><button data-sec="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Карьера</button></nav><span id="content" tabindex="-1"></span>
 <div id="tab-home" role="region" class="tp" aria-labelledby="t-home" hidden>
 <section class="pintro hm-hero">
 <h2>Навигатор AI-инженера</h2>
 <p class="hm-lead">Бесплатный справочник для разработчиков, которые хотят строить системы на больших языковых моделях (LLM). Как такие системы устроены, какие решения в них принимают и почему — и как потом объяснить это на собеседовании.</p>
-<div class="hm-acts"><a class="hm-btn hm-main" id="hm-go" href="#route">Начать с недели 1</a><a class="hm-btn" href="#dict">Открыть словарь</a></div>
+<div class="hm-acts"><a class="hm-btn hm-main" href="#learning">Начать путь понимания</a><a class="hm-btn" id="hm-go" href="#route">Начать с недели 1</a><a class="hm-btn" href="#dict">Открыть словарь</a></div>
 </section>
 <div class="pmain hm">
 <section class="hm-blk"><h3>Для кого</h3>
@@ -564,6 +612,13 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filt
 <p>45 вопросов в формате интервью: system design, Python, защита своего проекта, проблемы в продакшене, LLM и RAG, поведенческие. Плюс сквозная цепочка из 7 вопросов про один интернет-магазин. Таймер, чек-лист «что должен был упомянуть» и история попыток.</p>
 </section>
 <div class="pmain"><section class="cdw" id="dr-main"></section><section class="cdw" id="dr-box" aria-live="polite"></section><section class="cdw" id="dr-hist"></section></div>
+</div>
+<div id="tab-learning" role="region" class="tp" aria-labelledby="t-learning" hidden>
+<section class="pintro">
+<h2>Путь понимания</h2>
+<p>Сервис транскрипции аудио: основы → специализация → инженерия.</p>
+</section>
+<div class="pmain" id="lp-root"></div>
 </div>
 <div id="tab-route" role="region" class="tp" aria-labelledby="t-route" hidden>
 <section class="pintro">
@@ -1333,7 +1388,7 @@ el("dict-list").innerHTML=DT.map(t=>{const ls=t.go.map(goL).filter(Boolean);retu
 const dlg=el("dlg"),body=el("dlg-body");document.body.appendChild(dlg);
 const open=html=>{body.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;el("dlg-h").focus()};
 /* где термин встречается в остальном навигаторе: считаем один раз, при первом открытии */
-const WH={};const SKIPW=new Set(["dict","route","drill","cards"]);
+const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning"]);
 const wPart=p=>{p=p.trim();if(p.length<2)return null;const lat=/^[A-Za-z0-9@./+#\-]+( [A-Za-z0-9@./+#\-]+)*$/.test(p);
  if(lat){const esc=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+");return new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`,/^[A-Z0-9\-]{2,5}$/.test(p)?"u":"iu")}
  const ws=p.toLowerCase().split(/\s+/).map(w=>{if(!/^[а-яё\-]+$/.test(w))return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const n=w.length;return n<=4?w+"[а-яё]{0,2}":n<=6?w.slice(0,-1)+"[а-яё]{0,3}":n<=8?w.slice(0,-2)+"[а-яё]{0,4}":w.slice(0,-4)+"[а-яё]{0,6}"});
@@ -1345,7 +1400,7 @@ let WPOOL=null;const wOne=id=>{if(WH[id])return WH[id];const pool=WPOOL||(WPOOL=
 window.__dw=()=>{Object.keys(DTM).forEach(wOne);return {WH,DTM}};
 /* обратная связь: в карточках справочника, практики и собеса — термины из словаря, которые там встречаются */
 const backTerms=()=>{const inv={};Object.keys(DTM).forEach(id=>wOne(id).slice(0,8).forEach((e,i)=>{(inv[e.id]=inv[e.id]||[]).push([i,id])}));
- Object.entries(inv).forEach(([sid,ts])=>{const sx=el(sid);if(!sx||sx.querySelector(":scope > .dterms"))return;ts.sort((a,b)=>a[0]-b[0]);const top=ts.slice(0,10);
+ Object.entries(inv).forEach(([sid,ts])=>{const sx=el(sid);if(!sx||sx.matches("button,a")||sx.querySelector(":scope > .dterms"))return;ts.sort((a,b)=>a[0]-b[0]);const top=ts.slice(0,10);
   sx.insertAdjacentHTML("beforeend",`<p class="dterms"><span class="k lbl">Термины из словаря</span>${top.map(([,id])=>`<button type="button" class="dtchip" data-dopen="${id}">${esc0(DTM[id].x[0])}</button>`).join("")}</p>`)})};
 (window.requestIdleCallback||(f=>setTimeout(f,300)))(backTerms,{timeout:2500});
 const whereHTML=id=>{const hs=wOne(id);if(!hs.length)return "";const top=hs.slice(0,8),by={};top.forEach(e=>(by[e.t]=by[e.t]||[]).push(e));
@@ -1377,17 +1432,18 @@ const rtProg=()=>{const n=RT.filter((_,i)=>rtS[i]).length,cw=rtWeek();el("hm-go"
 el("rt-list").addEventListener("change",e=>{const c=e.target.closest("[data-rt]");if(!c)return;rtS[c.dataset.rt]=c.checked;try{localStorage.setItem("archnav-route",JSON.stringify(rtS))}catch(err){}rtProg()});
 el("rt-now").addEventListener("click",()=>{const cw=Math.max(0,Math.min(RT.length-1,rtWeek()));el("w-"+(cw+1)).scrollIntoView({behavior:"smooth",block:"start"})});
 rtProg();
-const SECOF={home:"home",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Учёба",ref:"Справочник",prac:"Практика",car:"Карьера"},lastIn={};
+const SECOF={home:"home",learning:"learn",route:"learn",dict:"learn",eli5:"learn",cards:"learn",drill:"learn",arch:"ref",patterns:"ref",fixes:"ref",tools:"ref",llmops:"ref",gof:"ref",ai:"ref",bugs:"prac",cases:"prac",tests:"prac",project:"prac",interview:"car"},SECN={home:"",learn:"Учёба",ref:"Справочник",prac:"Практика",car:"Карьера"},lastIn={};
 const show=t=>{const sec=SECOF[t];Object.keys(SECOF).forEach(x=>{el("tab-"+x).hidden=x!==t;const b=el("t-"+x);if(x===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});lastIn[sec]=t;document.body.dataset.sec=sec;document.querySelectorAll(".bnav [data-sec]").forEach(b=>b.setAttribute("aria-current",b.dataset.sec===sec));el("crumb").innerHTML=(SECN[sec]?`<i>${SECN[sec]} <span aria-hidden="true">/</span> </i>`:"")+`<b>${el("t-"+t).firstChild.textContent}</b>`;document.title=t==="home"?"Навигатор AI-инженера":`${el("t-"+t).firstChild.textContent} — Навигатор AI-инженера`;el("bott").style.display=t==="arch"?"":"none";const cb=el("t-"+t),r=cb.closest(".snav");if(r&&r.scrollWidth>r.clientWidth)r.scrollLeft=cb.offsetLeft-16;if(t==="cards")cdStart()};
 document.querySelector(".bnav").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const t=lastIn[b.dataset.sec]||Object.keys(SECOF).find(k=>SECOF[k]===b.dataset.sec);history.replaceState(null,"","#"+t);show(t);window.scrollTo(0,0)});
 const setTop=()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px");setTop();window.addEventListener("resize",setTop);
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;history.replaceState(null,"","#"+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,0)});
-const tabOf=()=>["#home","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
+const tabOf=()=>["#home","#learning","#eli5","#arch","#route","#dict","#project","#patterns","#fixes","#cases","#tests","#interview","#drill","#tools","#bugs","#llmops","#cards","#gof","#ai"].includes(location.hash)?location.hash.slice(1):"home";
 el("hm-go").addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"","#route");show("route");const cw=Math.min(RT.length-1,rtWeek());if(cw>0)el("w-"+(cw+1)).scrollIntoView({block:"start"});else window.scrollTo(0,0)});
 window.addEventListener("hashchange",()=>{show(tabOf());window.scrollTo(0,0)});
 show(tabOf());
-const TABN={eli5:"Просто о сложном",arch:"Архитектура",route:"Маршрут",dict:"Словарь",project:"Построение проекта",patterns:"Типовые задачи",fixes:"Проблемы и решения",cases:"Разборы систем",tests:"Тестирование",interview:"Собеседование",drill:"Тренажёр",tools:"Инструменты",bugs:"Найди баг",llmops:"LLM в проде",cards:"Повторение",gof:"Паттерны кода",ai:"AI-инженерия"};
-const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
+const TABN={learning:"Путь понимания",eli5:"Просто о сложном",arch:"Архитектура",route:"Маршрут",dict:"Словарь",project:"Построение проекта",patterns:"Типовые задачи",fixes:"Проблемы и решения",cases:"Разборы систем",tests:"Тестирование",interview:"Собеседование",drill:"Тренажёр",tools:"Инструменты",bugs:"Найди баг",llmops:"LLM в проде",cards:"Повторение",gof:"Паттерны кода",ai:"AI-инженерия"};
+let learningOpen=null;
+const go=(t,id)=>{history.replaceState(null,"","#"+t);show(t);if(t==="learning"&&learningOpen){learningOpen(id);return}const x=el(id);if(x){x.scrollIntoView({behavior:"smooth",block:"start"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),1600)}};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go-tab]");if(!a)return;e.preventDefault();el("qres").hidden=true;document.querySelectorAll("dialog[open]").forEach(d=>d.close());go(a.dataset.goTab,a.dataset.goId)});
 const IX=[];
 D.forEach(d=>IX.push({t:"arch",id:"s-"+d.id,n:"Шаг: "+d.n,x:[d.n,d.q,I[d.id],...d.o.map(o=>[o.n,W[o.id],o.when,...o.pro,...o.con].join(" ")),...(IQ[d.id]||[]).flat()].join(" ")}));
@@ -1442,6 +1498,152 @@ Object.entries(EA).forEach(([sid,e])=>{const d=el("det-"+sid);if(!d)return;const
 const DM={base:"app",net:"net",db:"db",queue:"cache",sec:"auth",ops:"run",llm:"llm",rag:"know",agent:"orch"};
 Object.entries(DM).forEach(([g,e])=>{const s=document.querySelector(`#g-${g} .why`),t=ET.find(x=>x.id===e);if(s&&t)s.insertAdjacentHTML("afterend",`<p class="xl eli-link"><a href="#eli5" data-go-tab="eli5" data-go-id="e-${t.id}">Объяснить эту тему просто →</a></p>`)});
 ET.forEach(t=>{const e={t:"eli5",id:"e-"+t.id,n:"Просто: "+t.n,x:"просто объясни как пятилетнему "+t.n+" "+t.a+" "+t.w+" "+t.k.join(" ")};e.lx=e.x.toLowerCase();IX.push(e)});
+}
+
+/* ---------- learning path ---------- */
+{
+const LP={"version":1,"lessons":[{"id":"runtime","stage":"base","title":"Процесс, CPU и RAM","model":"Код на диске — инструкция. ОС запускает процесс, выделяет ему виртуальное адресное пространство; CPU выполняет инструкции, RAM хранит рабочие данные.","boundary":"Файл переживает перезапуск процесса, данные только в RAM — нет. Виртуальная память не равна физической RAM.","requires":[],"refs":["g-base","e-app"],"questions":[{"id":"runtime-basic","prompt":"Что исполняет инструкции программы?","options":[{"id":"a","text":"CPU"},{"id":"b","text":"SSD"},{"id":"c","text":"RAM"}],"correct":"a","why":"CPU выполняет инструкции; память хранит данные и инструкции."},{"id":"runtime-special","prompt":"Что произойдёт с Python-словарём задач после аварийного перезапуска процесса?","options":[{"id":"a","text":"Исчезнет, если не сохранялся вне процесса"},{"id":"b","text":"ОС автоматически восстановит значения"},{"id":"c","text":"Другой процесс получит тот же словарь"}],"correct":"a","why":"У процессов изолированные адресные пространства; долговечность требует внешнего хранения."}],"design":"Нарисуй, где находятся код, аудиофайл, модель и статус задачи до и после перезапуска сервиса.","rubric":["Отделены диск, RAM и данные вне процесса.","Названо, что нужно загрузить заново и что переживает сбой."]},{"id":"network","stage":"base","title":"Сеть, DNS и HTTP","model":"Клиент узнаёт адрес через DNS; для HTTPS устанавливает защищённое соединение и отправляет HTTP-запрос. Сервер отвечает статусом и данными.","boundary":"HTTP-ответ подтверждает только заявленный результат операции, не все последующие действия. Таймаут не доказывает, что сервер ничего не сделал.","requires":[{"id":"runtime","why":"Запущенный процесс принимает запрос на сетевом интерфейсе."}],"refs":["e-net","g-net"],"questions":[{"id":"network-basic","prompt":"Какова роль DNS?","options":[{"id":"a","text":"Разрешать имена в сетевые адреса и другие записи"},{"id":"b","text":"Шифровать тело HTTP-запроса"},{"id":"c","text":"Выполнять код API"}],"correct":"a","why":"DNS помогает найти адрес; шифрование HTTPS обеспечивает TLS."},{"id":"network-special","prompt":"POST /jobs вернул 202 Accepted. Что известно клиенту?","options":[{"id":"a","text":"Запрос принят к обработке, результат ещё не гарантирован"},{"id":"b","text":"Транскрипция точно завершилась"},{"id":"c","text":"GPU точно уже занят этой задачей"}],"correct":"a","why":"202 сообщает о принятии, а не об успешном завершении."}],"design":"Предложи API для длинной транскрипции: отправка, получение статуса, получение результата. Что увидит клиент при таймауте?","rubric":["Есть идентификатор задачи и отдельная проверка статуса.","Не обещано завершение на основании принятия или таймаута."]},{"id":"storage","stage":"base","title":"Хранение, БД и транзакции","model":"Аудио удобно хранить как объект; БД хранит метаданные, владельца и статус. Транзакция объединяет изменения БД в атомарную операцию.","boundary":"Транзакция одной БД не делает атомарной запись в независимое объектное хранилище.","requires":[{"id":"runtime","why":"Статус задачи должен переживать жизнь процесса."},{"id":"network","why":"API возвращает статус, считанный из хранилища."}],"refs":["e-db","e-files","g-db"],"questions":[{"id":"storage-basic","prompt":"Где хранить статус задачи, чтобы его увидели два процесса и пережил перезапуск?","options":[{"id":"a","text":"В доступной им долговечной БД"},{"id":"b","text":"В переменной одного процесса"},{"id":"c","text":"В HTTP-заголовке прошлого запроса"}],"correct":"a","why":"Общая долговечная БД хранит состояние независимо от конкретного процесса."},{"id":"storage-special","prompt":"Транзакция откатилась после успешной загрузки аудио в независимое S3-совместимое хранилище. Что с объектом?","options":[{"id":"a","text":"Он может остаться без записи в БД"},{"id":"b","text":"Он автоматически удалён откатом БД"},{"id":"c","text":"Вся БД теперь недоступна"}],"correct":"a","why":"Операции в разных системах имеют разные границы атомарности."}],"design":"Составь минимальную схему job и стратегию уборки аудио без соответствующей записи.","rubric":["Есть job_id, owner_id, object_key, status и переходы статуса.","Учтены сбой между записями и повторяемая уборка с безопасным сроком ожидания."]},{"id":"concurrency","stage":"special","title":"Асинхронность и параллелизм","model":"Асинхронный I/O позволяет переключать задачи во время ожидания. Параллелизм использует несколько вычислительных ресурсов одновременно.","boundary":"Блокирующий вызов внутри event loop останавливает другие задачи этого цикла; async сам по себе не ускоряет CPU-работу.","requires":[{"id":"runtime","why":"Вычисления и ожидание используют разные ресурсы процесса."},{"id":"network","why":"Запросы часто ждут сеть или БД, а не CPU."}],"refs":["g-py","e-scale"],"questions":[{"id":"concurrency-basic","prompt":"Зачем async при ожидании ответа БД?","options":[{"id":"a","text":"Чтобы обслуживать другие задачи во время ожидания"},{"id":"b","text":"Чтобы ускорить сам SQL в десять раз"},{"id":"c","text":"Чтобы увеличить объём физической RAM"}],"correct":"a","why":"Async повышает эффективность ожидания, но не делает внешнюю операцию быстрее."},{"id":"concurrency-special","prompt":"В async-обработчике 30 секунд выполняется синхронный CPU-цикл. Что случится с соседними корутинами того же event loop?","options":[{"id":"a","text":"Они будут ждать освобождения цикла"},{"id":"b","text":"Они гарантированно продолжат работу без задержки"},{"id":"c","text":"Python автоматически перенесёт цикл на GPU"}],"correct":"a","why":"Без передачи управления event loop не может переключиться на другую корутину."}],"design":"Раздели загрузку файла, декодирование и инференс между API и воркером. Объясни, что можно ожидать асинхронно.","rubric":["Длительная вычислительная работа не блокирует event loop API.","Объяснено отличие I/O-ожидания от вычислительной нагрузки."]},{"id":"queue","stage":"special","title":"Очередь и воркеры","model":"API принимает задачу, брокер буферизует сообщение, воркер забирает его и обрабатывает. Очередь отделяет скорость приёма от скорости вычисления.","boundary":"Очередь не создаёт вычислительную мощность: если входящий поток постоянно выше пропускной способности, растёт backlog.","requires":[{"id":"concurrency","why":"Очередь выносит тяжёлую работу из обработчика API."},{"id":"storage","why":"Сообщение может ссылаться на сохранённый job_id и аудио."}],"refs":["e-jobs","g-queue"],"questions":[{"id":"queue-basic","prompt":"Что обычно передаёт API в очередь для большого аудиофайла?","options":[{"id":"a","text":"Идентификатор задачи или ссылку на сохранённый файл"},{"id":"b","text":"Обязательно весь файл в сообщении"},{"id":"c","text":"Все данные пользователя и пароль"}],"correct":"a","why":"Небольшое сообщение связывает воркер с долговечными данными."},{"id":"queue-special","prompt":"Приходит 12 задач/мин, все воркеры вместе завершают 8 задач/мин. Как изменится backlog за 5 минут при непрерывной нагрузке?","options":[{"id":"a","text":"Вырастет на 20 задач"},{"id":"b","text":"Уменьшится на 20 задач"},{"id":"c","text":"Останется неизменным из-за очереди"}],"correct":"a","why":"(12 − 8) × 5 = 20; очередь только накапливает разницу."}],"design":"Выбери ограничения приёма и число воркеров при 12 задачах в минуту и производительности 4 задачи/мин на воркер.","rubric":["Три воркера дают ровно 12 задач/мин без запаса; нужен запас или ограничение приёма.","Указано, что измерять: скорость задач, возраст очереди, нагрузку ресурса."]},{"id":"reliability","stage":"special","title":"Retry, идемпотентность и сбои","model":"При доставке at-least-once сообщение может прийти повторно. Идемпотентность ограничивает эффект повторного выполнения; ACK подтверждает обработку брокеру.","boundary":"Повтор без ограничения может перегрузить систему. ACK после записи результата уменьшает риск потери, но не исключает дубликаты.","requires":[{"id":"queue","why":"Повторная доставка возникает на границе брокер–воркер."},{"id":"storage","why":"Уникальный ключ и атомарная запись защищают результат от дублей."}],"refs":["e-jobs","g-queue","g-db"],"questions":[{"id":"reliability-basic","prompt":"Воркер записал результат, но упал до ACK. Что возможно?","options":[{"id":"a","text":"Брокер доставит сообщение повторно"},{"id":"b","text":"Результат гарантированно удалится"},{"id":"c","text":"Брокер гарантированно знает о записи в БД"}],"correct":"a","why":"Запись в БД и подтверждение брокеру — отдельные операции."},{"id":"reliability-special","prompt":"Как предотвратить двойную запись результата одного job_id при двух конкурентных воркерах?","options":[{"id":"a","text":"Уникальное ограничение job_id и атомарная запись с обработкой конфликта"},{"id":"b","text":"Проверить наличие строк двумя отдельными SELECT без ограничения"},{"id":"c","text":"Всегда повторять INSERT при любой ошибке"}],"correct":"a","why":"Проверка перед записью сама по себе подвержена гонке; уникальность должна обеспечиваться при записи."}],"design":"Опиши восстановление после трёх сбоев: БД записала job, публикация не состоялась; воркер упал; аудио повреждено.","rubric":["Есть outbox или иной надёжный способ повторить публикацию.","Повторы ограничены; результат идемпотентен; постоянная ошибка не повторяется бесконечно."]},{"id":"gpu","stage":"special","title":"GPU, VRAM и инференс","model":"GPU выполняет много однотипных вычислений параллельно. В VRAM находятся веса модели, входы и промежуточные данные; CPU и RAM тоже участвуют в пайплайне.","boundary":"Больше VRAM не гарантирует более быстрый инференс. Batching может увеличить throughput, но повышает расход памяти или задержку отдельной задачи.","requires":[{"id":"runtime","why":"VRAM — отдельный ресурс относительно RAM и диска."},{"id":"queue","why":"Воркер планирует задачи под ограниченную память и вычисления GPU."}],"refs":["e-where","g-base"],"questions":[{"id":"gpu-basic","prompt":"Почему полезно держать веса модели в VRAM между задачами?","options":[{"id":"a","text":"Чтобы не загружать их заново для каждой задачи"},{"id":"b","text":"Чтобы автоматически увеличить точность модели"},{"id":"c","text":"Чтобы исключить необходимость CPU"}],"correct":"a","why":"Повторное использование весов экономит загрузку и передачу; точность от резидентности сама по себе не меняется."},{"id":"gpu-special","prompt":"После увеличения batch size растёт GPU OOM. Какой первый эксперимент наиболее полезен?","options":[{"id":"a","text":"Измерить пиковую VRAM, throughput и задержку при нескольких меньших batch size"},{"id":"b","text":"Добавить HTTP-серверы без замеров GPU"},{"id":"c","text":"Увеличить таймаут и оставить batch без изменений"}],"correct":"a","why":"OOM связан с выделением памяти; серия замеров отделяет ограничения памяти от производительности."}],"design":"Предложи эксперимент на одной GPU: faster-whisper и диаризация, одинаковый набор аудио, несколько настроек batch и параллелизма.","rubric":["Измеряются RTF, p95 времени задачи, пиковая VRAM и ошибки.","Набор данных и модель фиксированы; качество отдельно проверяется при изменении точности вычислений."]},{"id":"cache","stage":"special","title":"Кеш и актуальность данных","model":"Кеш хранит копию результата или данных для уменьшения задержки и нагрузки. Ключ определяет, какие запросы считаются эквивалентными.","boundary":"TTL ограничивает срок действия кеш-записи, но сам по себе не гарантирует актуальность или изоляцию пользователей.","requires":[{"id":"storage","why":"Кеш — производная копия; источник истины определён отдельно."},{"id":"gpu","why":"Повторное использование результата может сэкономить дорогой инференс."}],"refs":["e-cache","g-queue"],"questions":[{"id":"cache-basic","prompt":"Что теряется при очистке кеша, если источник истины доступен?","options":[{"id":"a","text":"Быстрый доступ к копиям; данные можно восстановить"},{"id":"b","text":"Обязательно все исходные данные"},{"id":"c","text":"Возможность процессора выполнять инструкции"}],"correct":"a","why":"Кеш не должен быть единственной копией данных, которые нужно сохранять."},{"id":"cache-special","prompt":"Можно ли кешировать транскрипт только по хешу аудио, если меняется версия модели или язык?","options":[{"id":"a","text":"Нет, ключ должен учитывать параметры, влияющие на результат"},{"id":"b","text":"Да, аудио всегда определяет один результат"},{"id":"c","text":"Да, если увеличивать TTL"}],"correct":"a","why":"Одинаковое аудио при разных настройках не эквивалентно одному вычислению."}],"design":"Спроектируй ключ кеша транскрипта, обновление после смены модели и доступ к результату.","rubric":["Ключ включает аудио, версию модели, параметры и нужную область доступа.","Определены источник истины, допустимая свежесть и инвалидация."]},{"id":"security","stage":"engineer","title":"Аутентификация и права доступа","model":"Аутентификация отвечает, кто клиент; авторизация — разрешено ли ему конкретное действие над конкретным ресурсом.","boundary":"Валидный токен не доказывает право читать чужой job_id. Проверка прав нужна на каждой операции и на выдаче кешированного результата.","requires":[{"id":"network","why":"Идентичность клиента передаётся и проверяется при запросе."},{"id":"storage","why":"Владелец ресурса хранится вместе с метаданными."},{"id":"cache","why":"Кеш не должен обходить проверку прав."}],"refs":["e-auth","g-sec"],"questions":[{"id":"security-basic","prompt":"Чем проверка подписи JWT отличается от проверки доступа к задаче?","options":[{"id":"a","text":"Подпись подтверждает целостность токена; доступ определяется политикой и ресурсом"},{"id":"b","text":"Это одна и та же операция"},{"id":"c","text":"Подпись автоматически даёт право на все задачи"}],"correct":"a","why":"Токен нужно полностью валидировать, а разрешение на ресурс проверить отдельно."},{"id":"security-special","prompt":"Клиент A угадывает job_id клиента B. Как должна вести себя выдача результата?","options":[{"id":"a","text":"Отклонить запрос, если у A нет права читать задачу B"},{"id":"b","text":"Вернуть результат, потому что A вошёл в систему"},{"id":"c","text":"Вернуть результат только при попадании в кеш"}],"correct":"a","why":"Контроль доступа применяется независимо от существования токена или кеша."}],"design":"Определи проверки для загрузки, статуса, результата и удаления. Как ограничить выдачу ссылки на аудио?","rubric":["Права проверяются на конкретном ресурсе при всех операциях.","Ссылка выдаётся после проверки прав, ограничена по времени и не попадает в открытые логи."]},{"id":"ops","stage":"engineer","title":"Деплой и наблюдаемость","model":"Контейнер упаковывает приложение и зависимости; процессы работают на хосте. Метрики показывают тенденции, логи — события, трейсы — путь запроса.","boundary":"Два контейнера на одной GPU не создают вторую GPU. Здоровый HTTP healthcheck не доказывает, что очередь обрабатывается вовремя.","requires":[{"id":"queue","why":"Возраст очереди отражает отставание обработки от приёма."},{"id":"gpu","why":"GPU-метрики помогают отличить нехватку вычислений от I/O."},{"id":"reliability","why":"Сбой, retry и повторная доставка должны быть наблюдаемыми."}],"refs":["e-run","g-ops"],"questions":[{"id":"ops-basic","prompt":"Что лучше показывает, сколько времени задача провела в очереди и на воркере?","options":[{"id":"a","text":"Связанный по job_id трейс или события с временными отметками"},{"id":"b","text":"Цвет темы интерфейса"},{"id":"c","text":"Только код ответа POST /jobs"}],"correct":"a","why":"Связанные события позволяют вычислить длительность каждого этапа."},{"id":"ops-special","prompt":"API отвечает быстро, но p95 возраста очереди растёт. Что проверить прежде всего?","options":[{"id":"a","text":"Скорости приёма и завершения, доступность воркеров и загрузку GPU"},{"id":"b","text":"Сразу масштабировать только API"},{"id":"c","text":"Удалять все ожидающие задачи"}],"correct":"a","why":"Нужно локализовать узкое место; быстрый API может скрывать медленную обработку."}],"design":"Выбери четыре сигнала для алертов и одно действие при каждом. Как проверить обновление модели до полного rollout?","rubric":["Есть пределы для возраста очереди, ошибок, ресурсов и времени задачи.","Есть сравнение качества на фиксированных данных, постепенный rollout и критерий отката."]},{"id":"system","stage":"engineer","title":"Собрать систему и проверить решение","model":"Клиент → API → БД и хранилище → очередь → GPU-воркер → результат. Требования определяют выбор компонентов, границы отказов и бюджет задержки.","boundary":"Сложность оправдана измеряемым требованием, а не размером архитектурной схемы. У каждого нового компонента есть цена эксплуатации.","requires":[{"id":"ops","why":"Метрики проверяют, соответствует ли система требованиям."},{"id":"security","why":"Каждая граница данных требует проверки доступа."},{"id":"reliability","why":"Сквозной сценарий должен переживать частичные сбои."}],"refs":["e-scale","e-run"],"questions":[{"id":"system-basic","prompt":"Как выбрать архитектуру для новых требований?","options":[{"id":"a","text":"Сначала выяснить нагрузку, задержку, надёжность, стоимость и ограничения"},{"id":"b","text":"Сначала выбрать максимальное число микросервисов"},{"id":"c","text":"Всегда использовать одинаковую схему"}],"correct":"a","why":"Архитектура — ответ на требования и компромиссы; без них нет обоснованного выбора."},{"id":"system-special","prompt":"Поступает 20 аудио/мин; одна GPU устойчиво обрабатывает 5 аудио/мин. Какой вывод верен?","options":[{"id":"a","text":"Четыре такие GPU дают номинально 20/мин без запаса при линейном масштабировании"},{"id":"b","text":"Один дополнительный API решит нехватку GPU"},{"id":"c","text":"Очередь гарантирует обработку 20/мин на одной GPU"}],"correct":"a","why":"Пропускную способность считают по узкому месту; линейность и запас нужно проверить измерениями."}],"design":"Спроектируй сервис: 20 аудио/мин, p95 от принятия до результата ≤ 5 мин, сбои воркеров и конфиденциальные аудио. Опиши минимум компонентов, один расчёт, три сбоя и план проверки.","rubric":["Есть путь данных от клиента до результата и обоснованные границы компонентов.","Оценена мощность с запасом; p95 подтверждается нагрузочным тестом, а не арифметикой.","Учтены дубликаты, сбои, контроль доступа и сигналы наблюдаемости."]}]};
+const lessons=LP.lessons, byId=new Map(lessons.map(l=>[l.id,l])), root=el("lp-root");
+const key="archnav-learning-v1";
+const stageNames={base:"Основы",special:"Специализация",engineer:"Инженерия"};
+const questionNames=["Базовый вопрос","Узкий вопрос"];
+const obj=(v)=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+const txt=(v)=>typeof v==="string"?v.slice(0,6000):"";
+const validOption=(q,id)=>q.options.some(o=>o.id===id);
+let raw={};try{raw=obj(JSON.parse(localStorage.getItem(key)||"{}"))}catch(e){}
+if(raw.version!==LP.version)raw={};
+const state={version:LP.version,selected:byId.has(raw.selected)?raw.selected:lessons[0].id,answers:{},notes:{},reviews:{}};
+for(const l of lessons){
+ for(const q of l.questions){
+  const a=obj(obj(raw.answers)[q.id]);
+  if(validOption(q,a.first)&&validOption(q,a.last)&&Number.isSafeInteger(a.attempts)&&a.attempts>0)state.answers[q.id]={first:a.first,last:a.last,attempts:a.attempts};
+ }
+ const note=txt(obj(raw.notes)[l.id]);if(note)state.notes[l.id]=note;
+ const r=obj(raw.reviews)[l.id];
+ if(note.trim()&&Array.isArray(r))state.reviews[l.id]=[...new Set(r.filter(i=>Number.isInteger(i)&&i>=0&&i<l.rubric.length))];
+}
+let active=state.selected, revealed=new Set(Object.keys(state.reviews)), retrying=new Set(), storageFailed=false;
+const persist=()=>{state.selected=active;try{localStorage.setItem(key,JSON.stringify(state));storageFailed=false}catch(e){storageFailed=true}};
+const passed=q=>state.answers[q.id]?.last===q.correct;
+const checked=l=>l.questions.every(passed);
+const reviewed=l=>Boolean(state.notes[l.id]?.trim())&&(state.reviews[l.id]?.length||0)===l.rubric.length;
+const completed=l=>checked(l)&&reviewed(l);
+const E=esc;
+const status=l=>completed(l)?"Самопроверка завершена":checked(l)?"Тест пройден":l.questions.some(q=>state.answers[q.id])?"В процессе":"Не начато";
+const ready=l=>l.requires.every(r=>checked(byId.get(r.id)));
+const nextRecommended=()=>lessons.find(l=>!completed(l)&&ready(l))||lessons.find(l=>!completed(l));
+const button=(l,label=l.title)=>`<button type="button" class="lp-link" data-lp-open="${l.id}">${E(label)}</button>`;
+const ordered=q=>{const n=[...q.id].reduce((a,c)=>a+c.charCodeAt(0),0)%q.options.length;return q.options.slice(n).concat(q.options.slice(0,n))};
+function refHTML(l){
+ return l.refs.map(id=>{const s=el(id), h=s?.querySelector("h3,h2");if(!s||!h)return "";
+  const heading=h.cloneNode(true);heading.querySelectorAll("button").forEach(b=>b.remove());
+  return `<a href="#${s.closest(".tp").id.slice(4)}" data-go-tab="${s.closest(".tp").id.slice(4)}" data-go-id="${id}">${E(heading.textContent.trim())}</a>`;
+ }).filter(Boolean).join(" · ");
+}
+function graphHTML(l){
+ const prereq=l.requires.map(r=>`<li>${button(byId.get(r.id))}<span>${E(r.why)}</span></li>`).join("");
+ const dependents=lessons.flatMap(n=>n.requires.filter(r=>r.id===l.id).map(r=>`<li>${button(n)}<span>${E(r.why)}</span></li>`)).join("");
+ return `<details class="lp-graph" ${l.requires.length&&!ready(l)?"open":""}>
+ <summary>Связи с темами (${l.requires.length} ← · → ${lessons.filter(n=>n.requires.some(r=>r.id===l.id)).length})</summary>
+ <div class="lp-graph-cols"><div><h4>Опирается на</h4>${prereq?`<ul>${prereq}</ul>`:`<p class="mut">Начальная тема</p>`}</div>
+ <div><h4>Нужно для</h4>${dependents?`<ul>${dependents}</ul>`:`<p class="mut">Итоговая задача</p>`}</div></div>
+ <p class="lp-ref"><b>Дополнительное чтение:</b> ${refHTML(l)}</p></details>`;
+}
+function questionHTML(q,i){
+ const a=state.answers[q.id], done=a&&!retrying.has(q.id), good=passed(q);
+ return `<section class="lp-question" id="lp-q-${q.id}">
+ <div class="lp-qtop"><span class="k lbl">${E(questionNames[i])}</span>${a?`<span class="lp-result ${good?"lp-good":"lp-wrong"}">${good?"Верно":"Нужно повторить"}</span>`:""}</div>
+ <h4>${E(q.prompt)}</h4>
+ ${done?`<div class="lp-feedback ${good?"lp-good":"lp-wrong"}" role="status"><b>${E(q.options.find(o=>o.id===a.last).text)}</b><p>${E(q.why)}</p></div>
+ <p class="lp-attempt">Первая попытка: ${a.first===q.correct?"верно":"ошибка"} · ${"Попыток:"} ${a.attempts}</p><button type="button" data-lp-retry="${q.id}">${good?"Ответить снова":"Попробовать ещё раз"}</button>`:
+ `<div class="lp-options">${ordered(q).map(o=>`<button type="button" data-lp-answer="${q.id}" data-option="${o.id}">${E(o.text)}</button>`).join("")}</div>`}
+ </section>`;
+}
+function reflectionHTML(l){
+ const note=state.notes[l.id]||"", seen=revealed.has(l.id), checks=state.reviews[l.id]||[];
+ return `<section class="lp-question lp-design" id="lp-design">
+ <div class="lp-qtop"><span class="k lbl">Инженерная задача</span>${reviewed(l)?'<span class="lp-result lp-good">'+E("Проверено самостоятельно")+'</span>':""}</div>
+ <h4>${E(l.design)}</h4>
+ <label class="lbl" for="lp-note">Твоё решение (своими словами)</label>
+ <textarea id="lp-note" maxlength="6000" rows="4" placeholder="Объясни решение, причины и ограничения.">${E(note)}</textarea>
+ <button type="button" id="lp-reveal" ${note.trim()?"":"disabled"}>${seen?"Показать критерии снова":"Сверить с критериями"}</button>
+ ${seen?`<div class="lp-rubric"><p>Отметь только то, что действительно есть в твоём ответе. Это самопроверка, не автоматическая оценка.</p>
+ ${l.rubric.map((r,i)=>`<label><input type="checkbox" data-lp-check="${i}" ${checks.includes(i)?"checked":""} ${note.trim()?"":"disabled"}><span>${E(r)}</span></label>`).join("")}</div>`:""}</section>`;
+}
+function summaryHTML(){
+ const qs=lessons.flatMap(l=>l.questions), attempted=qs.filter(q=>state.answers[q.id]).length, correct=qs.filter(passed).length,
+ first=qs.filter(q=>state.answers[q.id]?.first===q.correct).length, rev=lessons.filter(reviewed).length, next=nextRecommended();
+ return `<div class="lp-summary"><div><span class="lbl">Текущие верные ответы</span><b data-lp-score>${correct}/${qs.length}</b></div>
+ <div><span class="lbl">Верно с первой попытки</span><b>${attempted?`${first}/${attempted}`:"—"}</b></div>
+ <div><span class="lbl">Инженерные самопроверки</span><b>${rev}/${lessons.length}</b></div>
+ <div class="lp-next">${next?button(next,"Продолжить по порядку"):"Все задания проверены. Повтори их позже без подсказок."}</div></div>
+ ${storageFailed?'<p class="lp-wrong">'+E("Не удалось сохранить прогресс в браузере.")+'</p>':""}`;
+}
+function render(focusId){
+ const l=byId.get(active), idx=lessons.indexOf(l);
+ root.innerHTML=`<div id="lp-summary">${summaryHTML()}</div>
+ <div class="lp-layout"><nav class="lp-map" aria-label="Последовательность тем">
+ ${Object.entries(stageNames).map(([stage,name])=>`<div class="lp-stage"><h3>${E(name)}</h3>
+ ${lessons.filter(n=>n.stage===stage).map(n=>`<button type="button" id="lp-${n.id}" data-lp-open="${n.id}" aria-current="${n.id===l.id?"step":"false"}"><span class="lp-stepno">${lessons.indexOf(n)+1}</span><span><b>${E(n.title)}</b><small>${E(status(n))}${!ready(n)?" · "+E("Есть непроверенные зависимости"):""}</small></span><span class="lp-dot ${completed(n)?"lp-done":checked(n)?"lp-tested":""}" aria-hidden="true"></span></button>`).join("")}</div>`).join("")}
+ </nav>
+ <article class="lp-lesson" id="lp-lesson" tabindex="-1"><div class="lp-title"><span class="lbl">${E(stageNames[l.stage])} · ${idx+1}/${lessons.length}</span><h3>${E(l.title)}</h3></div>
+ <div class="lp-model"><p>${E(l.model)}</p><p><b>Граница:</b> ${E(l.boundary)}</p></div>
+ ${graphHTML(l)}
+ <div class="lp-questions">${l.questions.map(questionHTML).join("")}${reflectionHTML(l)}</div>
+ <div class="lp-footer">${idx?button(lessons[idx-1],"Предыдущая тема"):"<span></span>"}
+ ${idx+1<lessons.length?button(lessons[idx+1],"Следующая тема"):""}</div></article></div>`;
+ if(focusId){const target=el(focusId);if(target)target.focus({preventScroll:true})}
+}
+function open(id,scroll=true){
+ const n=String(id).replace(/^lp-/,"");if(!byId.has(n))return;
+ active=n;retrying.clear();persist();render(scroll?"lp-lesson":undefined);
+ if(scroll)el("lp-lesson").scrollIntoView({block:"start"});
+}
+learningOpen=id=>open(id,true);
+root.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.lpOpen){open(b.dataset.lpOpen);return}
+ const l=byId.get(active);
+ if(b.dataset.lpAnswer){
+  const q=l.questions.find(x=>x.id===b.dataset.lpAnswer);
+  if(!q||!validOption(q,b.dataset.option)||(state.answers[q.id]&&!retrying.has(q.id)))return;
+  const a=state.answers[q.id];state.answers[q.id]={first:a?.first||b.dataset.option,last:b.dataset.option,attempts:Math.min((a?.attempts||0)+1,Number.MAX_SAFE_INTEGER)};
+  retrying.delete(q.id);persist();render();el("lp-q-"+q.id).querySelector("[data-lp-retry]")?.focus();return;
+ }
+ if(b.dataset.lpRetry){
+  retrying.add(b.dataset.lpRetry);render();el("lp-q-"+b.dataset.lpRetry).querySelector("button")?.focus();return;
+ }
+ if(b.id==="lp-reveal"&&state.notes[l.id]?.trim()){
+  revealed.add(l.id);persist();render("lp-reveal");
+ }
+});
+root.addEventListener("input",e=>{
+ if(e.target.id!=="lp-note")return;
+ const l=byId.get(active);state.notes[l.id]=txt(e.target.value);delete state.reviews[l.id];persist();
+ // Do not replace the textarea during typing. Rubric marks become stale on edit.
+ el("lp-reveal").disabled=!state.notes[l.id].trim();
+ root.querySelectorAll("[data-lp-check]").forEach(c=>{c.checked=false;c.disabled=!state.notes[l.id].trim()});
+ root.querySelector("#lp-design .lp-result")?.remove();
+ el("lp-summary").innerHTML=summaryHTML();
+ const mapNode=el("lp-"+l.id);mapNode.querySelector("small").textContent=status(l)+(ready(l)?"":" · "+"Есть непроверенные зависимости");mapNode.querySelector(".lp-dot").className="lp-dot"+(checked(l)?" lp-tested":"");
+});
+root.addEventListener("change",e=>{
+ const c=e.target.closest("[data-lp-check]");if(!c)return;
+ const l=byId.get(active), i=Number(c.dataset.lpCheck);if(!state.notes[l.id]?.trim()||!Number.isInteger(i)||i<0||i>=l.rubric.length)return;
+ const marks=new Set(state.reviews[l.id]||[]);c.checked?marks.add(i):marks.delete(i);state.reviews[l.id]=[...marks];persist();render();
+ root.querySelector('[data-lp-check="'+i+'"]')?.focus({preventScroll:true});
+});
+// Reciprocal links from established reference sections and global search.
+for(const l of lessons){
+ const x=l.title+" "+l.model+" "+l.boundary+" "+l.questions.map(q=>q.prompt).join(" ");
+ IX.push({t:"learning",id:"lp-"+l.id,n:l.title,x,lx:x.toLowerCase()});
+ for(const id of l.refs){
+  const s=el(id);if(!s)continue;
+  let r=s.querySelector(".lp-backrefs");if(!r){r=document.createElement("p");r.className="lp-backrefs xl";s.append(r)}
+  const a=document.createElement("a");a.href="#learning";a.dataset.goTab="learning";a.dataset.goId="lp-"+l.id;a.textContent="Путь понимания: "+l.title;r.append(a,document.createTextNode(" · "));
+ }
+}
+render();
 }
 }
 

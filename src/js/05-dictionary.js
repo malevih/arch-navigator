@@ -12,7 +12,7 @@ el("dict-list").innerHTML=DT.map(t=>{const ls=t.go.map(goL).filter(Boolean);retu
 const dlg=el("dlg"),body=el("dlg-body");document.body.appendChild(dlg);
 const open=html=>{body.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;el("dlg-h").focus()};
 /* где термин встречается в остальном навигаторе: считаем один раз, при первом открытии */
-const WH={};const SKIPW=new Set(["dict","route","drill","cards"]);
+const WH={};const SKIPW=new Set(["dict","route","drill","cards","learning"]);
 const wPart=p=>{p=p.trim();if(p.length<2)return null;const lat=/^[A-Za-z0-9@./+#\-]+( [A-Za-z0-9@./+#\-]+)*$/.test(p);
  if(lat){const esc=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+");return new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`,/^[A-Z0-9\-]{2,5}$/.test(p)?"u":"iu")}
  const ws=p.toLowerCase().split(/\s+/).map(w=>{if(!/^[а-яё\-]+$/.test(w))return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const n=w.length;return n<=4?w+"[а-яё]{0,2}":n<=6?w.slice(0,-1)+"[а-яё]{0,3}":n<=8?w.slice(0,-2)+"[а-яё]{0,4}":w.slice(0,-4)+"[а-яё]{0,6}"});
@@ -24,7 +24,7 @@ let WPOOL=null;const wOne=id=>{if(WH[id])return WH[id];const pool=WPOOL||(WPOOL=
 window.__dw=()=>{Object.keys(DTM).forEach(wOne);return {WH,DTM}};
 /* обратная связь: в карточках справочника, практики и собеса — термины из словаря, которые там встречаются */
 const backTerms=()=>{const inv={};Object.keys(DTM).forEach(id=>wOne(id).slice(0,8).forEach((e,i)=>{(inv[e.id]=inv[e.id]||[]).push([i,id])}));
- Object.entries(inv).forEach(([sid,ts])=>{const sx=el(sid);if(!sx||sx.querySelector(":scope > .dterms"))return;ts.sort((a,b)=>a[0]-b[0]);const top=ts.slice(0,10);
+ Object.entries(inv).forEach(([sid,ts])=>{const sx=el(sid);if(!sx||sx.matches("button,a")||sx.querySelector(":scope > .dterms"))return;ts.sort((a,b)=>a[0]-b[0]);const top=ts.slice(0,10);
   sx.insertAdjacentHTML("beforeend",`<p class="dterms"><span class="k lbl">Термины из словаря</span>${top.map(([,id])=>`<button type="button" class="dtchip" data-dopen="${id}">${esc0(DTM[id].x[0])}</button>`).join("")}</p>`)})};
 (window.requestIdleCallback||(f=>setTimeout(f,300)))(backTerms,{timeout:2500});
 const whereHTML=id=>{const hs=wOne(id);if(!hs.length)return "";const top=hs.slice(0,8),by={};top.forEach(e=>(by[e.t]=by[e.t]||[]).push(e));

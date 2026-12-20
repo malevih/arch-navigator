@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent.parent
 PAGES = {"ru": ROOT / "index.html", "en": ROOT / "en" / "index.html", "uk": ROOT / "uk" / "index.html"}
 OF = {"ru": " из ", "en": " of ", "uk": " з "}
-TABS = ("route dict cards drill arch patterns fixes tools llmops ai gof "
+TABS = ("learning route dict cards drill arch patterns fixes tools llmops ai gof "
         "bugs cases tests project interview").split()
 SIZES = [(390, 844), (1280, 800)]
 
@@ -131,3 +131,78 @@ def test_translations_have_no_russian_left(lang):
     if lang == "en":
         left += re.findall(r".{0,30}[А-Яа-яІіЇїЄєҐґ].{0,30}", text)
     assert left == [], left[:5]
+
+
+def test_learning_path_feedback_and_persistence(page, url):
+    page.goto(f"{url}#learning")
+    page.locator('[data-lp-answer="runtime-basic"][data-option="b"]').click()
+    assert page.locator("#lp-q-runtime-basic .lp-wrong").count() == 2
+    assert page.locator("[data-lp-score]").inner_text() == "0/22"
+    page.locator('[data-lp-retry="runtime-basic"]').click()
+    page.locator('[data-lp-answer="runtime-basic"][data-option="a"]').click()
+    page.locator('[data-lp-answer="runtime-special"][data-option="a"]').click()
+    assert page.locator("[data-lp-score]").inner_text() == "2/22"
+    page.fill("#lp-note", "CPU, RAM, disk, persisted status.")
+    page.click("#lp-reveal")
+    page.locator("[data-lp-check='0']").check()
+    page.locator("[data-lp-check='1']").check()
+    assert page.locator("#lp-runtime .lp-done").count() == 1
+    page.reload()
+    assert page.locator("[data-lp-score]").inner_text() == "2/22"
+    assert page.locator("#lp-runtime .lp-done").count() == 1
+    assert page.locator("#lp-note").input_value() == "CPU, RAM, disk, persisted status."
+    page.fill("#lp-note", "Revised solution")
+    assert page.locator("#lp-runtime .lp-done").count() == 0
+    assert not page.locator("[data-lp-check='0']").is_checked()
+    result = page.evaluate("JSON.parse(localStorage.getItem('archnav-learning-v1')).answers['runtime-basic']")
+    assert result == {"first": "b", "last": "a", "attempts": 2}
+    assert page.errors == []
+
+
+def test_learning_graph_reference_roundtrip(page, url):
+    import json
+    data = json.loads((ROOT / "src/data/learning-path.json").read_text())
+    page.goto(f"{url}#learning")
+    for lesson in data["lessons"]:
+        page.locator("#lp-" + lesson["id"]).click()
+        graph = page.locator(".lp-graph")
+        graph.evaluate("(e) => e.open = true")
+        assert page.locator(".lp-ref a").count() == len(lesson["refs"])
+        for req in lesson["requires"]:
+            assert graph.locator('[data-lp-open="' + req["id"] + '"]').count() >= 1
+        assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    page.locator("#lp-queue").click()
+    page.locator(".lp-graph").evaluate("(e) => e.open = true")
+    ref = page.locator(".lp-ref a").first
+    ref_id = ref.get_attribute("data-go-id")
+    ref.click()
+    page.locator(f'#{ref_id} [data-go-id="lp-queue"]').click()
+    assert not page.locator("#tab-learning").is_hidden()
+    assert page.locator("#lp-queue").get_attribute("aria-current") == "step"
+    # Search a stable, locale-independent technical term.
+    page.fill("#q", "VRAM")
+    page.locator('#qres button[data-go-tab="learning"]').first.click()
+    assert page.locator("#lp-gpu").get_attribute("aria-current") == "step"
+    assert page.errors == []
+
+
+def test_learning_path_invalid_storage_ignored(page, url):
+    page.goto(f"{url}#learning")
+    page.evaluate("""localStorage.setItem('archnav-learning-v1', JSON.stringify({
+        version:1, selected:'no-such-id', answers:{'runtime-basic': {first:'bad',last:'a',attempts:-1}},
+        notes:{runtime:'</textarea><img src=x onerror=alert(1)>'},
+        reviews:{runtime:[-1,123,'0']}
+    }))""")
+    page.reload()
+    assert page.locator("[data-lp-score]").inner_text() == "0/22"
+    assert page.locator("#lp-runtime").get_attribute("aria-current") == "step"
+    assert page.locator("#lp-note").input_value().startswith("</textarea>")
+    assert page.locator("#lp-design img").count() == 0
+    assert page.errors == []
+
+
+def test_learning_no_inferred_chips_inside_navigation(page, url):
+    page.goto(f"{url}#learning")
+    page.wait_for_timeout(1600)
+    assert page.locator(".lp-map .dterms, .lp-map button button").count() == 0
+    assert page.errors == []
