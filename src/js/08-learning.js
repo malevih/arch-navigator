@@ -72,7 +72,7 @@ function summaryHTML(){
  const qs=lessons.flatMap(l=>l.questions), attempted=qs.filter(q=>state.answers[q.id]).length, correct=qs.filter(passed).length,
  first=qs.filter(q=>state.answers[q.id]?.first===q.correct).length, rev=lessons.filter(reviewed).length, next=nextRecommended();
  return `<div class="lp-summary"><div><span class="lbl">Текущие верные ответы</span><b data-lp-score>${correct}/${qs.length}</b></div>
- <div><span class="lbl">Верно с первой попытки</span><b>${first}/${attempted||0}</b></div>
+ <div><span class="lbl">Верно с первой попытки</span><b>${attempted?`${first}/${attempted}`:"—"}</b></div>
  <div><span class="lbl">Инженерные самопроверки</span><b>${rev}/${lessons.length}</b></div>
  <div class="lp-next">${next?button(next,"Продолжить по порядку"):"Все задания проверены. Повтори их позже без подсказок."}</div></div>
  ${storageFailed?'<p class="lp-wrong">'+E("Не удалось сохранить прогресс в браузере.")+'</p>':""}`;
@@ -82,7 +82,7 @@ function render(focusId){
  root.innerHTML=`<div id="lp-summary">${summaryHTML()}</div>
  <div class="lp-layout"><nav class="lp-map" aria-label="Последовательность тем">
  ${Object.entries(stageNames).map(([stage,name])=>`<div class="lp-stage"><h3>${E(name)}</h3>
- ${lessons.filter(n=>n.stage===stage).map(n=>`<button type="button" id="lp-${n.id}" data-lp-open="${n.id}" aria-current="${n.id===l.id?"step":"false"}"><span class="lp-stepno">${lessons.indexOf(n)+1}</span><span><b>${E(n.title)}</b><small>${E(status(n))}${!ready(n)?" · "+E("Есть prerequisites"):""}</small></span><span class="lp-dot ${completed(n)?"lp-done":checked(n)?"lp-tested":""}" aria-hidden="true"></span></button>`).join("")}</div>`).join("")}
+ ${lessons.filter(n=>n.stage===stage).map(n=>`<button type="button" id="lp-${n.id}" data-lp-open="${n.id}" aria-current="${n.id===l.id?"step":"false"}"><span class="lp-stepno">${lessons.indexOf(n)+1}</span><span><b>${E(n.title)}</b><small>${E(status(n))}${!ready(n)?" · "+E("Есть непроверенные зависимости"):""}</small></span><span class="lp-dot ${completed(n)?"lp-done":checked(n)?"lp-tested":""}" aria-hidden="true"></span></button>`).join("")}</div>`).join("")}
  </nav>
  <article class="lp-lesson" id="lp-lesson" tabindex="-1"><div class="lp-title"><span class="lbl">${E(stageNames[l.stage])} · ${idx+1}/${lessons.length}</span><h3>${E(l.title)}</h3></div>
  <div class="lp-model"><p>${E(l.model)}</p><p><b>Граница:</b> ${E(l.boundary)}</p></div>
@@ -123,7 +123,7 @@ root.addEventListener("input",e=>{
  root.querySelectorAll("[data-lp-check]").forEach(c=>{c.checked=false;c.disabled=!state.notes[l.id].trim()});
  root.querySelector("#lp-design .lp-result")?.remove();
  el("lp-summary").innerHTML=summaryHTML();
- const mapNode=el("lp-"+l.id);mapNode.querySelector("small").textContent=status(l)+(ready(l)?"":" · "+"Есть prerequisites");mapNode.querySelector(".lp-dot").className="lp-dot"+(checked(l)?" lp-tested":"");
+ const mapNode=el("lp-"+l.id);mapNode.querySelector("small").textContent=status(l)+(ready(l)?"":" · "+"Есть непроверенные зависимости");mapNode.querySelector(".lp-dot").className="lp-dot"+(checked(l)?" lp-tested":"");
 });
 root.addEventListener("change",e=>{
  const c=e.target.closest("[data-lp-check]");if(!c)return;

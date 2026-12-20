@@ -199,3 +199,10 @@ def test_learning_path_invalid_storage_ignored(page, url):
     assert page.locator("#lp-note").input_value().startswith("</textarea>")
     assert page.locator("#lp-design img").count() == 0
     assert page.errors == []
+
+
+def test_learning_no_inferred_chips_inside_navigation(page, url):
+    page.goto(f"{url}#learning")
+    page.wait_for_timeout(1600)
+    assert page.locator(".lp-map .dterms, .lp-map button button").count() == 0
+    assert page.errors == []
