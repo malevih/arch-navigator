@@ -29,7 +29,7 @@ function renderSummary(){
  const cs=counts(), covered=cs.filter(d=>d.count>0).length;
  el("bc-summary").innerHTML=`<div><span class="lbl">Выбрано проектов</span><b>${selected.size}/${products.length}</b></div>
  <div><span class="lbl">Области знаний в выбранных проектах</span><b data-bc-coverage>${covered}/${domains.length}</b></div>
- <div class="bc-summary-actions"><button type="button" class="bc-primary" data-bc-cat="selected">${E(labels.selected)}</button><button type="button" data-kg-scope="all">${E(labels.knowledge)}</button></div>
+ <div class="bc-summary-actions"><button type="button" class="bc-primary" data-bc-cat="selected">${E(labels.selected)}</button><button type="button" data-kg-scope="all">${E(labels.knowledge)}</button><button type="button" data-kg-foundations>${E(levelNames.foundation)} · ${M.order.filter(t=>t.level==="foundation").length}</button></div>
  ${failed?`<p class="bc-error">Не удалось сохранить выбор в браузере.</p>`:""}`;
 }
 function renderCoverage(){
@@ -78,7 +78,7 @@ const kgScopeLabel=()=>kgScope==="all"?labels.knowledge:kgScope==="selected"?lab
 function kgVisible(){
  const {direct,all}=M.scope(kgIds()), allowed=kgDirect?direct:all;
  const terms=kgQuery.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
- return {direct,all,items:M.order.filter(t=>allowed.has(t.id)&&(!kgDomain||kgDomain===t.domain)&&(!kgLevel||kgLevel===t.level)&&terms.every(x=>[t.title,t.summary,byDomain.get(t.domain).name].join(" ").toLocaleLowerCase().includes(x)))};
+ return {direct,all,items:M.order.filter(t=>allowed.has(t.id)&&(!kgDomain||kgDomain===t.domain)&&(!kgLevel||kgLevel===t.level)&&terms.every(x=>[t.title,t.summary,t.outcome,byDomain.get(t.domain).name].join(" ").toLocaleLowerCase().includes(x)))};
 }
 const kgButton=(id,label=M.topics.get(id).title)=>`<button type="button" data-kg-topic="${id}">${E(label)}</button>`;
 function relatedRows(edges,kind,id){
@@ -94,18 +94,23 @@ function refLinks(t){
   return `<a href="#${s.closest(".tp").id.slice(4)}" data-go-tab="${s.closest(".tp").id.slice(4)}" data-go-id="${id}">${E(copy.textContent.trim())}</a>`;
  }).filter(Boolean).join(" · ");
 }
+function sourceRows(t){
+ return `<ul class="kg-sources">${t.sourceIds.map(id=>{const s=M.sources.get(id);return `<li><a href="${E(s.url)}" target="_blank" rel="noopener noreferrer">${E(s.title)}</a><small>${s.kind==="framework"?"Ориентир программы":"Материал для чтения"}</small></li>`}).join("")}</ul>`;
+}
 function renderKnowledgeDetail(){
  const t=M.topics.get(kgActive), pane=el("kg-detail");if(!t){pane.innerHTML=`<p class="mut">Выбери тему для просмотра связей.</p>`;return}
  const ids=new Set(kgIds()), uses=M.byTopic.get(t.id), current=uses.filter(l=>ids.has(l.project)), other=uses.filter(l=>!ids.has(l.project));
  const rows=ls=>`<ul class="kg-rel-list">${ls.map(l=>`<li><button type="button" data-kg-project="${l.project}">${E(byId.get(l.project).title)}</button><p>${E(l.reason)}</p></li>`).join("")}</ul>`;
  pane.innerHTML=`<span class="lbl">${E(byDomain.get(t.domain).name)} · ${E(levelNames[t.level])}</span><h3>${E(t.title)}</h3>
  <p class="kg-description">${E(t.summary)}</p>
- <details class="kg-part" open><summary>Что нужно знать до этой темы · ${M.incoming.get(t.id).length}</summary>${relatedRows(M.incoming.get(t.id),"prereq",t.id)}</details>
- <details class="kg-part"><summary>Какие темы опираются на неё · ${M.outgoing.get(t.id).length}</summary>${relatedRows(M.outgoing.get(t.id),"next",t.id)}</details>
- ${M.semantic.get(t.id).length?`<details class="kg-part"><summary>Дополняющие связи и компромиссы · ${M.semantic.get(t.id).length}</summary>${relatedRows(M.semantic.get(t.id),"semantic",t.id)}</details>`:""}
+ <div class="kg-outcome"><b>Что нужно уметь после темы</b><p>${E(t.outcome)}</p></div>
+ ${M.incoming.get(t.id).length?`<details class="kg-part" open><summary>Обязательные темы · ${M.incoming.get(t.id).length}</summary>${relatedRows(M.incoming.get(t.id),"prereq",t.id)}</details>`:`<p class="kg-root">Можно начать с этой темы.</p>`}
+ ${M.outgoing.get(t.id).length?`<details class="kg-part"><summary>Какие темы опираются на неё · ${M.outgoing.get(t.id).length}</summary>${relatedRows(M.outgoing.get(t.id),"next",t.id)}</details>`:""}
+ ${M.semantic.get(t.id).length?`<details class="kg-part"><summary>Полезные связи и компромиссы · ${M.semantic.get(t.id).length}</summary>${relatedRows(M.semantic.get(t.id),"semantic",t.id)}</details>`:""}
  <details class="kg-part" open><summary>Прямое применение в проектах · ${current.length}</summary>${current.length?rows(current):`<p class="mut">В этом наборе тема нужна как предварительное знание.</p>`}</details>
  ${other.length?`<details class="kg-part"><summary>Применение в других проектах · ${other.length}</summary>${rows(other)}</details>`:""}
- <p class="kg-ref"><b>Связанные материалы справочника:</b> ${refLinks(t)}</p>`;
+ ${t.references.length?`<p class="kg-ref"><b>Связанные материалы справочника:</b> ${refLinks(t)}</p>`:""}
+ <details class="kg-part kg-resources"><summary>Материалы для изучения · ${t.sourceIds.length}</summary>${sourceRows(t)}</details>`;
 }
 function renderKnowledgeList(){
  const {direct,all,items}=kgVisible();
@@ -113,6 +118,8 @@ function renderKnowledgeList(){
  if(!items.some(t=>t.id===kgActive))kgActive=items[0]?.id||"";
  el("kg-list").innerHTML=items.length?items.map((t,i)=>`<button type="button" id="kg-${t.id}" data-kg-topic="${t.id}" aria-current="${t.id===kgActive?"true":"false"}"><span class="kg-order">${i+1}</span><span><b>${E(t.title)}</b><small>${E(levelNames[t.level])} · ${direct.has(t.id)?"Прямая тема":"Зависимость"}</small></span></button>`).join(""):`<p class="mut">${kgScope==="selected"&&!selected.size?"Выбери проекты в каталоге.":"Нет тем с такими фильтрами."}</p>`;
  renderKnowledgeDetail();
+ const list=el("kg-list"), current=list.querySelector('[aria-current="true"]');
+ if(current){const a=current.getBoundingClientRect(),b=list.getBoundingClientRect();if(a.bottom>b.bottom)list.scrollTop+=a.bottom-b.bottom;else if(a.top<b.top)list.scrollTop-=b.top-a.top}
 }
 function renderKnowledge(init){
  const view=el("kg-view");
@@ -127,8 +134,8 @@ function renderKnowledge(init){
  }
  renderKnowledgeList();
 }
-function openKnowledge(scope="all",topic=""){
- category="knowledge";kgScope=scope==="selected"||byId.has(scope)?scope:"all";kgDomain="";kgLevel="";kgQuery="";kgDirect=false;kgActive=M.topics.has(topic)?topic:"";render();
+function openKnowledge(scope="all",topic="",level=""){
+ category="knowledge";kgScope=scope==="selected"||byId.has(scope)?scope:"all";kgDomain="";kgLevel=level;kgQuery="";kgDirect=false;kgActive=M.topics.has(topic)?topic:"";render();
  if(topic)el("kg-detail")?.scrollIntoView({block:"start"});
 }
 function focusTopic(id){
@@ -155,6 +162,7 @@ root.addEventListener("change",e=>{
 });
 root.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-kg-foundations")){openKnowledge("all","","foundation");el("kg-view")?.scrollIntoView({block:"start"});return}
  if(b.hasAttribute("data-kg-scope")){openKnowledge(b.dataset.kgScope);el("kg-view")?.scrollIntoView({block:"start"});return}
  if(b.hasAttribute("data-kg-topic")){focusTopic(b.dataset.kgTopic);return}
  if(b.hasAttribute("data-kg-project")){openProject(b.dataset.kgProject);return}

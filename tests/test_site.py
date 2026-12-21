@@ -208,16 +208,23 @@ def test_learning_no_inferred_chips_inside_navigation(page, url):
     assert page.errors == []
 
 
+def coverage_fixture(projects):
+    import json
+    g = json.loads((ROOT / "src/data/knowledge-graph.json").read_text())
+    b = json.loads((ROOT / "src/data/business-catalog.json").read_text())
+    domain = {t["id"]: t["domain"] for t in g["topics"]}
+    return f'{len({domain[l["topic"]] for l in g["projectLinks"] if l["project"] in projects})}/{len(b["domains"])}'
+
 def test_catalog_filters_selection_and_coverage(page, url):
     page.goto(f"{url}#catalog")
     assert page.locator(".bc-card").count() == 32
     page.locator('[data-bc-cat="finance"]').click()
     assert page.locator(".bc-card").count() == 5
     page.locator('[data-bc-select="bank"]').click()
-    assert page.locator("[data-bc-coverage]").inner_text() == "4/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == coverage_fixture(["bank"])
     page.locator('[data-bc-cat="media"]').click()
     page.locator('[data-bc-select="vod"]').click()
-    assert page.locator("[data-bc-coverage]").inner_text() == "9/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == coverage_fixture(["bank", "vod"])
     page.locator("#bc-tabs [data-bc-cat='selected']").click()
     assert page.locator(".bc-card").count() == 2
     assert page.locator(".bc-domain-grid [data-bc-domain='storage'] b").inner_text() == "1"
@@ -228,12 +235,12 @@ def test_catalog_filters_selection_and_coverage(page, url):
     page.locator("#bc-tabs [data-bc-cat='selected']").click()
     assert page.locator(".bc-card").count() == 2
     page.locator('[data-bc-select="bank"]').click()
-    assert page.locator("[data-bc-coverage]").inner_text() == "5/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == coverage_fixture(["vod"])
     assert page.locator(".bc-card").count() == 1
     page.on("dialog", lambda dlg: dlg.accept())
     page.locator("[data-bc-reset]").click()
     assert page.locator(".bc-card").count() == 0
-    assert page.locator("[data-bc-coverage]").inner_text() == "0/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == coverage_fixture([])
     assert page.errors == []
 
 
@@ -243,7 +250,7 @@ def test_catalog_search_links_and_local_state_validation(page, url):
        version:1, selected:['not-a-project','bank','bank','<img>']
     }))""")
     page.reload()
-    assert page.locator("[data-bc-coverage]").inner_text() == "4/16"
+    assert page.locator("[data-bc-coverage]").inner_text() == coverage_fixture(["bank"])
     page.fill("#bc-search", "ledger")
     assert page.locator("#bc-bank").is_visible()
     page.locator("#bc-domain").select_option("realtime")
@@ -330,4 +337,48 @@ def test_knowledge_selected_union_global_search_and_reference(page, url):
     assert page.locator("#kg-crdt-ot").get_attribute("aria-current") == "true"
     page.locator("#kg-detail .kg-ref a").first.click()
     page.locator("#tab-dict").wait_for(state="visible")
+    assert page.errors == []
+
+def test_knowledge_foundations_and_learning_resources(page, url):
+    graph = graph_fixture()
+    by_id = {t["id"]: t for t in graph["topics"]}
+    foundation = {t["id"] for t in graph["topics"] if t["level"] == "foundation"}
+    page.goto(f"{url}#catalog")
+    page.locator("[data-kg-foundations]").click()
+    assert page.locator("#kg-scope").input_value() == "all"
+    assert page.locator("#kg-level").input_value() == "foundation"
+    assert set(page.locator("#kg-list > button").evaluate_all("(els)=>els.map(e=>e.dataset.kgTopic)")) == foundation
+    page.locator("#kg-data-representation").click()
+    assert page.locator("#kg-detail .kg-outcome p").inner_text().strip()
+    page.locator("#kg-detail .kg-resources summary").click()
+    expected_urls = {s["url"] for s in graph["sources"] if s["id"] in by_id["data-representation"]["sourceIds"]}
+    assert set(page.locator("#kg-detail .kg-resources a").evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")) == expected_urls
+    assert page.locator("#kg-detail .kg-resources a").first.is_visible()
+    assert page.locator("#kg-detail .kg-resources a").first.get_attribute("rel") == "noopener noreferrer"
+    assert not page.locator("#kg-detail .kg-ref").count(), "no fake internal reading links"
+    page.locator("#kg-level").select_option("")
+    order = page.locator("#kg-list > button").evaluate_all("(els)=>els.map(e=>e.dataset.kgTopic)")
+    assert order[:len(foundation)] == graph["foundationOrder"]
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.errors == []
+
+def test_all_project_topic_scopes(page, url):
+    import json
+    graph = graph_fixture()
+    projects = json.loads((ROOT / "src/data/business-catalog.json").read_text())["projects"]
+    page.goto(f"{url}#catalog")
+    page.locator("[data-kg-foundations]").click()
+    page.locator("#kg-level").select_option("")
+    for p in projects:
+        pid = p["id"]
+        direct, all_topics = graph_scope(graph, [pid])
+        page.locator("#kg-scope").select_option(pid)
+        ids = page.locator("#kg-list > button").evaluate_all("(els)=>els.map(e=>e.dataset.kgTopic)")
+        assert set(ids) == all_topics, pid
+        for e in graph["edges"]:
+            if e["type"] == "prerequisite" and e["target"] in all_topics:
+                assert ids.index(e["source"]) < ids.index(e["target"]), (pid, e)
+        page.locator("#kg-direct").check()
+        assert set(page.locator("#kg-list > button").evaluate_all("(els)=>els.map(e=>e.dataset.kgTopic)")) == direct, pid
+        page.locator("#kg-direct").uncheck()
     assert page.errors == []

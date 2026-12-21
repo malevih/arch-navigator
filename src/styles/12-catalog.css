@@ -59,3 +59,13 @@
 .bc-summary .bc-summary-actions{display:flex}
 
 @media(max-width:900px){#kg-view,.kg-detail,.bc-card{scroll-margin-top:calc(var(--toph,64px) + 120px)}}
+
+.kg-outcome{padding:12px 14px;margin:0 0 16px;background:var(--zone);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.kg-outcome b{font-size:13px}
+.kg-outcome p{margin:5px 0 0;font-size:14px;line-height:1.5}
+.kg-sources{list-style:none;padding:0;margin:8px 0 0}
+.kg-sources li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.kg-sources li:last-child{border:0}
+.kg-sources small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+
+.kg-root{font-size:13px;color:var(--mute);margin:0 0 12px}
