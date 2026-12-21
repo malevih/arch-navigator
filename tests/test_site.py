@@ -463,3 +463,62 @@ def test_bank_pilot_rejects_invalid_storage_and_escapes_answers(page, url):
     assert page.locator("[data-bp-score]").inner_text() == "0/30"
     assert page.locator("#bp-feedback-type").input_value() == ""
     assert page.errors == []
+
+
+def test_question_first_lessons_and_direct_links(page, url):
+    import json
+    lessons = json.loads((ROOT / "src/data/topic-lessons.json").read_text())["lessons"]
+    page.goto(f"{url}#learning/bank/money")
+    links = page.locator("#bp-lesson .tl-route-topics a")
+    assert links.count() == 3
+    links.first.click()
+    assert page.locator("#kg-detail .tl-lesson").is_visible()
+    for lesson in lessons:
+        tid = lesson["topicId"]
+        page.goto(f"{url}#catalog/{tid}")
+        qs = [q for g in lesson["groups"] for q in g["questions"]]
+        assert page.locator("#kg-detail .tl-question").count() == len(qs)
+        assert page.locator("#kg-detail .tl-question[open]").count() == 2
+        assert page.locator("#kg-detail .tl-question .tl-answer p").first.is_visible()
+        assert page.locator("#kg-detail .tl-check").count() == len(lesson["checks"])
+        assert page.locator("#kg-detail .tl-readings a").count() == len(lesson["readings"])
+        page.locator("[data-tl-toggle]").click()
+        assert page.locator("#kg-detail .tl-question[open]").count() == len(qs)
+        assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+        page.locator("[data-tl-toggle]").click()
+        assert page.locator("#kg-detail .tl-question[open]").count() == 0
+    page.goto(f"{url}#dict")
+    direct = page.locator("#dict-lesson-links [data-go-id='kg-data-representation--byte']")
+    assert direct.is_visible()
+    page.fill("#dict-q", direct.inner_text())
+    assert direct.is_visible()
+    direct.click()
+    assert page.url.endswith("#catalog/data-representation/byte")
+    page.reload()
+    q = page.locator("#tl-data-representation--byte")
+    assert q.get_attribute("open") is not None and q.is_visible()
+    page.goto(f"{url}#catalog/crdt-ot")
+    assert page.locator("#kg-detail .tl-unavailable").is_visible()
+    assert page.errors == []
+
+
+def test_money_lab_request_response(page, url):
+    import json
+    for fragment, selector in [("#learning/bank/money", "#bp-lesson"), ("#catalog/money", "#kg-detail")]:
+        page.goto(f"{url}{fragment}")
+        f = page.locator(f"{selector} [data-money-lab]")
+        assert f.is_visible()
+        for amount, currency, expected in [
+            ("30.00", "EUR", {"ok": True, "amount_minor": 3000, "currency": "EUR"}),
+            ("10.005", "EUR", {"ok": False, "error": "invalid_scale"}),
+            ("12.50", "JPY", {"ok": False, "error": "invalid_scale"}),
+            ("1.234", "KWD", {"ok": True, "amount_minor": 1234, "currency": "KWD"}),
+            ("0", "EUR", {"ok": False, "error": "non_positive"}),
+        ]:
+            f.locator("input[name=amount]").fill(amount)
+            f.locator("select[name=currency]").select_option(currency)
+            f.locator("button[type=submit]").click()
+            assert json.loads(f.locator("[data-money-request]").inner_text()) == {"amount": amount, "currency": currency}
+            assert json.loads(f.locator("[data-money-response]").inner_text()) == expected
+        assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.errors == []

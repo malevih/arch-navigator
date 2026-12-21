@@ -40,7 +40,7 @@ const r=e.target.closest("[data-drm]");if(r){sel=sel.filter(x=>x!==r.dataset.drm
 if(e.target.closest("#dtray-go")&&sel.length>1){compare(sel);return}
 if(e.target.closest("#dtray-clr")){sel=[];syncSel();return}
 if(e.target.closest(".dlg-x")||e.target===dlg)dlg.close()});
-const dF=()=>{const w=el("dict-q").value.toLowerCase().trim().split(/\s+/).filter(Boolean);let shown=0;document.querySelectorAll(".dterm").forEach(a=>{const ok=!w.length||w.every(x=>a.textContent.toLowerCase().includes(x));a.hidden=!ok;if(ok)shown++});document.querySelectorAll(".dtopic").forEach(s=>{s.hidden=w.length>0&&!s.querySelector(".dterm:not([hidden])")});el("dict-clr").hidden=!el("dict-q").value;el("dict-cnt").textContent=w.length?(shown?`Найдено терминов: ${shown}`:"Ничего не найдено. Попробуй другое слово или общий поиск сверху."):""};
+const dF=()=>{const w=el("dict-q").value.toLowerCase().trim().split(/\s+/).filter(Boolean);let shown=0;document.querySelectorAll("[data-dict-lesson]").forEach(a=>{const ok=!w.length||w.every(x=>a.textContent.toLowerCase().includes(x));a.hidden=!ok;if(ok)shown++});document.querySelectorAll(".dterm").forEach(a=>{const ok=!w.length||w.every(x=>a.textContent.toLowerCase().includes(x));a.hidden=!ok;if(ok)shown++});document.querySelectorAll(".dtopic").forEach(s=>{s.hidden=w.length>0&&!s.querySelector(".dterm:not([hidden])")});el("dict-clr").hidden=!el("dict-q").value;el("dict-cnt").textContent=w.length?(shown?`Найдено терминов: ${shown}`:"Ничего не найдено. Попробуй другое слово или общий поиск сверху."):""};
 el("dict-q").addEventListener("input",dF);
 el("dict-q").addEventListener("keydown",e=>{if(e.key==="Escape"){el("dict-q").value="";dF()}});
 el("dict-clr").addEventListener("click",()=>{el("dict-q").value="";dF();el("dict-q").focus()});}
