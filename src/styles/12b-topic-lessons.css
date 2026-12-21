@@ -36,3 +36,7 @@
 .tl-runtime-instructions li{margin:5px 0}
 .tl-practice-link{border-left:3px solid var(--co);padding-left:10px;margin:14px 0}
 @media(max-width:520px){.tl-runtime-states{grid-template-columns:1fr}.tl-runtime-states>div{display:grid;grid-template-columns:minmax(0,1fr) auto}.tl-runtime-states small{grid-row:2}.tl-runtime-states output{grid-column:2;grid-row:1/3;align-self:center}}
+.tl-dict-canonical{font-size:13px;margin-top:12px;padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.tl-dict-canonical ul{padding-inline-start:17px;margin:5px 0}
+.tl-dict-canonical li{margin:4px 0}
+.tl-dict-backref{font-size:13px;margin:10px 0;overflow-wrap:anywhere}

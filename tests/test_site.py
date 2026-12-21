@@ -602,3 +602,25 @@ def test_ledger_lab_post_reject_and_reverse(page, url):
     assert page.url.endswith("#learning/bank/ledger")
     page.locator("#bp-lesson [data-ledger-lab]").wait_for(state="visible")
     assert page.errors == []
+
+
+def test_dictionary_canonical_links_and_return(page, url):
+    page.goto(f"{url}#dict")
+    item = page.locator("#d-db-4")
+    assert item.locator(".tl-dict-canonical a[data-go-id='kg-transactions--acid']").is_visible()
+    item.locator(".dttl").click()
+    link = page.locator("#dlg-body .tl-dict-canonical a[data-go-id='kg-transactions--acid']")
+    assert link.is_visible()
+    link.click()
+    assert page.url.endswith("#catalog/transactions/acid")
+    assert page.locator("#tl-transactions--acid").get_attribute("open") is not None
+    page.locator("#kg-detail .tl-dict-backref a[data-go-id='d-db-4']").click()
+    assert page.locator("#d-db-4").is_visible()
+    assert page.locator("#d-db-15 .tl-dict-canonical a[data-go-id='kg-isolation']").is_visible()
+    assert page.locator("#d-db-15 .tl-dict-canonical small").count() == 1
+    page.goto(f"{url}#learning/bank/transaction")
+    practice = page.locator("#bp-lesson a[href$='examples/bank_transaction.py']")
+    assert practice.is_visible()
+    assert page.locator("#bp-lesson .tl-route-topics a").count() == 3
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.errors == []

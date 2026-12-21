@@ -60,7 +60,7 @@ function renderTopicLesson(t){
  return `<section class="tl-lesson"><div class="tl-heading"><h4>Разбор темы · ${count} вопросов</h4><button type="button" data-tl-toggle aria-expanded="false">Раскрыть все ответы</button></div>
  <p class="mut">Читай по порядку или открой нужный вопрос. Затем реши задачи без подсказки.</p>
  ${l.groups.map((g,i)=>`<section class="tl-group"><h5>${esc(g.title)}</h5>${g.questions.map((q,j)=>`<details class="tl-question" id="${topicQuestionId(t.id,q.id)}" ${i===0&&j<2?"open":""}><summary>${esc(q.question)}</summary><div class="tl-answer"><p>${esc(q.answer)}</p>${q.example?`<pre>${esc(q.example)}</pre>`:""}${questionRelations(q)}</div></details>`).join("")}</section>`).join("")}
- ${t.id==="money"?moneyLabHTML():["cpu","memory","process","persistent-storage"].includes(t.id)?`<p class="tl-practice-link"><a href="#learning/bank/runtime">Практика: перезапуск API и общая БД</a></p>`:["domain-model","state-machine","ledger"].includes(t.id)?`<p class="tl-practice-link"><a href="#learning/bank/ledger">Практика: денежный журнал</a></p>`:""}
+ ${t.id==="money"?moneyLabHTML():["cpu","memory","process","persistent-storage"].includes(t.id)?`<p class="tl-practice-link"><a href="#learning/bank/runtime">Практика: перезапуск API и общая БД</a></p>`:["domain-model","state-machine","ledger"].includes(t.id)?`<p class="tl-practice-link"><a href="#learning/bank/ledger">Практика: денежный журнал</a></p>`:["transactions","schema"].includes(t.id)?`<p class="tl-practice-link"><a href="#learning/bank/transaction">Практика: транзакция в SQLite</a></p>`:""}
  <section class="tl-checks"><h4>Проверь себя на новых примерах</h4>${l.checks.map(q=>`<div class="tl-check" id="${topicQuestionId(t.id,q.id)}"><p><b>${esc(q.question)}</b></p><details><summary>Показать решение</summary><p>${esc(q.answer)}</p></details></div>`).join("")}</section>
  <section class="tl-readings"><h4>Точное дополнительное чтение</h4><ul>${l.readings.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><p>${esc(r.guide)}</p></li>`).join("")}</ul></section></section>`;
 }
@@ -85,5 +85,29 @@ for(const l of topicLessons.values()){
 }
 // In the dictionary, expose the concepts that were previously missing as direct links.
 el("dict-lesson-links").innerHTML=`<h3>Базовые понятия: прямые ответы</h3><div class="tl-links">${[
- ["data-representation","bit","Бит"],["data-representation","byte","Байт"],["data-representation","meaning","Кодирование"],["data-representation","unicode","Unicode / UTF-8"],["numeric-representation","float","Float"],["numeric-representation","decimal","Decimal"],["money","minor","Минимальные единицы"],["money","round-boundary","Округление"],["cpu","isa","ISA / машинный код"],["cpu","cores","Ядро CPU / SMT"],["memory","ram","RAM"],["memory","cpu-cache","Кеш CPU"],["memory","virtual","Виртуальная память"],["memory","pages","MMU / TLB"],["process","thread","Поток / Thread"],["process","program","Процесс / Process"],["process","syscall","Системный вызов / Syscall"],["persistent-storage","fsync","fsync"],["persistent-storage","wal","WAL"],["domain-model","what","Доменная модель"],["domain-model","invariant","Инвариант"],["domain-model","entity","Entity / Value object"],["state-machine","what","Конечный автомат"],["ledger","what","Ledger / денежный журнал"],["ledger","posting","Проводка"],["ledger","debit-credit","Debit / Credit"]
+ ["data-representation","bit","Бит"],["data-representation","byte","Байт"],["data-representation","meaning","Кодирование"],["data-representation","unicode","Unicode / UTF-8"],["numeric-representation","float","Float"],["numeric-representation","decimal","Decimal"],["money","minor","Минимальные единицы"],["money","round-boundary","Округление"],["cpu","isa","ISA / машинный код"],["cpu","cores","Ядро CPU / SMT"],["memory","ram","RAM"],["memory","cpu-cache","Кеш CPU"],["memory","virtual","Виртуальная память"],["memory","pages","MMU / TLB"],["process","thread","Поток / Thread"],["process","program","Процесс / Process"],["process","syscall","Системный вызов / Syscall"],["persistent-storage","fsync","fsync"],["persistent-storage","wal","WAL"],["domain-model","what","Доменная модель"],["domain-model","invariant","Инвариант"],["domain-model","entity","Entity / Value object"],["state-machine","what","Конечный автомат"],["ledger","what","Ledger / денежный журнал"],["ledger","posting","Проводка"],["ledger","debit-credit","Debit / Credit"],["transactions","autocommit","Autocommit"],["transactions","savepoint","Savepoint"],["schema","constraints","CHECK / UNIQUE / NOT NULL"]
 ].map(([t,q,name])=>topicQuestionLink(t,q,name).replace("<a ","<a data-dict-lesson ")).join("")}</div>`;
+// Explicit glossary links are independent of translated term names and card ordering.
+const dictionaryLinkData=/*@json dict-topic-links*/null;
+const dictionaryTermIndex=new Map(DT.flatMap(g=>g.terms.map(t=>[t[6],t])));
+const dictionaryLinksByTerm=new Map(),dictionaryLinksByTopic=new Map();
+for(const link of dictionaryLinkData.links){
+ for(const [map,key] of [[dictionaryLinksByTerm,link.termId],[dictionaryLinksByTopic,link.topicId]]){
+  if(!map.has(key))map.set(key,[]);
+  map.get(key).push(link);
+ }
+}
+function dictionaryTermCanonicalHTML(id){
+ const links=dictionaryLinksByTerm.get(id)||[];
+ if(!links.length)return "";
+ return `<div class="tl-dict-canonical"><b>Ответы в базе знаний</b><ul>${links.map(l=>{
+  const lesson=topicLessons.get(l.topicId),target=lesson?.groups.flatMap(g=>g.questions).find(q=>q.id===l.questionId);
+  return `<li>${target?topicQuestionLink(l.topicId,l.questionId,target.question):topicLessonLink(l.topicId)}${!lesson?` <small class="mut"> · Пока только карта темы</small>`:""}</li>`;
+ }).join("")}</ul></div>`;
+}
+function dictionaryTopicTermsHTML(topic){
+ const ids=[...new Set((dictionaryLinksByTopic.get(topic)||[]).map(l=>l.termId))];
+ if(!ids.length)return "";
+ return `<p class="tl-dict-backref"><b>Термины словаря:</b> ${ids.map(id=>`<a href="#dict" data-go-tab="dict" data-go-id="${id}">${esc(dictionaryTermIndex.get(id)[0])}</a>`).join(" · ")}</p>`;
+}
+for(const id of dictionaryLinksByTerm.keys())el(id)?.insertAdjacentHTML("beforeend",dictionaryTermCanonicalHTML(id));
