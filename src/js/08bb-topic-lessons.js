@@ -100,7 +100,7 @@ for(const link of dictionaryLinkData.links){
 function dictionaryTermCanonicalHTML(id){
  const links=dictionaryLinksByTerm.get(id)||[];
  if(!links.length)return "";
- return `<div class="tl-dict-canonical"><b>Ответы в базе знаний</b><ul>${links.map(l=>{
+ return `<div class="tl-dict-canonical"><b>Связанные темы и ответы</b><ul>${links.map(l=>{
   const lesson=topicLessons.get(l.topicId),target=lesson?.groups.flatMap(g=>g.questions).find(q=>q.id===l.questionId);
   return `<li>${target?topicQuestionLink(l.topicId,l.questionId,target.question):topicLessonLink(l.topicId)}${!lesson?` <small class="mut"> · Пока только карта темы</small>`:""}</li>`;
  }).join("")}</ul></div>`;

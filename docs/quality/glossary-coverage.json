@@ -1,0 +1,1584 @@
+{
+ "version": 1,
+ "method": "A linked term covers a related concept, not every question in the topic. Related candidates require separate review and are not counted as coverage. Missing means no published glossary card/answer link, not absence of all educational content.",
+ "baseline": {
+  "links": 45,
+  "terms": 24,
+  "topics": 27
+ },
+ "topics": [
+  {
+   "topicId": "cpu",
+   "termIds": [],
+   "aliasQuestionIds": [
+    "isa",
+    "cores"
+   ],
+   "relatedCandidates": [],
+   "status": "alias-only"
+  },
+  {
+   "topicId": "memory",
+   "termIds": [
+    "d-base-5"
+   ],
+   "aliasQuestionIds": [
+    "ram",
+    "cpu-cache",
+    "virtual",
+    "pages"
+   ],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "persistent-storage",
+   "termIds": [
+    "d-db-20",
+    "d-db-28",
+    "d-db-5",
+    "d-ops-3"
+   ],
+   "aliasQuestionIds": [
+    "fsync",
+    "wal"
+   ],
+   "relatedCandidates": [
+    "d-db-25",
+    "d-db-4"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "process",
+   "termIds": [
+    "d-base-4",
+    "d-base-5"
+   ],
+   "aliasQuestionIds": [
+    "thread",
+    "program",
+    "syscall"
+   ],
+   "relatedCandidates": [
+    "d-ops-6",
+    "d-patterns-8"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "parallelism",
+   "termIds": [
+    "d-base-4"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-3",
+    "d-py-2",
+    "d-py-4",
+    "d-queue-11"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "async-io",
+   "termIds": [
+    "d-base-3",
+    "d-py-2",
+    "d-py-3",
+    "d-py-4"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "race",
+   "termIds": [
+    "d-db-14"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-4",
+    "d-db-12",
+    "d-queue-6"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "virtualization",
+   "termIds": [
+    "d-ops-0",
+    "d-ops-1",
+    "d-ops-2"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-ops-10",
+    "d-ops-3"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "gpu",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-llm-8"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "network",
+   "termIds": [
+    "d-net-2",
+    "d-net-4",
+    "d-net-7"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "dns",
+   "termIds": [
+    "d-net-1",
+    "d-net-3"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-0",
+    "d-net-2",
+    "d-queue-2"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "tcp-udp",
+   "termIds": [
+    "d-net-5"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-4",
+    "d-net-8"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "tls",
+   "termIds": [
+    "d-net-13",
+    "d-net-14",
+    "d-sec-15"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-15",
+    "d-sec-13",
+    "d-sec-2"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "http",
+   "termIds": [
+    "d-base-2",
+    "d-base-8",
+    "d-net-0",
+    "d-net-10",
+    "d-net-11",
+    "d-net-13",
+    "d-net-16",
+    "d-net-17",
+    "d-net-18",
+    "d-net-24",
+    "d-net-25",
+    "d-net-28",
+    "d-net-8",
+    "d-net-9",
+    "d-patterns-10"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-0",
+    "d-net-15",
+    "d-net-2",
+    "d-net-20",
+    "d-net-21",
+    "d-net-23",
+    "d-queue-20",
+    "d-sec-19",
+    "d-sec-2"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "domain-model",
+   "termIds": [
+    "d-db-14"
+   ],
+   "aliasQuestionIds": [
+    "what",
+    "invariant",
+    "entity"
+   ],
+   "relatedCandidates": [
+    "d-db-1",
+    "d-db-16",
+    "d-db-22",
+    "d-patterns-1",
+    "d-patterns-13",
+    "d-patterns-2"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "state-machine",
+   "termIds": [
+    "d-queue-12",
+    "d-queue-14"
+   ],
+   "aliasQuestionIds": [
+    "what"
+   ],
+   "relatedCandidates": [
+    "d-agent-1",
+    "d-agent-12"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "schema",
+   "termIds": [
+    "d-db-0",
+    "d-db-1",
+    "d-db-16",
+    "d-db-21",
+    "d-db-22",
+    "d-db-30",
+    "d-db-31",
+    "d-db-8",
+    "d-migr-3"
+   ],
+   "aliasQuestionIds": [
+    "constraints"
+   ],
+   "relatedCandidates": [
+    "d-db-6",
+    "d-db-7",
+    "d-migr-2",
+    "d-net-12"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "sql",
+   "termIds": [
+    "d-db-0",
+    "d-db-19",
+    "d-db-21",
+    "d-db-29",
+    "d-db-32",
+    "d-db-6",
+    "d-db-7",
+    "d-db-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-2",
+    "d-db-24",
+    "d-rag-7",
+    "d-sec-18",
+    "d-sec-22"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "index",
+   "termIds": [
+    "d-db-2"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-19",
+    "d-db-29"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "transactions",
+   "termIds": [
+    "d-db-15",
+    "d-db-3",
+    "d-db-4",
+    "d-db-5",
+    "d-queue-15",
+    "d-queue-19"
+   ],
+   "aliasQuestionIds": [
+    "autocommit",
+    "savepoint"
+   ],
+   "relatedCandidates": [
+    "d-db-11",
+    "d-db-13",
+    "d-db-14",
+    "d-db-22",
+    "d-db-30",
+    "d-patterns-12",
+    "d-queue-12"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "isolation",
+   "termIds": [
+    "d-db-11",
+    "d-db-15",
+    "d-db-4"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "locking",
+   "termIds": [
+    "d-db-11",
+    "d-db-12",
+    "d-db-13"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-14",
+    "d-migr-3"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "idempotency",
+   "termIds": [
+    "d-net-10",
+    "d-queue-12"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-30",
+    "d-db-5",
+    "d-migr-3",
+    "d-net-26",
+    "d-queue-13",
+    "d-queue-15",
+    "d-queue-19"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "ledger",
+   "termIds": [
+    "d-queue-14",
+    "d-queue-16",
+    "d-sec-23"
+   ],
+   "aliasQuestionIds": [
+    "what",
+    "posting",
+    "debit-credit"
+   ],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "replication",
+   "termIds": [
+    "d-db-17",
+    "d-db-25"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-27"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "partitioning",
+   "termIds": [
+    "d-db-18",
+    "d-db-24"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-10"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "distributed-consistency",
+   "termIds": [
+    "d-db-26",
+    "d-db-27",
+    "d-migr-4",
+    "d-patterns-14"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-17",
+    "d-db-18",
+    "d-db-25",
+    "d-queue-4",
+    "d-queue-5"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "timeouts",
+   "termIds": [
+    "d-queue-15"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-5",
+    "d-net-19",
+    "d-net-25",
+    "d-queue-13"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "retry",
+   "termIds": [
+    "d-queue-13"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-10",
+    "d-queue-17"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "queue",
+   "termIds": [
+    "d-db-13",
+    "d-net-29",
+    "d-queue-10",
+    "d-queue-11",
+    "d-queue-17",
+    "d-queue-8",
+    "d-queue-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-3"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "delivery",
+   "termIds": [
+    "d-net-26",
+    "d-queue-17"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-migr-5",
+    "d-net-29",
+    "d-queue-12",
+    "d-queue-18",
+    "d-queue-8",
+    "d-queue-9"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "pubsub",
+   "termIds": [
+    "d-net-29",
+    "d-queue-10",
+    "d-queue-18"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "event-log",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-migr-5",
+    "d-queue-9"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "outbox",
+   "termIds": [
+    "d-queue-19"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-migr-4"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "saga",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "reconciliation",
+   "termIds": [
+    "d-migr-8",
+    "d-queue-16"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-migr-4",
+    "d-queue-15"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "latency-throughput",
+   "termIds": [
+    "d-base-12",
+    "d-base-13"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-14",
+    "d-llm-13",
+    "d-net-24",
+    "d-ops-9",
+    "d-queue-0",
+    "d-queue-4"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "capacity",
+   "termIds": [
+    "d-base-10",
+    "d-base-14",
+    "d-db-10",
+    "d-db-12",
+    "d-ops-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-12",
+    "d-base-9",
+    "d-db-18",
+    "d-db-23",
+    "d-queue-11",
+    "d-queue-20",
+    "d-queue-21",
+    "d-queue-8"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "backpressure",
+   "termIds": [
+    "d-queue-20",
+    "d-queue-21"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-8",
+    "d-db-10",
+    "d-net-21",
+    "d-queue-7"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "cache",
+   "termIds": [
+    "d-queue-0",
+    "d-queue-1",
+    "d-queue-2",
+    "d-queue-3",
+    "d-queue-4",
+    "d-queue-5",
+    "d-queue-6",
+    "d-queue-7"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-9",
+    "d-db-20",
+    "d-net-10",
+    "d-net-17",
+    "d-net-31"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "load-balancing",
+   "termIds": [
+    "d-base-10",
+    "d-base-11",
+    "d-net-15",
+    "d-ops-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-5",
+    "d-ops-10",
+    "d-ops-13"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "object-storage",
+   "termIds": [
+    "d-ops-11"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-30"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "file-integrity",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-30"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "cdn",
+   "termIds": [
+    "d-net-31"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "websocket",
+   "termIds": [
+    "d-net-27"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "media-codec",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "adaptive-streaming",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "webrtc",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "state-sync",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-27",
+    "d-patterns-14"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "crdt-ot",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "inverted-index",
+   "termIds": [
+    "d-rag-6",
+    "d-rag-7"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-rag-4",
+    "d-rag-5"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "ranking",
+   "termIds": [
+    "d-rag-12",
+    "d-rag-3",
+    "d-rag-4",
+    "d-rag-5",
+    "d-rag-8"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-llm-6",
+    "d-rag-7"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "index-freshness",
+   "termIds": [
+    "d-rag-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-rag-5"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "event-time",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "stream-processing",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "etl-cdc",
+   "termIds": [
+    "d-migr-5"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-30"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "olap",
+   "termIds": [
+    "d-db-23"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-21",
+    "d-db-32"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "time-series",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "geospatial",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "authn",
+   "termIds": [
+    "d-sec-0",
+    "d-sec-2",
+    "d-sec-6",
+    "d-sec-7",
+    "d-sec-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-14",
+    "d-sec-1",
+    "d-sec-11",
+    "d-sec-3",
+    "d-sec-4",
+    "d-sec-8"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "authz",
+   "termIds": [
+    "d-sec-0",
+    "d-sec-16",
+    "d-sec-17",
+    "d-sec-22",
+    "d-sec-8"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-8",
+    "d-db-31",
+    "d-llm-12",
+    "d-rag-10",
+    "d-sec-21"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "tokens",
+   "termIds": [
+    "d-sec-1",
+    "d-sec-3",
+    "d-sec-4",
+    "d-sec-5"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-5"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "oidc",
+   "termIds": [
+    "d-sec-8"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-sec-5"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "tenant-isolation",
+   "termIds": [
+    "d-sec-21",
+    "d-sec-22"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-queue-7",
+    "d-rag-10",
+    "d-sec-17"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "threat-model",
+   "termIds": [
+    "d-agent-3",
+    "d-sec-18"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-4",
+    "d-llm-2",
+    "d-net-7"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "encryption",
+   "termIds": [
+    "d-sec-12",
+    "d-sec-13"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "key-management",
+   "termIds": [
+    "d-sec-20",
+    "d-sec-7"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-14",
+    "d-py-10",
+    "d-sec-14",
+    "d-sec-15"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "data-minimization",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-7",
+    "d-llm-7",
+    "d-py-9",
+    "d-sec-23"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "audit",
+   "termIds": [
+    "d-sec-23"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-32",
+    "d-py-9",
+    "d-queue-16"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "fault-domains",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-10",
+    "d-agent-8",
+    "d-base-11"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "backup",
+   "termIds": [
+    "d-db-28"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-ops-3"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "slo",
+   "termIds": [
+    "d-base-15"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-13"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "observability",
+   "termIds": [
+    "d-agent-7",
+    "d-ops-12",
+    "d-ops-13",
+    "d-py-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-8"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "deployment",
+   "termIds": [
+    "d-base-6",
+    "d-base-9",
+    "d-migr-0",
+    "d-migr-1",
+    "d-migr-6",
+    "d-migr-7",
+    "d-ops-1",
+    "d-ops-10",
+    "d-ops-14",
+    "d-ops-2",
+    "d-ops-4",
+    "d-ops-5",
+    "d-ops-6",
+    "d-ops-7",
+    "d-ops-8",
+    "d-py-10",
+    "d-py-6",
+    "d-py-7"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-db-8",
+    "d-migr-2",
+    "d-migr-8",
+    "d-ops-0",
+    "d-ops-13",
+    "d-test-9"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "testing",
+   "termIds": [
+    "d-test-0",
+    "d-test-1",
+    "d-test-10",
+    "d-test-11",
+    "d-test-2",
+    "d-test-3",
+    "d-test-4",
+    "d-test-5",
+    "d-test-6",
+    "d-test-7",
+    "d-test-8",
+    "d-test-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-4",
+    "d-agent-5",
+    "d-migr-8",
+    "d-ops-14",
+    "d-ops-4",
+    "d-ops-5",
+    "d-patterns-0",
+    "d-patterns-3"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "ml-inference",
+   "termIds": [
+    "d-agent-10",
+    "d-agent-9",
+    "d-llm-0",
+    "d-llm-1",
+    "d-llm-11",
+    "d-llm-13",
+    "d-llm-14",
+    "d-llm-2",
+    "d-llm-3",
+    "d-llm-4",
+    "d-llm-7",
+    "d-llm-8"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-11",
+    "d-llm-10"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "batching",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-llm-14"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "embeddings",
+   "termIds": [
+    "d-llm-5",
+    "d-llm-6",
+    "d-rag-2"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-rag-0",
+    "d-rag-4",
+    "d-rag-9"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "rag",
+   "termIds": [
+    "d-rag-0",
+    "d-rag-1",
+    "d-rag-10",
+    "d-rag-11",
+    "d-rag-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-11",
+    "d-llm-1",
+    "d-llm-4",
+    "d-llm-9",
+    "d-rag-2",
+    "d-rag-3",
+    "d-rag-8"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "eval",
+   "termIds": [
+    "d-agent-5",
+    "d-agent-6",
+    "d-rag-12"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-llm-10",
+    "d-llm-4",
+    "d-rag-11",
+    "d-test-10"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "agents",
+   "termIds": [
+    "d-agent-0",
+    "d-agent-1",
+    "d-agent-11",
+    "d-agent-12",
+    "d-agent-2",
+    "d-agent-3",
+    "d-agent-4",
+    "d-agent-8",
+    "d-llm-12"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-llm-2"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "recommender",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "mqtt",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "data-representation",
+   "termIds": [
+    "d-net-12",
+    "d-sec-12"
+   ],
+   "aliasQuestionIds": [
+    "bit",
+    "byte",
+    "meaning",
+    "unicode"
+   ],
+   "relatedCandidates": [
+    "d-llm-0"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "numeric-representation",
+   "termIds": [],
+   "aliasQuestionIds": [
+    "float",
+    "decimal"
+   ],
+   "relatedCandidates": [
+    "d-llm-8",
+    "d-net-12"
+   ],
+   "status": "alias-only"
+  },
+  {
+   "topicId": "control-flow",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "types-state",
+   "termIds": [
+    "d-py-0",
+    "d-py-1"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "functions",
+   "termIds": [
+    "d-patterns-11",
+    "d-patterns-12",
+    "d-py-5"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-py-8",
+    "d-test-0"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "data-structures",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "complexity",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "hash-tables",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-sec-10"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "trees-graphs",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "runtime",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-py-6",
+    "d-py-7"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "io",
+   "termIds": [
+    "d-py-4"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-patterns-12",
+    "d-py-2",
+    "d-py-3"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "filesystem",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "network-layers",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-5",
+    "d-net-6",
+    "d-net-8"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "sockets",
+   "termIds": [
+    "d-net-4"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-0",
+    "d-net-7"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "serialization",
+   "termIds": [
+    "d-net-12",
+    "d-net-18",
+    "d-net-20",
+    "d-net-22",
+    "d-net-30",
+    "d-patterns-4"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-9",
+    "d-py-1"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "time-order",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "probability",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-13"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "estimation",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "requirements",
+   "termIds": [
+    "d-patterns-16"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-15",
+    "d-migr-7",
+    "d-test-2"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "boundaries",
+   "termIds": [
+    "d-base-1",
+    "d-base-6",
+    "d-base-7",
+    "d-migr-1",
+    "d-patterns-0",
+    "d-patterns-1",
+    "d-patterns-13",
+    "d-patterns-15",
+    "d-patterns-2",
+    "d-patterns-3",
+    "d-patterns-5",
+    "d-patterns-6",
+    "d-patterns-7",
+    "d-patterns-8",
+    "d-patterns-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-ops-6",
+    "d-patterns-11",
+    "d-patterns-14",
+    "d-patterns-16"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "contracts",
+   "termIds": [
+    "d-base-0",
+    "d-base-2",
+    "d-llm-11",
+    "d-net-12",
+    "d-net-16",
+    "d-net-17",
+    "d-net-18",
+    "d-net-19",
+    "d-net-20",
+    "d-net-21",
+    "d-net-22",
+    "d-net-23",
+    "d-patterns-4",
+    "d-py-1",
+    "d-py-8"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-agent-2",
+    "d-base-7",
+    "d-db-29",
+    "d-llm-12",
+    "d-net-11",
+    "d-patterns-1",
+    "d-patterns-10",
+    "d-patterns-13",
+    "d-patterns-15",
+    "d-patterns-6",
+    "d-patterns-7",
+    "d-py-0",
+    "d-test-1",
+    "d-test-6"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "api-evolution",
+   "termIds": [
+    "d-db-8",
+    "d-migr-2"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-2",
+    "d-migr-0",
+    "d-net-20",
+    "d-net-23",
+    "d-ops-14",
+    "d-patterns-4"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "version-control",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-ops-8",
+    "d-test-9"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "profiling",
+   "termIds": [
+    "d-base-14",
+    "d-db-19",
+    "d-db-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "failure-model",
+   "termIds": [
+    "d-queue-15"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-6",
+    "d-db-26",
+    "d-net-19"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "crypto-hashes",
+   "termIds": [
+    "d-sec-10",
+    "d-sec-11",
+    "d-sec-12",
+    "d-sec-14",
+    "d-sec-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-26",
+    "d-sec-13",
+    "d-sec-4"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "media-sampling",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "client-state",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-base-1"
+   ],
+   "status": "missing"
+  },
+  {
+   "topicId": "browser-render",
+   "termIds": [
+    "d-net-6"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "browser-security",
+   "termIds": [
+    "d-sec-1",
+    "d-sec-19",
+    "d-sec-3"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [
+    "d-net-6"
+   ],
+   "status": "linked"
+  },
+  {
+   "topicId": "realtime-loop",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "accessibility",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "ml-training",
+   "termIds": [
+    "d-llm-10",
+    "d-llm-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "experiments",
+   "termIds": [],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "missing"
+  },
+  {
+   "topicId": "money",
+   "termIds": [],
+   "aliasQuestionIds": [
+    "minor",
+    "round-boundary"
+   ],
+   "relatedCandidates": [],
+   "status": "alias-only"
+  }
+ ]
+}

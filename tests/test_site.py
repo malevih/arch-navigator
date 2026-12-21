@@ -624,3 +624,16 @@ def test_dictionary_canonical_links_and_return(page, url):
     assert page.locator("#bp-lesson .tl-route-topics a").count() == 3
     assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
     assert page.errors == []
+
+
+def test_expanded_dictionary_topic_link(page, url):
+    page.goto(f"{url}#dict")
+    item = page.locator("#d-net-3")
+    link = item.locator(".tl-dict-canonical a[data-go-id='kg-dns']")
+    assert link.is_visible()
+    assert item.locator(".tl-dict-canonical small").count() == 1
+    link.click()
+    assert page.url.endswith("#catalog/dns")
+    page.locator("#kg-detail .tl-dict-backref a[data-go-id='d-net-3']").click()
+    assert page.locator("#d-net-3").is_visible()
+    assert page.errors == []

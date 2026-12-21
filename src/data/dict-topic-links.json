@@ -204,6 +204,1006 @@
    "termId": "d-sec-23",
    "topicId": "ledger",
    "questionId": "audit"
+  },
+  {
+   "termId": "d-base-0",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-base-1",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-base-3",
+   "topicId": "async-io"
+  },
+  {
+   "termId": "d-base-4",
+   "topicId": "parallelism"
+  },
+  {
+   "termId": "d-base-6",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-base-6",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-base-7",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-base-8",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-base-9",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-base-10",
+   "topicId": "load-balancing"
+  },
+  {
+   "termId": "d-base-10",
+   "topicId": "capacity"
+  },
+  {
+   "termId": "d-base-11",
+   "topicId": "load-balancing"
+  },
+  {
+   "termId": "d-base-12",
+   "topicId": "latency-throughput"
+  },
+  {
+   "termId": "d-base-13",
+   "topicId": "latency-throughput"
+  },
+  {
+   "termId": "d-base-14",
+   "topicId": "capacity"
+  },
+  {
+   "termId": "d-base-14",
+   "topicId": "profiling"
+  },
+  {
+   "termId": "d-base-15",
+   "topicId": "slo"
+  },
+  {
+   "termId": "d-net-0",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-1",
+   "topicId": "dns"
+  },
+  {
+   "termId": "d-net-2",
+   "topicId": "network"
+  },
+  {
+   "termId": "d-net-3",
+   "topicId": "dns"
+  },
+  {
+   "termId": "d-net-4",
+   "topicId": "network"
+  },
+  {
+   "termId": "d-net-4",
+   "topicId": "sockets"
+  },
+  {
+   "termId": "d-net-5",
+   "topicId": "tcp-udp"
+  },
+  {
+   "termId": "d-net-6",
+   "topicId": "browser-render"
+  },
+  {
+   "termId": "d-net-7",
+   "topicId": "network"
+  },
+  {
+   "termId": "d-net-8",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-9",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-10",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-10",
+   "topicId": "idempotency"
+  },
+  {
+   "termId": "d-net-11",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-12",
+   "topicId": "serialization"
+  },
+  {
+   "termId": "d-net-13",
+   "topicId": "tls"
+  },
+  {
+   "termId": "d-net-13",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-14",
+   "topicId": "tls"
+  },
+  {
+   "termId": "d-net-15",
+   "topicId": "load-balancing"
+  },
+  {
+   "termId": "d-net-16",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-16",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-17",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-17",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-18",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-18",
+   "topicId": "serialization"
+  },
+  {
+   "termId": "d-net-18",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-19",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-20",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-20",
+   "topicId": "serialization"
+  },
+  {
+   "termId": "d-net-21",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-22",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-22",
+   "topicId": "serialization"
+  },
+  {
+   "termId": "d-net-23",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-net-24",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-25",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-26",
+   "topicId": "delivery"
+  },
+  {
+   "termId": "d-net-27",
+   "topicId": "websocket"
+  },
+  {
+   "termId": "d-net-28",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-net-29",
+   "topicId": "queue"
+  },
+  {
+   "termId": "d-net-29",
+   "topicId": "pubsub"
+  },
+  {
+   "termId": "d-net-30",
+   "topicId": "serialization"
+  },
+  {
+   "termId": "d-net-31",
+   "topicId": "cdn"
+  },
+  {
+   "termId": "d-db-0",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-db-2",
+   "topicId": "index"
+  },
+  {
+   "termId": "d-db-4",
+   "topicId": "isolation"
+  },
+  {
+   "termId": "d-db-6",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-db-7",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-db-8",
+   "topicId": "schema"
+  },
+  {
+   "termId": "d-db-8",
+   "topicId": "api-evolution"
+  },
+  {
+   "termId": "d-db-9",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-db-9",
+   "topicId": "profiling"
+  },
+  {
+   "termId": "d-db-10",
+   "topicId": "capacity"
+  },
+  {
+   "termId": "d-db-13",
+   "topicId": "locking"
+  },
+  {
+   "termId": "d-db-13",
+   "topicId": "queue"
+  },
+  {
+   "termId": "d-db-16",
+   "topicId": "schema"
+  },
+  {
+   "termId": "d-db-18",
+   "topicId": "partitioning"
+  },
+  {
+   "termId": "d-db-19",
+   "topicId": "profiling"
+  },
+  {
+   "termId": "d-db-19",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-db-20",
+   "topicId": "persistent-storage"
+  },
+  {
+   "termId": "d-db-21",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-db-21",
+   "topicId": "schema"
+  },
+  {
+   "termId": "d-db-22",
+   "topicId": "schema"
+  },
+  {
+   "termId": "d-db-23",
+   "topicId": "olap"
+  },
+  {
+   "termId": "d-db-24",
+   "topicId": "partitioning"
+  },
+  {
+   "termId": "d-db-25",
+   "topicId": "replication"
+  },
+  {
+   "termId": "d-db-26",
+   "topicId": "distributed-consistency"
+  },
+  {
+   "termId": "d-db-27",
+   "topicId": "distributed-consistency"
+  },
+  {
+   "termId": "d-db-29",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-db-30",
+   "topicId": "schema"
+  },
+  {
+   "termId": "d-db-31",
+   "topicId": "schema"
+  },
+  {
+   "termId": "d-db-32",
+   "topicId": "sql"
+  },
+  {
+   "termId": "d-queue-0",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-1",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-2",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-3",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-4",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-5",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-6",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-7",
+   "topicId": "cache"
+  },
+  {
+   "termId": "d-queue-8",
+   "topicId": "queue"
+  },
+  {
+   "termId": "d-queue-9",
+   "topicId": "queue"
+  },
+  {
+   "termId": "d-queue-10",
+   "topicId": "queue"
+  },
+  {
+   "termId": "d-queue-10",
+   "topicId": "pubsub"
+  },
+  {
+   "termId": "d-queue-11",
+   "topicId": "queue"
+  },
+  {
+   "termId": "d-queue-15",
+   "topicId": "timeouts"
+  },
+  {
+   "termId": "d-queue-17",
+   "topicId": "delivery"
+  },
+  {
+   "termId": "d-queue-17",
+   "topicId": "queue"
+  },
+  {
+   "termId": "d-queue-18",
+   "topicId": "pubsub"
+  },
+  {
+   "termId": "d-queue-20",
+   "topicId": "backpressure"
+  },
+  {
+   "termId": "d-queue-21",
+   "topicId": "backpressure"
+  },
+  {
+   "termId": "d-patterns-0",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-1",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-2",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-3",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-4",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-patterns-4",
+   "topicId": "serialization"
+  },
+  {
+   "termId": "d-patterns-5",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-6",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-7",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-8",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-9",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-10",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-patterns-11",
+   "topicId": "functions"
+  },
+  {
+   "termId": "d-patterns-12",
+   "topicId": "functions"
+  },
+  {
+   "termId": "d-patterns-13",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-14",
+   "topicId": "distributed-consistency"
+  },
+  {
+   "termId": "d-patterns-15",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-patterns-16",
+   "topicId": "requirements"
+  },
+  {
+   "termId": "d-py-0",
+   "topicId": "types-state"
+  },
+  {
+   "termId": "d-py-1",
+   "topicId": "types-state"
+  },
+  {
+   "termId": "d-py-1",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-py-2",
+   "topicId": "async-io"
+  },
+  {
+   "termId": "d-py-3",
+   "topicId": "async-io"
+  },
+  {
+   "termId": "d-py-4",
+   "topicId": "async-io"
+  },
+  {
+   "termId": "d-py-4",
+   "topicId": "io"
+  },
+  {
+   "termId": "d-py-5",
+   "topicId": "functions"
+  },
+  {
+   "termId": "d-py-6",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-py-7",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-py-8",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-py-9",
+   "topicId": "observability"
+  },
+  {
+   "termId": "d-py-10",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-test-0",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-1",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-2",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-3",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-4",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-5",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-6",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-7",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-8",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-9",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-10",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-test-11",
+   "topicId": "testing"
+  },
+  {
+   "termId": "d-sec-1",
+   "topicId": "tokens"
+  },
+  {
+   "termId": "d-sec-1",
+   "topicId": "browser-security"
+  },
+  {
+   "termId": "d-sec-2",
+   "topicId": "authn"
+  },
+  {
+   "termId": "d-sec-3",
+   "topicId": "tokens"
+  },
+  {
+   "termId": "d-sec-3",
+   "topicId": "browser-security"
+  },
+  {
+   "termId": "d-sec-4",
+   "topicId": "tokens"
+  },
+  {
+   "termId": "d-sec-5",
+   "topicId": "tokens"
+  },
+  {
+   "termId": "d-sec-6",
+   "topicId": "authn"
+  },
+  {
+   "termId": "d-sec-7",
+   "topicId": "authn"
+  },
+  {
+   "termId": "d-sec-7",
+   "topicId": "key-management"
+  },
+  {
+   "termId": "d-sec-8",
+   "topicId": "oidc"
+  },
+  {
+   "termId": "d-sec-8",
+   "topicId": "authz"
+  },
+  {
+   "termId": "d-sec-9",
+   "topicId": "crypto-hashes"
+  },
+  {
+   "termId": "d-sec-9",
+   "topicId": "authn"
+  },
+  {
+   "termId": "d-sec-10",
+   "topicId": "crypto-hashes"
+  },
+  {
+   "termId": "d-sec-11",
+   "topicId": "crypto-hashes"
+  },
+  {
+   "termId": "d-sec-13",
+   "topicId": "encryption"
+  },
+  {
+   "termId": "d-sec-14",
+   "topicId": "crypto-hashes"
+  },
+  {
+   "termId": "d-sec-15",
+   "topicId": "tls"
+  },
+  {
+   "termId": "d-sec-16",
+   "topicId": "authz"
+  },
+  {
+   "termId": "d-sec-17",
+   "topicId": "authz"
+  },
+  {
+   "termId": "d-sec-18",
+   "topicId": "threat-model"
+  },
+  {
+   "termId": "d-sec-19",
+   "topicId": "browser-security"
+  },
+  {
+   "termId": "d-sec-20",
+   "topicId": "key-management"
+  },
+  {
+   "termId": "d-sec-21",
+   "topicId": "tenant-isolation"
+  },
+  {
+   "termId": "d-sec-22",
+   "topicId": "tenant-isolation"
+  },
+  {
+   "termId": "d-sec-22",
+   "topicId": "authz"
+  },
+  {
+   "termId": "d-ops-0",
+   "topicId": "virtualization"
+  },
+  {
+   "termId": "d-ops-1",
+   "topicId": "virtualization"
+  },
+  {
+   "termId": "d-ops-1",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-2",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-2",
+   "topicId": "virtualization"
+  },
+  {
+   "termId": "d-ops-3",
+   "topicId": "persistent-storage"
+  },
+  {
+   "termId": "d-ops-4",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-5",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-6",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-7",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-8",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-9",
+   "topicId": "load-balancing"
+  },
+  {
+   "termId": "d-ops-9",
+   "topicId": "capacity"
+  },
+  {
+   "termId": "d-ops-10",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-ops-11",
+   "topicId": "object-storage"
+  },
+  {
+   "termId": "d-ops-12",
+   "topicId": "observability"
+  },
+  {
+   "termId": "d-ops-13",
+   "topicId": "observability"
+  },
+  {
+   "termId": "d-ops-14",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-llm-0",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-1",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-2",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-3",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-4",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-5",
+   "topicId": "embeddings"
+  },
+  {
+   "termId": "d-llm-6",
+   "topicId": "embeddings"
+  },
+  {
+   "termId": "d-llm-7",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-8",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-9",
+   "topicId": "ml-training"
+  },
+  {
+   "termId": "d-llm-10",
+   "topicId": "ml-training"
+  },
+  {
+   "termId": "d-llm-11",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-llm-11",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-12",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-llm-13",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-llm-14",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-rag-0",
+   "topicId": "rag"
+  },
+  {
+   "termId": "d-rag-1",
+   "topicId": "rag"
+  },
+  {
+   "termId": "d-rag-2",
+   "topicId": "embeddings"
+  },
+  {
+   "termId": "d-rag-3",
+   "topicId": "ranking"
+  },
+  {
+   "termId": "d-rag-4",
+   "topicId": "ranking"
+  },
+  {
+   "termId": "d-rag-5",
+   "topicId": "ranking"
+  },
+  {
+   "termId": "d-rag-6",
+   "topicId": "inverted-index"
+  },
+  {
+   "termId": "d-rag-7",
+   "topicId": "inverted-index"
+  },
+  {
+   "termId": "d-rag-8",
+   "topicId": "ranking"
+  },
+  {
+   "termId": "d-rag-9",
+   "topicId": "rag"
+  },
+  {
+   "termId": "d-rag-9",
+   "topicId": "index-freshness"
+  },
+  {
+   "termId": "d-rag-10",
+   "topicId": "rag"
+  },
+  {
+   "termId": "d-rag-11",
+   "topicId": "rag"
+  },
+  {
+   "termId": "d-rag-12",
+   "topicId": "ranking"
+  },
+  {
+   "termId": "d-rag-12",
+   "topicId": "eval"
+  },
+  {
+   "termId": "d-agent-0",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-agent-1",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-agent-2",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-agent-3",
+   "topicId": "threat-model"
+  },
+  {
+   "termId": "d-agent-3",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-agent-4",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-agent-5",
+   "topicId": "eval"
+  },
+  {
+   "termId": "d-agent-6",
+   "topicId": "eval"
+  },
+  {
+   "termId": "d-agent-7",
+   "topicId": "observability"
+  },
+  {
+   "termId": "d-agent-8",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-agent-9",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-agent-10",
+   "topicId": "ml-inference"
+  },
+  {
+   "termId": "d-agent-11",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-agent-12",
+   "topicId": "agents"
+  },
+  {
+   "termId": "d-migr-0",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-migr-1",
+   "topicId": "boundaries"
+  },
+  {
+   "termId": "d-migr-1",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-migr-2",
+   "topicId": "api-evolution"
+  },
+  {
+   "termId": "d-migr-3",
+   "topicId": "schema"
+  },
+  {
+   "termId": "d-migr-4",
+   "topicId": "distributed-consistency"
+  },
+  {
+   "termId": "d-migr-5",
+   "topicId": "etl-cdc"
+  },
+  {
+   "termId": "d-migr-6",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-migr-7",
+   "topicId": "deployment"
+  },
+  {
+   "termId": "d-migr-8",
+   "topicId": "reconciliation"
   }
  ]
 }
