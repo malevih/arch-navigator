@@ -64,6 +64,7 @@ function render(){
  if(category==="knowledge")renderKnowledge(true);else{renderCards();el("bc-domain").value=domain}
 }
 function open(cat){
+ if(tabOf()==="catalog")history.replaceState(null,"","#catalog");
  if(cat==="knowledge"){openKnowledge("all");return}category=cat;domain="";query="";el("bc-search").value="";
 render();
 }
@@ -105,6 +106,7 @@ function renderKnowledgeDetail(){
  const rows=ls=>`<ul class="kg-rel-list">${ls.map(l=>`<li><button type="button" data-kg-project="${l.project}">${E(byId.get(l.project).title)}</button><p>${E(l.reason)}</p></li>`).join("")}</ul>`;
  pane.innerHTML=`<span class="lbl">${E(byDomain.get(t.domain).name)} · ${E(levelNames[t.level])}</span><h3>${E(t.title)}</h3>
  <p class="kg-description">${E(t.summary)}</p>
+ ${renderTopicLesson(t)}
  <div class="kg-outcome"><b>Что нужно уметь после темы</b><p>${E(t.outcome)}</p></div>
  ${M.incoming.get(t.id).length?`<details class="kg-part" open><summary>Обязательные темы · ${M.incoming.get(t.id).length}</summary>${relatedRows(M.incoming.get(t.id),"prereq",t.id)}</details>`:`<p class="kg-root">Можно начать с этой темы.</p>`}
  ${M.outgoing.get(t.id).length?`<details class="kg-part"><summary>Какие темы опираются на неё · ${M.outgoing.get(t.id).length}</summary>${relatedRows(M.outgoing.get(t.id),"next",t.id)}</details>`:""}
@@ -113,7 +115,7 @@ function renderKnowledgeDetail(){
  ${other.length?`<details class="kg-part"><summary>Применение в других проектах · ${other.length}</summary>${rows(other)}</details>`:""}
  ${pilot.length?`<details class="kg-part" open><summary>Разбор на банковском переводе</summary><ul class="kg-rel-list">${pilot.map(l=>`<li><a href="#learning/bank/${l.id}" data-go-tab="learning" data-go-id="bp-${l.id}">${E(l.title)}</a><p>${E(l.topics.find(x=>x.id===t.id).reason)}</p></li>`).join("")}</ul></details>`:""}
  ${t.references.length?`<p class="kg-ref"><b>Связанные материалы справочника:</b> ${refLinks(t)}</p>`:""}
- <details class="kg-part kg-resources"><summary>Материалы для изучения · ${t.sourceIds.length}</summary>${sourceRows(t)}</details>`;
+ <details class="kg-part kg-resources"><summary>Общие источники и справка · ${t.sourceIds.length}</summary>${sourceRows(t)}</details>`;
 }
 function renderKnowledgeList(){
  const {direct,all,items}=kgVisible();
@@ -138,11 +140,13 @@ function renderKnowledge(init){
  renderKnowledgeList();
 }
 function openKnowledge(scope="all",topic="",level=""){
+ if(!topic&&tabOf()==="catalog")history.replaceState(null,"","#catalog");
  category="knowledge";kgScope=scope==="selected"||byId.has(scope)?scope:"all";kgDomain="";kgLevel=level;kgQuery="";kgDirect=false;kgActive=M.topics.has(topic)?topic:"";render();
  if(topic)el("kg-detail")?.scrollIntoView({block:"start"});
 }
 function focusTopic(id){
  if(!M.topics.has(id))return;
+ history.replaceState(null,"","#catalog/"+id);
  if(!kgVisible().items.some(t=>t.id===id)){
   if(!M.scope(kgIds()).all.has(id))kgScope="all";
   kgDomain="";kgLevel="";kgQuery="";kgDirect=false;
@@ -187,7 +191,7 @@ root.addEventListener("click",e=>{
 el("bc-search").addEventListener("input",e=>{query=e.target.value;renderCards()});
 el("bc-domain").addEventListener("change",e=>{domain=e.target.value;renderCoverage();renderCards()});
 catalogOpen=id=>{
- if(String(id).startsWith("kg-")){openKnowledge("all",String(id).slice(3));return}
+ if(String(id).startsWith("kg-")){const [topic,q]=String(id).slice(3).split("--");if(!M.topics.has(topic))return;history.replaceState(null,"","#catalog/"+topic+(q?"/"+q:""));openKnowledge("all",topic);if(q)focusTopicQuestion(topic,q);return}
  openProject(String(id).replace(/^bc-/,""));
 };
 for(const p of products){
@@ -196,4 +200,6 @@ for(const p of products){
 }
 for(const t of M.order){const x=t.title+" "+t.summary+" "+byDomain.get(t.domain).name;IX.push({t:"catalog",id:"kg-"+t.id,n:t.title,x,lx:x.toLowerCase()})}
 render();
+catalogRouteSync=()=>{const match=location.hash.match(/^#catalog\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);if(!match||!M.topics.has(match[1]))return false;catalogOpen("kg-"+match[1]+(match[2]?"--"+match[2]:""));return true};
+if(tabOf()==="catalog")catalogRouteSync();
 }

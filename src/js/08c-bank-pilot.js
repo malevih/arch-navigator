@@ -79,9 +79,11 @@ function render(){
  root.innerHTML=`<section class="bp-overview"><h3>${E(P.title)}</h3><p>${E(P.scenario)}</p><p class="mut">Ответы и самооценки остаются в браузере. Не вводи реальные банковские данные. Экспорт можно отправить на ревью.</p><a href="#catalog" data-go-tab="catalog" data-go-id="bc-bank">Проект и граф знаний</a></section>
  <div id="bp-summary">${summaryHTML()}</div><div class="bp-layout"><nav id="bp-map" class="bp-map" aria-label="Последовательность банковского маршрута">${mapHTML()}</nav>
  <article class="bp-lesson" id="bp-lesson" tabindex="-1"><span class="lbl">${E(stages[l.stage])} · ${idx+1}/${lessons.length}</span><h3>${E(l.title)}</h3>
+ <section class="tl-route-topics"><h4>Сначала изучи основы этого шага</h4><ul>${l.topics.map(t=>`<li>${topicLessonLink(t.id)} <small>${topicLessons.has(t.id)?"Разбор с ответами":"Карта темы; разбор не готов"}</small></li>`).join("")}</ul></section>
  <div class="bp-model"><p><b>Что это</b> — ${E(l.what)}</p><p><b>Зачем</b> — ${E(l.why)}</p></div>
  <h4>Как работает</h4><ol class="bp-mechanism">${l.mechanism.map(m=>`<li>${E(m)}</li>`).join("")}</ol>
  <div class="bp-example"><h4>Разобранный пример</h4><p>${E(l.example)}</p></div>
+ ${l.id==="money"?moneyLabHTML():""}
  <p class="bp-boundary"><b>Граница применимости</b> — ${E(l.boundary)}</p>
  ${linksHTML(l)}
  <h4>Проверь понимание</h4><div class="bp-questions">${l.questions.map((_,i)=>questionHTML(l,i)).join("")}</div>
