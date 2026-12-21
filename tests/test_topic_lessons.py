@@ -65,6 +65,8 @@ def test_money_contract_exact_integer_conversion_and_errors():
 
 def test_lesson_worked_examples():
     assert len("AЯ€🙂".encode("utf-8")) == 10
+    assert len("Aλ€🙂".encode("utf-8")) == 10
+    assert len(("Я" * 100).encode("utf-8")) == len(("λ" * 100).encode("utf-8")) == 200
     assert "€".encode("utf-8").hex() == "e282ac"
     assert int.from_bytes(bytes.fromhex("0102"), "big") == 258
     assert int.from_bytes(bytes.fromhex("0102"), "little") == 513
