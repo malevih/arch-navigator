@@ -77,10 +77,10 @@ def test_lesson_worked_examples():
     assert fee.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) == Decimal("0.27")
     assert fee.quantize(Decimal("0.01"), rounding=ROUND_HALF_EVEN) == Decimal("0.26")
 
-def test_first_two_bank_steps_have_authored_prerequisites():
+def test_first_three_bank_steps_have_authored_prerequisites():
     pilot = json.loads((ROOT / "src/data/bank-pilot.json").read_text())["lessons"]
     ids = {l["topicId"] for l in LESSONS}
-    for step in pilot[:2]:
+    for step in pilot[:3]:
         assert {t["id"] for t in step["topics"]} <= ids
 
 
@@ -108,3 +108,53 @@ def test_runtime_lab_transitions_and_failure_boundaries():
     assert result[4][3] == result[4][4] == result[4][5]  # committed T1 cannot be prepared/committed again
     assert result[4][-1]["db"] == "posted" and result[4][-1]["b"] == "posted"
     assert result[5][-1] == result[5][0]
+
+
+def test_ledger_lab_conservation_and_terminal_states():
+    js = (ROOT / "src/js/08bd-ledger-lab.js").read_text()
+    reducer = js[:js.index("const ledgerLabStates")]
+    script = reducer + r"""
+const assert=require("node:assert/strict");
+const empty=ledgerLabInitial();
+const step=(s,a,i)=>ledgerLabTransition(s,a,i);
+for(const invalid of ["0","-1","1.5","01","1e3","1000000001","", "1\n",3000]) {
+  const x=step(empty,"create",invalid);
+  assert.equal(x.event,"invalid");assert.equal(x.t1,null);
+}
+assert.equal(step(empty,"post"),empty);
+for (const amount of [1,3000,10000,10001,1000000000]) {
+  const s=step(empty,"create",String(amount));
+  assert.equal(s.t1.status,"pending");
+  assert.deepEqual(s.postings,[]);
+  assert.equal(ledgerLabBalance(s,"A"),10000);
+  const p=step(s,"post");
+  if(amount>10000){
+    assert.equal(p.t1.status,"rejected");
+    assert.deepEqual(p.postings,[]);
+    assert.equal(step(p,"reverse"),p);
+    continue;
+  }
+  assert.equal(p.t1.status,"posted");
+  assert.equal(p.postings.length,2);
+  assert.equal(ledgerLabBalance(p,"A"),10000-amount);
+  assert.equal(ledgerLabBalance(p,"B"),2000+amount);
+  assert.equal(step(p,"post"),p);
+  assert.equal(step(p,"reject"),p);
+  const r=step(p,"reverse");
+  assert.equal(r.t2.reverses,"T1");
+  assert.equal(r.t1.status,"posted");
+  assert.equal(r.postings.length,4);
+  assert.deepEqual(r.postings.slice(0,2),p.postings);
+  assert.equal(step(r,"reverse"),r);
+  assert.equal(ledgerLabBalance(r,"A"),10000);
+  assert.equal(ledgerLabBalance(r,"B"),2000);
+  for(const id of ["T1","T2"])
+    assert.equal(r.postings.filter(x=>x.transfer===id).reduce((sum,x)=>sum+x.delta,0),0);
+  assert.deepEqual(step(r,"reset"),empty);
+}
+const rejected=step(step(empty,"create","1"),"reject");
+assert.equal(rejected.t1.status,"rejected");
+assert.deepEqual(rejected.postings,[]);
+assert.equal(step(rejected,"post"),rejected);
+"""
+    subprocess.check_call(["node", "-e", script])

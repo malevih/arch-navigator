@@ -561,3 +561,44 @@ def test_runtime_lab_two_instances_and_restart(page, url):
     assert page.url.endswith("#learning/bank/runtime")
     page.locator("#bp-lesson [data-runtime-lab]").wait_for(state="visible")
     assert page.errors == []
+
+
+def test_ledger_lab_post_reject_and_reverse(page, url):
+    page.goto(f"{url}#learning/bank/ledger")
+    lab = page.locator("#bp-lesson [data-ledger-lab]")
+    assert lab.is_visible()
+    def action(name):
+        return lab.locator(f'[data-ledger-action="{name}"]')
+    def status(name):
+        return lab.locator(f'[data-ledger-status="{name}"]').inner_text()
+    def balance(account):
+        return lab.locator(f'[data-ledger-balance="{account}"]').inner_text()
+    postings = lab.locator("[data-ledger-postings]")
+    amount = lab.locator("[name=ledger-amount]")
+    assert page.locator("#bp-lesson .tl-route-topics a").count() == 3
+    assert action("post").is_disabled()
+    action("create").click()
+    assert status("t1") == "pending" and postings.inner_text() == "—"
+    assert balance("A") == "10000" and balance("B") == "2000"
+    action("post").click()
+    assert status("t1") == "posted" and balance("A") == "7000" and balance("B") == "5000"
+    before = postings.inner_text()
+    assert action("post").is_disabled() and action("reject").is_disabled()
+    action("reverse").click()
+    assert status("t1") == status("t2") == "posted"
+    assert postings.inner_text().startswith(before) and len(postings.inner_text().splitlines()) == 4
+    assert balance("A") == "10000" and balance("B") == "2000"
+    assert lab.locator("[data-ledger-sums]").inner_text() == "T1: 0\nT2: 0"
+    assert action("reverse").is_disabled()
+    action("reset").click()
+    amount.fill("15000")
+    action("create").click()
+    action("post").click()
+    assert status("t1") == "rejected" and postings.inner_text() == "—"
+    assert balance("A") == "10000" and balance("B") == "2000"
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    page.goto(f"{url}#catalog/ledger/correction")
+    page.locator("#kg-detail .tl-practice-link a").click()
+    assert page.url.endswith("#learning/bank/ledger")
+    page.locator("#bp-lesson [data-ledger-lab]").wait_for(state="visible")
+    assert page.errors == []
