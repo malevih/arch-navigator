@@ -382,3 +382,84 @@ def test_all_project_topic_scopes(page, url):
         assert set(page.locator("#kg-list > button").evaluate_all("(els)=>els.map(e=>e.dataset.kgTopic)")) == direct, pid
         page.locator("#kg-direct").uncheck()
     assert page.errors == []
+
+
+def test_bank_pilot_self_review_deep_link_storage_and_export(page, url):
+    import json
+    page.goto(f"{url}#learning/bank/money")
+    assert page.locator("#bp-root").is_visible()
+    assert page.locator("#lp-root").is_hidden()
+    assert page.locator("[data-bp-score]").inner_text() == "0/30"
+    prompt = page.locator("#bp-q-money-0")
+    assert prompt.locator("[data-bp-reveal]").is_disabled()
+    assert prompt.locator(".bp-answer").count() == 0
+    prompt.locator("textarea").fill("First explanation")
+    prompt.locator("[data-bp-reveal]").click()
+    assert prompt.locator(".bp-answer").is_visible()
+    prompt.locator('[data-rating="partial"]').click()
+    assert page.locator("[data-bp-score]").inner_text() == "1/30"
+    page.locator("#bp-feedback-type").select_option("shallow")
+    page.locator("#bp-feedback-note").fill("Explain precision more")
+    page.reload()
+    assert page.locator("[data-bp-score]").inner_text() == "1/30"
+    assert page.locator("#bp-feedback-note").input_value() == "Explain precision more"
+    assert prompt.locator("textarea").input_value() == "First explanation"
+    prompt.locator("textarea").fill("Edited explanation")
+    assert prompt.locator(".bp-answer").count() == 0
+    assert page.locator("[data-bp-score]").inner_text() == "0/30"
+    prompt.locator("[data-bp-reveal]").click()
+    prompt.locator('[data-rating="clear"]').click()
+    with page.expect_download() as info:
+        page.locator("#bp-summary [data-bp-export]").click()
+    export = json.loads(Path(info.value.path()).read_text())
+    first = export["lessons"][0]
+    assert first["questions"][0]["first"] == "First explanation"
+    assert first["questions"][0]["draft"] == "Edited explanation"
+    assert first["questions"][0]["rating"] == "clear"
+    assert first["feedback"]["kind"] == "shallow"
+    page.locator('[data-pilot="audio"]').click()
+    assert page.locator("#lp-root").is_visible()
+    assert page.locator("[data-lp-score]").inner_text() == "0/22"
+    page.locator('[data-pilot="bank"]').click()
+    assert page.locator("[data-bp-score]").inner_text() == "1/30"
+    assert page.errors == []
+
+
+def test_bank_pilot_graph_roundtrip_and_responsive_lessons(page, url):
+    import json
+    pilot = json.loads((ROOT / "src/data/bank-pilot.json").read_text())
+    page.goto(f"{url}#catalog")
+    page.locator("#bc-bank [data-go-id='bp-start']").click()
+    assert page.locator("#bp-root").is_visible()
+    for lesson in pilot["lessons"]:
+        page.locator("#bp-map [data-bp-open='" + lesson["id"] + "']").click()
+        assert page.locator("#bp-lesson .bp-question").count() == 3
+        assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+        page.locator(".bp-links").evaluate("(e) => e.open = true")
+        links = page.locator(".bp-links a[data-go-tab='catalog']")
+        assert links.count() == len(lesson["topics"])
+        topic = lesson["topics"][0]["id"]
+        links.first.click()
+        assert page.locator("#tab-catalog").is_visible()
+        assert page.locator("#kg-" + topic).get_attribute("aria-current") == "true"
+        page.locator("#kg-detail [data-go-id='bp-" + lesson["id"] + "']").click()
+        assert page.locator("#bp-map [data-bp-open='" + lesson["id"] + "']").get_attribute("aria-current") == "step"
+        assert page.url.endswith("#learning/bank/" + lesson["id"])
+    assert page.errors == []
+
+
+def test_bank_pilot_rejects_invalid_storage_and_escapes_answers(page, url):
+    page.goto(f"{url}#learning/bank")
+    page.evaluate("""localStorage.setItem('archnav-bank-pilot-v1', JSON.stringify({
+        version:1, selected:'no-such-topic', answers:{'money-0': {
+          draft:'</textarea><img src=x onerror=alert(1)>', first:'', revealed:true, rating:'clear'
+        }, 'fake-0': {draft:'fake', first:'fake', revealed:true, rating:'clear'}},
+        feedback:{money:{kind:'fake',note:'</textarea><img src=x>'}}
+    }))""")
+    page.reload()
+    assert page.locator("#bp-q-money-0 textarea").input_value().startswith("</textarea>")
+    assert page.locator("#bp-root img").count() == 0
+    assert page.locator("#bp-q-money-0 .bp-answer").count() == 0
+    assert page.locator("[data-bp-score]").inner_text() == "0/30"
+    assert page.locator("#bp-feedback-type").input_value() == ""
+    assert page.errors == []

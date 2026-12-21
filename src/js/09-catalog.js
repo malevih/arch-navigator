@@ -55,6 +55,7 @@ function renderCards(){
  <div class="bc-tags" aria-label="Области знаний">${productDomains.get(p.id).map(id=>`<button type="button" data-bc-domain="${id}" aria-pressed="${domain===id}">${E(byDomain.get(id).name)}</button>`).join("")}</div>
  <button type="button" class="bc-topic-open" data-kg-scope="${p.id}">Темы проекта · ${M.scope([p.id]).all.size}</button>
  ${p.id==="inference"?`<p class="bc-ref"><a href="#learning">Открыть существующий пилот по транскрипции</a></p>`:""}
+ ${p.id==="bank"?`<p class="bc-ref"><a href="#learning/bank" data-go-tab="learning" data-go-id="bp-start">Пройти учебный банковский перевод</a></p>`:""}
  </article>`).join("");
 }
 function render(){
@@ -100,6 +101,7 @@ function sourceRows(t){
 function renderKnowledgeDetail(){
  const t=M.topics.get(kgActive), pane=el("kg-detail");if(!t){pane.innerHTML=`<p class="mut">Выбери тему для просмотра связей.</p>`;return}
  const ids=new Set(kgIds()), uses=M.byTopic.get(t.id), current=uses.filter(l=>ids.has(l.project)), other=uses.filter(l=>!ids.has(l.project));
+ const pilot=bankPilot.lessons.filter(l=>l.topics.some(x=>x.id===t.id));
  const rows=ls=>`<ul class="kg-rel-list">${ls.map(l=>`<li><button type="button" data-kg-project="${l.project}">${E(byId.get(l.project).title)}</button><p>${E(l.reason)}</p></li>`).join("")}</ul>`;
  pane.innerHTML=`<span class="lbl">${E(byDomain.get(t.domain).name)} · ${E(levelNames[t.level])}</span><h3>${E(t.title)}</h3>
  <p class="kg-description">${E(t.summary)}</p>
@@ -109,6 +111,7 @@ function renderKnowledgeDetail(){
  ${M.semantic.get(t.id).length?`<details class="kg-part"><summary>Полезные связи и компромиссы · ${M.semantic.get(t.id).length}</summary>${relatedRows(M.semantic.get(t.id),"semantic",t.id)}</details>`:""}
  <details class="kg-part" open><summary>Прямое применение в проектах · ${current.length}</summary>${current.length?rows(current):`<p class="mut">В этом наборе тема нужна как предварительное знание.</p>`}</details>
  ${other.length?`<details class="kg-part"><summary>Применение в других проектах · ${other.length}</summary>${rows(other)}</details>`:""}
+ ${pilot.length?`<details class="kg-part" open><summary>Разбор на банковском переводе</summary><ul class="kg-rel-list">${pilot.map(l=>`<li><a href="#learning/bank/${l.id}" data-go-tab="learning" data-go-id="bp-${l.id}">${E(l.title)}</a><p>${E(l.topics.find(x=>x.id===t.id).reason)}</p></li>`).join("")}</ul></details>`:""}
  ${t.references.length?`<p class="kg-ref"><b>Связанные материалы справочника:</b> ${refLinks(t)}</p>`:""}
  <details class="kg-part kg-resources"><summary>Материалы для изучения · ${t.sourceIds.length}</summary>${sourceRows(t)}</details>`;
 }
