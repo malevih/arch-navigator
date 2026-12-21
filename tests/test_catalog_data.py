@@ -14,7 +14,7 @@ def test_catalog_integrity():
         assert all(re.fullmatch(r"[a-z][a-z0-9-]*", x) for x in result)
         return result
     gids, dids, pids = map(ids, (groups, domains, projects))
-    assert len(gids) == 6 and len(pids) == 32 and len(dids) == 16
+    assert len(gids) == 6 and len(pids) == 32 and len(dids) == 20
     for p in projects:
         assert p["group"] in gids
         assert "domains" not in p, "knowledge graph is the source of truth"
