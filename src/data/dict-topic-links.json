@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "links": [
+  {
+   "termId": "d-base-2",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-base-2",
+   "topicId": "http"
+  },
+  {
+   "termId": "d-base-4",
+   "topicId": "process",
+   "questionId": "program"
+  },
+  {
+   "termId": "d-base-4",
+   "topicId": "process",
+   "questionId": "thread"
+  },
+  {
+   "termId": "d-base-5",
+   "topicId": "process",
+   "questionId": "stateless"
+  },
+  {
+   "termId": "d-base-5",
+   "topicId": "memory",
+   "questionId": "local-state"
+  },
+  {
+   "termId": "d-net-12",
+   "topicId": "data-representation",
+   "questionId": "serialize"
+  },
+  {
+   "termId": "d-net-12",
+   "topicId": "contracts"
+  },
+  {
+   "termId": "d-db-0",
+   "topicId": "schema",
+   "questionId": "rows"
+  },
+  {
+   "termId": "d-db-1",
+   "topicId": "schema",
+   "questionId": "keys"
+  },
+  {
+   "termId": "d-db-3",
+   "topicId": "transactions",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-db-3",
+   "topicId": "transactions",
+   "questionId": "boundary"
+  },
+  {
+   "termId": "d-db-4",
+   "topicId": "transactions",
+   "questionId": "acid"
+  },
+  {
+   "termId": "d-db-5",
+   "topicId": "transactions",
+   "questionId": "boundary"
+  },
+  {
+   "termId": "d-db-5",
+   "topicId": "persistent-storage",
+   "questionId": "commit"
+  },
+  {
+   "termId": "d-db-11",
+   "topicId": "locking"
+  },
+  {
+   "termId": "d-db-11",
+   "topicId": "isolation"
+  },
+  {
+   "termId": "d-db-12",
+   "topicId": "locking"
+  },
+  {
+   "termId": "d-db-12",
+   "topicId": "capacity"
+  },
+  {
+   "termId": "d-db-14",
+   "topicId": "race"
+  },
+  {
+   "termId": "d-db-14",
+   "topicId": "domain-model",
+   "questionId": "guards"
+  },
+  {
+   "termId": "d-db-15",
+   "topicId": "isolation"
+  },
+  {
+   "termId": "d-db-15",
+   "topicId": "transactions",
+   "questionId": "visibility"
+  },
+  {
+   "termId": "d-db-17",
+   "topicId": "replication"
+  },
+  {
+   "termId": "d-db-28",
+   "topicId": "backup"
+  },
+  {
+   "termId": "d-db-28",
+   "topicId": "persistent-storage",
+   "questionId": "backup"
+  },
+  {
+   "termId": "d-db-28",
+   "topicId": "persistent-storage",
+   "questionId": "wal"
+  },
+  {
+   "termId": "d-queue-12",
+   "topicId": "idempotency"
+  },
+  {
+   "termId": "d-queue-12",
+   "topicId": "state-machine",
+   "questionId": "duplicate"
+  },
+  {
+   "termId": "d-queue-13",
+   "topicId": "retry"
+  },
+  {
+   "termId": "d-queue-14",
+   "topicId": "ledger",
+   "questionId": "available"
+  },
+  {
+   "termId": "d-queue-14",
+   "topicId": "state-machine",
+   "questionId": "terminal"
+  },
+  {
+   "termId": "d-queue-15",
+   "topicId": "failure-model"
+  },
+  {
+   "termId": "d-queue-15",
+   "topicId": "transactions",
+   "questionId": "unknown"
+  },
+  {
+   "termId": "d-queue-16",
+   "topicId": "reconciliation"
+  },
+  {
+   "termId": "d-queue-16",
+   "topicId": "ledger",
+   "questionId": "reconcile"
+  },
+  {
+   "termId": "d-queue-19",
+   "topicId": "outbox"
+  },
+  {
+   "termId": "d-queue-19",
+   "topicId": "transactions",
+   "questionId": "external"
+  },
+  {
+   "termId": "d-sec-0",
+   "topicId": "authn"
+  },
+  {
+   "termId": "d-sec-0",
+   "topicId": "authz"
+  },
+  {
+   "termId": "d-sec-12",
+   "topicId": "crypto-hashes"
+  },
+  {
+   "termId": "d-sec-12",
+   "topicId": "encryption"
+  },
+  {
+   "termId": "d-sec-12",
+   "topicId": "data-representation",
+   "questionId": "meaning"
+  },
+  {
+   "termId": "d-sec-23",
+   "topicId": "audit"
+  },
+  {
+   "termId": "d-sec-23",
+   "topicId": "ledger",
+   "questionId": "audit"
+  }
+ ]
+}

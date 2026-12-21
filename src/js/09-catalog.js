@@ -106,6 +106,7 @@ function renderKnowledgeDetail(){
  const rows=ls=>`<ul class="kg-rel-list">${ls.map(l=>`<li><button type="button" data-kg-project="${l.project}">${E(byId.get(l.project).title)}</button><p>${E(l.reason)}</p></li>`).join("")}</ul>`;
  pane.innerHTML=`<span class="lbl">${E(byDomain.get(t.domain).name)} · ${E(levelNames[t.level])}</span><h3>${E(t.title)}</h3>
  <p class="kg-description">${E(t.summary)}</p>
+ ${dictionaryTopicTermsHTML(t.id)}
  ${renderTopicLesson(t)}
  <div class="kg-outcome"><b>Что нужно уметь после темы</b><p>${E(t.outcome)}</p></div>
  ${M.incoming.get(t.id).length?`<details class="kg-part" open><summary>Обязательные темы · ${M.incoming.get(t.id).length}</summary>${relatedRows(M.incoming.get(t.id),"prereq",t.id)}</details>`:`<p class="kg-root">Можно начать с этой темы.</p>`}

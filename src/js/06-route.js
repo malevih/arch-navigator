@@ -25,7 +25,7 @@ const IX=[];
 D.forEach(d=>IX.push({t:"arch",id:"s-"+d.id,n:"Шаг: "+d.n,x:[d.n,d.q,I[d.id],...d.o.map(o=>[o.n,W[o.id],o.when,...o.pro,...o.con].join(" ")),...(IQ[d.id]||[]).flat()].join(" ")}));
 PT.forEach(p=>IX.push({t:"patterns",id:"z-"+p.id,n:p.n,x:[p.n,p.sit,...p.tips,...p.o.map(o=>[o.n,o.ux,o.how,o.when,o.cost].join(" ")),...(IQ[p.id]||[]).flat()].join(" ")}));
 ["project","fixes","cases","tests","interview","tools","bugs","llmops","gof","ai"].forEach(t=>el("tab-"+t).querySelectorAll("section[id]").forEach(sx=>{const h=sx.querySelector("h3");if(h)IX.push({t,id:sx.id,n:h.textContent.replace("Изучено",""),x:sx.textContent})}));
-DT.forEach(t=>{IX.push({t:"dict",id:"g-"+t.id,n:"Словарь: "+t.n,x:"словарь термины "+t.n+" "+t.lead});t.terms.forEach((x,i)=>IX.push({t:"dict",id:`d-${t.id}-${i}`,n:`${x[0]} (${x[1]})`,x:"словарь термин "+x.slice(0,4).join(" ")}))});
+DT.forEach(t=>{IX.push({t:"dict",id:"g-"+t.id,n:"Словарь: "+t.n,x:"словарь термины "+t.n+" "+t.lead});t.terms.forEach((x,i)=>IX.push({t:"dict",id:x[6],n:`${x[0]} (${x[1]})`,x:"словарь термин "+x.slice(0,4).join(" ")}))});
 IX.push({t:"route",id:"w-1",n:"Маршрут по неделям",x:"маршрут план учёбы недели с чего начать "+RT.map(w=>w.n+" "+w.d).join(" ")});
 IX.push({t:"drill",id:"dr-main",n:"Тренажёр собеседования",x:"тренажёр мок собеседование mock interview таймер чек-лист system design защита проекта "+[...DRQ,...DRSH].map(q=>q.q).join(" ")});
 IX.push({t:"cards",id:"cd-main",n:"Карточки для повторения",x:"карточки повторение интервальное повторение запомнить флеш-карточки"});
