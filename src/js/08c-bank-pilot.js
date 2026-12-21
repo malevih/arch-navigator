@@ -83,7 +83,7 @@ function render(){
  <div class="bp-model"><p><b>Что это</b> — ${E(l.what)}</p><p><b>Зачем</b> — ${E(l.why)}</p><p><b>Что нужно уметь после шага</b> — ${E(l.outcome)}</p></div>
  <h4>Как работает</h4><ol class="bp-mechanism">${l.mechanism.map(m=>`<li>${E(m)}</li>`).join("")}</ol>
  <div class="bp-example"><h4>Разобранный пример</h4><p>${E(l.example)}</p></div>
- ${l.id==="money"?moneyLabHTML():l.id==="runtime"?runtimeLabHTML():""}
+ ${l.id==="money"?moneyLabHTML():l.id==="runtime"?runtimeLabHTML():l.id==="ledger"?ledgerLabHTML():""}
  <p class="bp-boundary"><b>Граница применимости</b> — ${E(l.boundary)}</p>
  ${linksHTML(l)}
  <h4>Проверь понимание</h4><div class="bp-questions">${l.questions.map((_,i)=>questionHTML(l,i)).join("")}</div>
