@@ -76,3 +76,35 @@ def test_lesson_worked_examples():
     assert fee == Decimal("0.265")
     assert fee.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) == Decimal("0.27")
     assert fee.quantize(Decimal("0.01"), rounding=ROUND_HALF_EVEN) == Decimal("0.26")
+
+def test_first_two_bank_steps_have_authored_prerequisites():
+    pilot = json.loads((ROOT / "src/data/bank-pilot.json").read_text())["lessons"]
+    ids = {l["topicId"] for l in LESSONS}
+    for step in pilot[:2]:
+        assert {t["id"] for t in step["topics"]} <= ids
+
+
+def test_runtime_lab_transitions_and_failure_boundaries():
+    js = (ROOT / "src/js/08bc-runtime-lab.js").read_text()
+    # Exercise the production transition function, independently of the DOM.
+    reducer = js[:js.index("const runtimeLabStates")]
+    sequences = [
+        ["commit"],  # cannot commit without preparation
+        ["prepare", "query-b", "restart-a", "query-b"],
+        ["prepare", "commit", "restart-a", "query-b"],
+        ["prepare", "query-b", "commit", "query-b"],
+        ["prepare", "commit", "restart-a", "prepare", "commit", "query-b"],
+        ["prepare", "commit", "reset"],
+    ]
+    script = reducer + "\nconsole.log(JSON.stringify(" + json.dumps(sequences) + ".map(actions=>actions.reduce((states,action)=>[...states,runtimeLabTransition(states.at(-1),action)],[runtimeLabInitial()]))))"
+    result = json.loads(subprocess.check_output(["node", "-e", script], text=True))
+    assert result[0][-1] == {"a": None, "b": None, "db": None, "event": "ready"}
+    assert result[1][1]["a"] == "prepared" and result[1][1]["db"] is None
+    assert result[1][-1] == {"a": None, "b": "not_found", "db": None, "event": "missing"}
+    assert result[2][-1] == {"a": None, "b": "posted", "db": "posted", "event": "found"}
+    assert result[3][2]["b"] == "not_found" and result[3][2]["db"] is None
+    assert result[3][3]["b"] == "not_found" and result[3][3]["db"] == "posted"
+    assert result[3][-1]["b"] == "posted"
+    assert result[4][3] == result[4][4] == result[4][5]  # committed T1 cannot be prepared/committed again
+    assert result[4][-1]["db"] == "posted" and result[4][-1]["b"] == "posted"
+    assert result[5][-1] == result[5][0]

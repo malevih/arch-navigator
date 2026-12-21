@@ -477,6 +477,7 @@ def test_question_first_lessons_and_direct_links(page, url):
         tid = lesson["topicId"]
         page.goto(f"{url}#catalog/{tid}")
         qs = [q for g in lesson["groups"] for q in g["questions"]]
+        page.locator(f"#tl-{tid}--{qs[0]['id']}").wait_for(state="visible")
         assert page.locator("#kg-detail .tl-question").count() == len(qs)
         assert page.locator("#kg-detail .tl-question[open]").count() == 2
         assert page.locator("#kg-detail .tl-question .tl-answer p").first.is_visible()
@@ -521,4 +522,42 @@ def test_money_lab_request_response(page, url):
             assert json.loads(f.locator("[data-money-request]").inner_text()) == {"amount": amount, "currency": currency}
             assert json.loads(f.locator("[data-money-response]").inner_text()) == expected
         assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.errors == []
+
+
+def test_runtime_lab_two_instances_and_restart(page, url):
+    page.goto(f"{url}#learning/bank/runtime")
+    lab = page.locator("#bp-lesson [data-runtime-lab]")
+    assert lab.is_visible()
+    def action(name):
+        return lab.locator(f'[data-runtime-action="{name}"]')
+    def value(key):
+        return lab.locator(f'[data-runtime-state="{key}"]').inner_text()
+    assert page.locator("#bp-lesson .tl-route-topics a").count() == 4
+    assert action("commit").is_disabled()
+    action("prepare").click()
+    assert value("a") == "prepared" and value("b") == "—" and value("db") == "—"
+    action("query-b").click()
+    assert value("b") == "not_found"
+    action("restart-a").click()
+    assert value("a") == "—" and value("db") == "—"
+    assert action("commit").is_disabled()
+    action("query-b").click()
+    assert value("b") == "not_found"
+    action("reset").click()
+    assert all(value(k) == "—" for k in ["a", "b", "db"])
+    action("prepare").click()
+    action("commit").click()
+    assert value("db") == "posted" and value("b") == "—"
+    action("restart-a").click()
+    assert value("a") == "—" and value("db") == "posted"
+    assert action("prepare").is_disabled() and action("commit").is_disabled()
+    action("query-b").click()
+    assert value("b") == "posted"
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.errors == []
+    page.goto(f"{url}#catalog/process/instances")
+    page.locator("#kg-detail .tl-practice-link a").click()
+    assert page.url.endswith("#learning/bank/runtime")
+    page.locator("#bp-lesson [data-runtime-lab]").wait_for(state="visible")
     assert page.errors == []

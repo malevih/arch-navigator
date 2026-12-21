@@ -30,7 +30,7 @@ def test_learning_sequence_and_question_contract():
         assert len({r["id"] for r in l["requires"]}) == len(l["requires"])
         assert len(l["questions"]) == 3
         assert all(q["prompt"].strip() and q["answer"].strip() and q["prompt"] != q["answer"] for q in l["questions"])
-        assert all(l[k].strip() for k in ("what", "why", "example", "boundary"))
+        assert all(l[k].strip() for k in ("what", "why", "example", "boundary", "outcome"))
         assert 2 <= len(l["mechanism"]) <= 4
         seen.add(l["id"])
     reachable = {P["lessons"][-1]["id"]}
