@@ -5,7 +5,13 @@ DT.forEach(t=>t.terms.forEach((x,i)=>{const id=x[6];DTM[id]={id,t,x,e:(DEL[t.id]
 DREL.forEach(r=>{const a=r[0],b=r[1];(RELS[a]=RELS[a]||[]).push([b,r]);(RELS[b]=RELS[b]||[]).push([a,r])});
 const relOf=(a,b)=>(RELS[a]||[]).find(([o])=>o===b);
 let sel=[];
-const exHTML=x=>x[5]?`<pre class="code"><code>${esc0(x[4])}</code></pre>`:`<p class="dex">${esc0(x[4])}</p>`;
+const practice=/*@json dict-practice*/null;
+const exHTML=x=>{
+  const example=x[5]?`<pre class="code"><code>${esc0(x[4])}</code></pre>`:`<p class="dex">${esc0(x[4])}</p>`;
+  const task=practice.tasks[x[6]];
+  if(!task)return example;
+  return example+`<details class="deli dpractice"><summary>${esc0(practice.label)}</summary><p>${esc0(task.question)}</p><details class="deli"><summary>${esc0(practice.reveal)}</summary><p>${esc0(task.solution)}</p></details></details>`;
+};
 const cmpBtn=id=>`<button class="dcmpb" data-dcmp="${id}" aria-pressed="${sel.includes(id)}">${sel.includes(id)?"В сравнении":"Сравнить"}</button>`;
 el("dict-chips").innerHTML=DT.map(t=>`<button class="opt" data-go-tab="dict" data-go-id="g-${t.id}">${t.n} <span class="mut">${t.terms.length}</span></button>`).join("");
 el("dict-list").innerHTML=DT.map(t=>{const ls=t.go.map(goL).filter(Boolean);return `<section class="step dtopic" id="g-${t.id}"><h3>${t.n}</h3><p class="why">${t.lead}</p><div class="dgrid">${t.terms.map((x,i)=>{const id=x[6],n=(RELS[id]||[]).length;return `<article class="dterm" id="${id}"><h4><button class="dttl" data-dopen="${id}">${esc0(x[0])}</button><span class="den">${esc0(x[1])}</span></h4><p><span class="k lbl">Что это. </span>${esc0(x[2])}</p><p><span class="k lbl">Зачем. </span>${esc0(x[3])}</p><span class="k lbl">Как выглядит</span>${exHTML(x)}${DTM[id].e?`<details class="deli"><summary>Объясни просто</summary><p>${esc0(DTM[id].e)}</p></details>`:""}<div class="dact"><button data-dopen="${id}">${n?`Связи: ${n}`:"Подробнее"}</button>${cmpBtn(id)}</div></article>`}).join("")}</div>${ls.length?`<p class="xl dnext"><span class="k lbl">Дальше читай тему полностью: </span>${ls.join(" · ")}</p>`:""}</section>`}).join("");
