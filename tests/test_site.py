@@ -637,3 +637,20 @@ def test_expanded_dictionary_topic_link(page, url):
     page.locator("#kg-detail .tl-dict-backref a[data-go-id='d-net-3']").click()
     assert page.locator("#d-net-3").is_visible()
     assert page.errors == []
+
+
+def test_dictionary_transport_and_migration(page, url):
+    page.goto(f"{url}#dict")
+    for term, tokens, targets in [
+        ("d-net-8", ["HTTP/3", "QUIC", "UDP", "TCP"], ["d-net-5"]),
+        ("d-db-8", ["full_name", "name"], ["d-migr-2", "d-migr-3"]),
+    ]:
+        card = page.locator(f"#{term}")
+        card.wait_for(state="visible")
+        assert all(token in card.inner_text() for token in tokens)
+        for target in targets:
+            card.locator(".dttl").click()
+            page.locator(f"#dlg-body .dlink[data-dopen='{target}']").click()
+            assert page.locator(f"#dlg-body .dlink[data-dopen='{term}']").is_visible()
+            page.keyboard.press("Escape")
+    assert page.errors == []
