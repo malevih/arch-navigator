@@ -654,3 +654,24 @@ def test_dictionary_transport_and_migration(page, url):
             assert page.locator(f"#dlg-body .dlink[data-dopen='{term}']").is_visible()
             page.keyboard.press("Escape")
     assert page.errors == []
+
+
+def test_dictionary_practice_reveals_solution_separately(page, url):
+    page.goto(f"{url}#dict")
+    for term, clue, answer in [
+        ("d-base-13", "125", "3000 / 20 = 150"),
+        ("d-agent-10", "answer", "text"),
+    ]:
+        for selector in [f"#{term}", "#dlg-body"]:
+            if selector == "#dlg-body":
+                page.locator(f"#{term} .dttl").click()
+            task = page.locator(f"{selector} .dpractice")
+            task.locator(":scope > summary").click()
+            assert clue in task.locator(":scope > p").inner_text()
+            solution = task.locator("details p")
+            assert not solution.is_visible()
+            task.locator("details summary").click()
+            assert solution.is_visible() and answer in solution.inner_text()
+            if selector == "#dlg-body":
+                page.keyboard.press("Escape")
+    assert page.errors == []
