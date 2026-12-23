@@ -1,0 +1,2823 @@
+[
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое «счёт A» и почему деньги считают в центах?",
+  "before": "none",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит английское «race condition» дословно — это то же, что гонка, или другое?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое «проводки»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Почему после списания 5000 из 10000 Y пишет 5000, а не вычитает из уже записанных 3000?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «начальная сумма плюс все проводки», если проводки списывают деньги: они отрицательные?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «сохранённая операция»: где и когда она сохраняется?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое API и зачем нужно несколько копий сервера?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое «запрос»?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое ID, кто и когда его присваивает переводу?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое процесс и поток, и чем они отличаются?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое «база» и почему процесс ждёт от неё ответа?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое Node.js и асинхронный Python и что значит «асинхронный»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое транзакция?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое изоляция и что значит «другое свойство»: свойство чего и какие есть ещё?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое PostgreSQL и что значит «обычный уровень»: уровень чего?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит запись balance = balance − 5000 и чем одна команда отличается от чтения и записи по отдельности?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Как второй перевод узнаёт, что первый сейчас в критической секции, и кто заставляет его ждать?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое UPDATE и почему оно называется «условным»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое строка и почему блокируют именно её?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое версия счёта и как по ней видно, что его меняли?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое SERIALIZABLE?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Как база понимает, что пересечение «опасное»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что происходит с переводом, когда его транзакцию отменили: он пропадает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Чем приложение отличается от API и от базы?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Почему все списания проходят только через базу?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое lock в коде и чем он отличается от блокировки строки?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое «ночные программы» и как они меняют счёт?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое таблица и как в ней лежит строка счёта?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «rejected»: это статус перевода, и кто его ставит?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое конфликт в базе и чем он отличается от гонки?",
+  "before": "none",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «взять счёт в базе»?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое очередь с правилом сортировки и по чему она сортирует?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое обработчик?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Как защита по ID помогает, если обработчик упал и начал заново?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое барьер в коде: кто и как заставляет операции ждать друг друга?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое «соединение с базой» и почему нужна настоящая база, а не имитация?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Почему с защитой второй перевод ждёт уже на чтении, если блокировку ставят не во всех способах?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «дать барьеру срок» и что происходит, когда срок вышел?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значат статусы posted и rejected?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Почему проводок должно быть две, если прошёл только один перевод?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит тест «упал» и что значит «зелёный»?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Как посчитать начальную сумму в работающей системе, где счёт живёт давно?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое логи ошибок?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Как остановить новые списания с одного счёта и как «закрыть гонку»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «восстановить остаток по проводкам», если остаток править нельзя?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое кеш и где он стоит «рядом»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Зачем нужна реплика, если она отстаёт?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое модуль и как остальным запрещают писать в таблицу?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое CHECK (balance >= 0) и что происходит, когда условие не выполняется?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Почему нельзя держать транзакцию открытой несколько минут?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое резерв и чем «доступные деньги» отличаются от остатка?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что такое SELECT?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «изменена ровно одна строка» и почему это показывает, что код применили только один раз?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "race",
+  "question": "Что значит «два отдельных соединения» и почему это заменяет две копии сервера?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое транзакция?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что значит «списание сделано, но ещё не сохранено» — разве изменение не записывается сразу?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое ACID и что значат остальные буквы?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Как перевод может пройти по уже потраченному остатку, если каждая транзакция выполнена целиком — в чём тут гонка и что такое «гонка»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Зачем программе самой повторять отменённую транзакцию — почему база не делает этого сама?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что считается «командой» и чем она отличается от всей транзакции?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что за «стандарт», на который здесь ссылаются?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему читающий мог бы вообще ждать того, кто меняет остаток?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое BEGIN?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «команда с данными» и какие команды ими не являются?",
+  "before": "none",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое commit и чем он отличается от «сохранить»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что значит «откатился» и почему это происходит?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «проводка»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что делает SELECT FOR UPDATE и чем он отличается от обычного SELECT?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что происходит, если первая транзакция не сохранилась, а откатилась?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое UPDATE с условием WHERE и что значит «изменит 0 строк» — это ошибка или нет и как программа об этом узнает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «потерянное обновление»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что значит «запишет своё старое число» — откуда у Y старое число, если он ждал и база заново читает строку?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое блокировка и как её поставить?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему команда balance = balance − 5000 не теряет обновление, а запись числа теряет?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «конфликт записи»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Если на каждом счёте 5000, почему с одного счёта можно снять 7000?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Как понять, что чужая запись «изменила бы прочитанное» и что порядок «друг за другом» стал невозможен?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Какую из двух транзакций база отменит?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Если дополнительных ожиданий нет, то в какой момент и как происходит отмена?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему на READ COMMITTED при обычных переводах этой ошибки нет, и бывает ли она там в необычных случаях?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Где задаётся настройка default_transaction_isolation и на кого она действует?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему библиотека может не передать уровень, и что такое библиотека в этом случае?",
+  "before": "none",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему здесь остаток не хранят числом, а считают из проводок, и что такое добавить проводку (новую строку)?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Как блокировка строки счёта мешает добавить новые проводки, если это другие строки?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что значит «блокировка и сумма в одном запросе» — как выглядит такой запрос?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему после ожидания строка счёта берётся новая, а проводки читаются по старому снимку?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Как X может добавить проводки, только заблокировав строку счёта и не изменив её, и чем «заблокировал» отличается от «изменил»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «условный UPDATE»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое savepoint?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое ID перевода и зачем его оставлять прежним при повторе?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Зачем ограничивать число повторов и делать случайную паузу, и что делать, если все попытки кончились неудачей?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему база не учитывает транзакции на READ COMMITTED при поиске конфликта?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «явная блокировка» и чем она отличается от неявной?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что значит «записывать намерение что-то отправить» и куда его записывать?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что делать, если программа упала после commit, но до выполнения действия?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что значит «обновление потеряется молча» в MySQL, и что такое InnoDB?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему деньги посчитаны дважды, если A прочитан до перевода, а B после — в какую сторону шёл перевод?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что значит READ ONLY?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему из-за хранения старых версий растут индексы и замедляются запросы, и что такое индекс?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое реплика?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Как настройка idle_in_transaction_session_timeout определяет, что транзакция забыта, и что она с ней делает?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «соединение» и как открыть два?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Как может тест на более слабом уровне гарантированно сломать правило, если всё зависит от того, совпадут ли транзакции по времени?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Что такое «строка смены» и зачем блокировать общую строку, если врачи меняют свои?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему второй пересчитает врачей и увидит одного только на READ COMMITTED, а на других уровнях нет?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "isolation",
+  "question": "Почему отчёт читает счета частями, и можно ли обойтись одним запросом?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «транзакция» и что значит, что она «закончит»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «копии сервера» и зачем их несколько?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как при записи проверить, что счёт не изменился, если он читался без блокировки?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значат слова SELECT, FROM, WHERE в этой команде — что именно она просит у базы?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое commit и что он делает?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «уровень READ COMMITTED», какие ещё есть уровни и что изменилось бы на другом?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит «свежий остаток» и чем он отличается от того, что программа могла прочитать раньше?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «проводки» и чем они отличаются от изменения остатка?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое PostgreSQL и верно ли всё это для других баз?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое ROLLBACK?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит «откатит транзакцию» — что происходит с уже сделанными изменениями?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Какие ограничения времени нужны и что именно они ограничивают?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит «решение в коде между чтением и записью»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Зачем переводу уникальный ID и что значит «вернуть его исход»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как заблокировать «по порядку номеров» и зачем порядок?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит «записать rejected» и куда это записывается?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит «записать posted» и чем «изменить остатки» отличается от «добавить проводки»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Почему внутри транзакции не должно быть обращений к другим системам?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как прочитать счёт «в той же транзакции» и почему не в другой?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Почему при записи готового числа зачисление пропадает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое код 40P01 и кто его получает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что происходит с отменённой транзакцией — перевод потерян или его надо повторить?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что делает ORDER BY id FOR UPDATE: правда ли строки блокируются в этом порядке?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое savepoint и чем откат до него отличается от отката всей транзакции?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как блокировка строки счёта защищает сумму проводок, если сами проводки не заблокированы?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Почему сумму нужно считать именно отдельной командой после блокировки, а не той же?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «уникальное ограничение» и как его задают?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «гонка за остаток»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как именно версия помогает, пока сотрудник несколько минут думает над карточкой клиента?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое CHECK и где он записывается?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «минус разрешён договором» и лимит: как должно выглядеть условие?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое BEGIN и почему без него каждая команда сохраняется сама?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит «то же самое соединение» и что будет, если проводки записать через другое?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «резерв» денег и как он защищает счёт без блокировки?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое NOWAIT и где в команде его писать?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое код 55P03?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит «повторить с тем же ID» и почему нельзя с новым?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Откуда берётся число 50 переводов в секунду?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как считать остаток счёта комиссий отдельно и когда это делать?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значит разделить счёт на 10 строк и как выбирать, в какую из них писать?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «внешний ключ»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «слабая блокировка» и чем она отличается от обычной?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Чем FOR NO KEY UPDATE отличается от FOR UPDATE и почему он не мешает ссылкам?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое SKIP LOCKED и где он пишется? Что значит «обработчики» и «таблица заданий»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое Redis и зачем блокировку держать там, а не в базе?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как процесс может «замереть» на 15 секунд и почему он не замечает, что срок истёк?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что делает слово xact в pg_advisory_xact_lock и когда такая блокировка снимается?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое «ошибка сериализации» 40001 и откуда она берётся?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как измерить долю конфликтов и какая доля считается заметной?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое pg_blocking_pids и pg_stat_activity и как ими пользоваться?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое log_lock_waits и где его включают?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что значат статусы posted и rejected у перевода?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Что такое SQLite и что значит, что он не блокирует отдельные строки?",
+  "before": "none",
+  "after": "partial"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как одной командой и проверить, что место свободно, и поставить отметку, чтобы двое не поставили её одновременно?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Кто решает, продлить или вернуть деньги, и можно ли продлить, если место уже занял другой?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Почему получателю зачислено 5000, если проверка отправителя не прошла?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 1,
+  "topic": "locking",
+  "question": "Как получить rejected, если две проводки уже записаны: что с ними делать?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Зачем база хранит деньги целым числом центов, а не в евро с дробной частью?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что такое API и почему приложение не может обращаться к базе напрямую, минуя эту программу на сервере?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Как запрос клиента попадает на одну из копий программы: кто выбирает, на какую?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что значит «ответа базы ждут» и почему из того, что база на другой машине, это важно для перевода?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Открывает ли каждый перевод своё соединение, или одна копия сервера пускает несколько переводов по одному каналу?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что происходит с уже сделанными командами, если программа упала между BEGIN и COMMIT, не выполнив ни COMMIT, ни ROLLBACK?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Зачем переводу две проводки, если можно просто изменить числа остатка у A и B?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему уникальный номер перевода создаёт приложение, а не сервер или база?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему другие видят старое число до COMMIT, даже если новое уже записано командой?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Откуда берётся разница между 10 мс и 2 секундами: из-за чего отрезок от чтения до сохранения может растянуться?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Кто проверяет инвариант: сама база после каждого COMMIT или это только наше название правила?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Списывает ли банковская комиссия деньги тем же путём, через API, или другой программой прямо в базе?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Как один поток может начать перевод Y, не закончив X: кто переключает его между ними?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Значит ли это, что на серверах с несколькими потоками или без асинхронности всё происходит иначе?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему на обычном уровне чтение не мешает другому читать, если это и приводит к двойной трате?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему при balance = balance − 5000 база берёт свежее число, даже если другая транзакция меняет строку прямо сейчас?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Как выглядит эта отметка «занято»: какой командой программа её просит и когда она снимается?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Как база «замечает», что итог невозможен при работе по очереди?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему для простого списания начинают именно с условного UPDATE, а не с блокировки или проверки версии?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что значит «банк запускает программы по расписанию» и почему они ходят в базу мимо того же кода, что и API?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что делать, когда через один счёт идёт очень много операций: в чём именно трудность?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему база отменяет транзакцию, когда оба меняли одно и то же, а не заставляет вторую подождать?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что значит «проверяем» для клиента: кто и когда доведёт такой перевод до конца, если повторы кончились?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "В каком порядке получают отметку несколько ждущих: кто первым попросил, тот первым и получит?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Как сделать, чтобы все операции одного счёта всегда попадали к одному и тому же обработчику, если обработчиков несколько?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему задание берётся снова после падения: где хранится отметка «сделано»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что такое имитация базы в памяти и почему она не воспроизводит ожидание и блокировки?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему первый, придя на барьер, не дождётся второго никогда без срока, и не сломает ли это сам тест?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему при проверке версии и SERIALIZABLE второй может дойти до барьера, а при блокировке нет?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Откуда берётся «последний проверенный остаток» и почему для старого счёта нельзя считать от самого начала?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему вторая проверка сойдётся, если остаток и проводки ушли в минус вместе, и что тогда ловит первая?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Чем статус blocked у счёта отличается от блокировки строки и где он записывается?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что значит «вернуть перевод отдельной операцией», если получатель уже потратил деньги?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что такое CHECK и почему он пропустит долг после оформления?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что такое Redis и зачем вообще держать копию остатка в кеше?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что такое учётная запись базы и право UPDATE: как запретить другим программам менять одну таблицу?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Где хранится резерв и что такое «доступно»: кто вычитает 7000 из остатка при следующей проверке?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Что будет с резервом, если внешний банк не ответит вообще?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему две такие команды UPDATE проходят по одной, хотя отметку «занято» никто явно не ставил?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "race",
+  "question": "Почему именно lock в памяти, а не что-то другое мог перестать работать после запуска ещё двух копий?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Где живёт черновое изменение до COMMIT и кто его может увидеть?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Какие «записанные в базе правила» имеются в виду и кто их записывает?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как база гарантирует, что сохранённое не пропадёт при сбое?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Чем «в каком-то порядке» отличается от порядка, в котором транзакции начались или пришли?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как база следит, кто что читал, и почему из-за этого приходится отменять транзакции?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что такое «команда» для снимка: если в одном SELECT есть вложенный SELECT, это один момент или два?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Зачем PostgreSQL принимает уровень READ UNCOMMITTED, если не работает на нём по-своему?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Когда старые версии строки удаляются и откуда база знает, какую версию показать какой транзакции?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему снимок делается не на BEGIN, а на первой команде, и на что это влияет на практике?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Какие ещё есть виды аномалий, кроме перечисленных дальше, и как по уровню узнать их полный список?",
+  "before": "none",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Зачем некоторым базам разрешать грязное чтение: какая от этого польза?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему PostgreSQL строже стандарта на уровне REPEATABLE READ и можно ли на это рассчитывать?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что значит «заново проверяет условие WHERE»: для всех строк или только для той, которую ждали?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему на REPEATABLE READ вторая запись получает ошибку, а не берёт новую версию строки, как на READ COMMITTED?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему программа считает 10000 − 5000 до ожидания и чем это отличается от вычитания внутри команды?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему изменение разных строк не считается конфликтом, если обе транзакции читали одни данные?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как база решает, какую из двух транзакций отменить, если SERIALIZABLE находит перекос записи?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как отличить лишнюю отмену от настоящего конфликта и нужно ли это программе?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как программа узнаёт, что транзакция прервана: где она получает код 40001?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему ошибка может прийти даже на COMMIT и что тогда с уже отправленными командами?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему оговорка «на основной базе»: где на READ COMMITTED можно получить 40001?",
+  "before": "full",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Где и как задаётся настройка для отдельной базы или учётной записи?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что за библиотека и как она может незаметно поменять уровень изоляции?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему отдельное число balance может разойтись с проводками?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как убедиться, что все программы соблюдают договорённость, если база сама этого не требует?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что означают delta, postings и account_id в этом запросе и зачем внутренний SELECT стоит в скобках?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему база берёт свежую версию только блокируемой строки, а весь запрос заново не выполняет?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Зачем X может только поставить отметку и не менять строку счёта, и видит ли это REPEATABLE READ как изменение?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что значит «правило охватывает много строк и трудно назвать, что блокировать»: пример такого правила?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что такое savepoint и зачем к нему откатываться, если после ошибки это всё равно не помогает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему пауза должна быть случайной, а не одинаковой?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как «оставить перевод незавершённым»: где он записан, если транзакция отменена, и кто его доделает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что будет, если программа отправила письмо, но упала до того, как отметила задание выполненным?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему уровень с названием SERIALIZABLE в Oracle допускает перекос записи, если название означает работу как по очереди?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему отчёт REPEATABLE READ READ ONLY на основной базе не может получить 40001?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что такое индекс и почему в нём остаются ссылки на старые версии строк?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему реплика прерывает долгий запрос и что значит «настроить» её?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Что происходит с программой после того, как база закрыла её соединение: узнает ли она, что транзакция откатилась?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Почему нужно блокировать строку смены, а не строку самого врача, и что если такой общей строки нет?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "isolation",
+  "question": "Как один перевод может попасть в отчёт наполовину, если он сохраняется целиком?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что происходит с другой транзакцией, которая пытается изменить занятую строку: ждёт или получает ошибку?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему отметку нужно ставить именно до чтения остатка, а не перед записью?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что такое номер версии счёта и откуда он берётся?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как прочитать id = 'A' и строковый FOR UPDATE: что именно занимается, если под условие подходит несколько строк?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему на более строгих уровнях Y получает ошибку, а не ждёт и читает 3000?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Если блокировку ставит сама база, чем условное UPDATE отличается от FOR UPDATE с последующим списанием?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Можно ли заставить базу саму увеличивать version, чтобы забывшая программа не сломала проверку?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему обычный SELECT не ждёт и откуда он берёт старое значение, пока строку меняют?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Зачем вообще нужны savepoint и почему откат к нему снимает только блокировки, взятые после него?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что такое «ограничение времени», которое снимет блокировку зависшей программы, и включено ли оно само?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "В чём разница между FOR UPDATE и FOR NO KEY UPDATE: что именно запрещает более строгая?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что значит «по порядку номеров» и зачем он здесь?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как тогда делать перевод, которому нужен ответ другой системы?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему причину отказа читают до COMMIT, а не после?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Нужна ли получателю отдельная блокировка, если прибавление идёт одной командой?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как PostgreSQL выбирает, какую из двух транзакций отменить?",
+  "before": "none",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как база может гарантировать, что блокирует строки именно в порядке ORDER BY?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему можно зачислить получателю раньше, чем проверено, хватает ли денег у отправителя?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему команда с подсчётом и блокировкой взяла бы старые данные, а отдельная после блокировки — нет?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что такое уникальное ограничение в описании таблицы и что значит пара client_id и currency?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что делать программе, получившей ошибку второй вставки, и прерывается ли из-за этого вся транзакция?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему при долгом редактировании человеком нельзя просто держать блокировку эти пять минут?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как может получиться устаревшее положительное число 5000 вместо 3000, которое CHECK пропустит?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что такое овердрафт-лимит credit_limit в той же строке и почему там стоит знак минус?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему без BEGIN каждая команда сразу сохраняется: это настройка базы или библиотеки?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Откуда берётся предел соединений с базой и почему из-за него встают чужие счета?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Где записывается резерв и как следующий перевод узнаёт, что эти 7000 недоступны?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему при ограничении 2 секунды общее ожидание двух счетов может быть почти 4 секунды?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Откуда берутся 20 мс и почему 1000 / 20 даёт предел числа переводов по одному счёту?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему вставки проводок друг друга не ждут, а изменения остатка ждут?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как выбирается одна из 10 строк и как тогда проверить общий остаток или не уйти в минус?",
+  "before": "full",
+  "after": "partial"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что такое слабая блокировка строки и зачем база ставит её сама при вставке проводки?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как два перевода могут заблокировать друг друга при верном порядке счетов, по шагам?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему пропуск занятой строки безопасен для заданий, но задание не потеряется, если обработчик упадёт?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как процесс может «замереть» на 15 секунд и зачем блокировке в Redis вообще нужен срок?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Как блокировка по числу помогает, когда строки ещё нет, и кто договаривается, какое число что означает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Почему из 20 одновременных попыток проходит только одна за раз?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Зачем считать именно эти две цифры и что именно в процентах сравнивается с 5 %?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что такое pid и что возвращает pg_blocking_pids, чтобы понять, кто кого держит?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 2,
+  "topic": "locking",
+  "question": "Что означают buyer, until и sold, и почему условие пускает занятое место, когда срок истёк?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит «дробные числа в программах округляются неточно» и как целые центы от этого спасают?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Как два перевода могут «одновременно» увидеть один остаток, если база одна и хранит одно число: разве она не отвечает им по очереди?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое API и что такое сервер: это отдельные компьютеры или программы на одном компьютере?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Как несколько копий одной программы не мешают друг другу и кто решает, сколько копий запустить?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое «открытое соединение с базой» в копии сервера и зачем держать их заранее набором, а не открывать на каждый перевод?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему открытое соединение занимает память базы, даже если по нему ничего не происходит, и сколько соединений база вообще выдержит?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Если SELECT, INSERT и UPDATE — это команды, кто их пишет и отправляет: человек руками или программа API?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Как база узнаёт, что программа упала, чтобы самой откатить транзакцию?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Откуда приложение берёт номер перевода так, чтобы два разных телефона не придумали одинаковый?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое «свои проводки» на шаге записи: где они лежат и чем отличаются от записи самого остатка?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему окно заканчивается на COMMIT, а не в тот момент, когда записано новое число остатка?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое ограничение, записанное в таблице, и может ли оно выразить правило «остаток равен сумме проводок»?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит «среда для запуска JavaScript» и почему именно такие серверы переключаются между переводами, пока ждут?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит, что транзакции «влияют друг на друга», если у каждой свои команды и своё соединение?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему обычное чтение не мешает другим читать, а транзакция X не видит, что Y уже читает тот же остаток, чтобы списать его?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему команда balance = balance − 5000 берёт текущее число, даже если другая транзакция в этот же миг тоже его меняет?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое «отметка „занято“» физически и видят ли её те, кто только читает остаток без просьбы об отметке?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит FOR UPDATE, если это чтение, а не изменение, и почему отметку нельзя снять раньше конца транзакции?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Как база может «заметить», что итог невозможен при работе по очереди: что она для этого сравнивает?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое lock в коде и память процесса: почему переменную одной копии не может прочитать другая?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Где именно в общей базе лежит эта отметка, которую видят все: это колонка в таблице или что-то другое?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое взаимная блокировка, из-за которой база отменяет транзакцию?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Как обработчик берёт задание из очереди так, что после его падения задание остаётся и достаётся снова?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит «остаток от деления на 4» как способ выбора: почему не назначить каждому счёту обработчика просто по списку?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое Kafka и «ключ сообщения»?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему при добавлении пятого обработчика счета перераспределяются и что сломается, если не приостановить обработку?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое барьер на простом примере: кто кого ждёт и что происходит, когда пришли оба?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое «зелёный» тест и кто проверяет, что он «упал»: сама программа теста или человек?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Как проверка отличает уже учтённые проводки от неучтённых и где она хранит проверенный остаток?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему остаток и сумму надо читать одним запросом: что может произойти между двумя?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит «пересчитать остаток под блокировкой»: кто блокирует счёт и не мешает ли этому статус blocked?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Зачем упоминать CHECK при исправлении: если минус уже есть в проводках, что именно CHECK не даст записать и как тогда это обойти?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что такое кеш и Redis и почему копия данных в нём не обновляется сразу вместе с базой?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит «входить в базу под своим именем» и что делает команда REVOKE UPDATE ON accounts FROM fees?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит «отложить 7000», если остаток по-прежнему 10000: кто помнит, что эти деньги заняты?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему в этой команде не нужна отдельная блокировка: что мешает двум переводам одновременно увеличить reserved?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Как выясняют исход платежа по его ID: кого и чем спрашивают, и что делает человек, которому передали перевод?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему второе чтение прямо перед записью не помогает, если оно покажет уже новый остаток?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Что значит «изменит 1 строку» и «изменит 0»: как программа узнаёт это число от базы?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "race",
+  "question": "Почему два соединения в тесте полностью заменяют две копии сервера, если lock в памяти процесса тест тогда не проверит по-настоящему?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что значит «подтвердить командой COMMIT» и кто эту команду даёт: клиент кнопкой или программа сама?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как «черновое» изменение может уже лежать в базе, но быть видно только одной транзакции?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Чем согласованность отличается от изоляции, если гонка тоже нарушает правило?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое журнал на диске и почему записи в него достаточно, чтобы изменение не пропало, даже если сама таблица ещё не обновлена?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое JSON и почему его вообще можно спутать с сериализуемостью?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему база не может сама просто выполнить те же команды ещё раз, ведь она их получала?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое SQL и его стандарт: кто им управляет и обязаны ли базы ему следовать?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое «номер транзакции» у версии строки и как по нему база понимает, видна ли версия этому снимку?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как VACUUM определяет, что старая версия строки уже никому не нужна?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему снимок делается перед первой командой, а не в момент BEGIN, и чем это важно для программиста?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое «строка по условию» и почему новые строки считаются отдельной проблемой, а не тем же самым изменением данных?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что значит «заново проверяет условие WHERE» и где в этом примере написано само условие?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как база узнаёт, что строку изменили после того, как мой снимок был сделан, и в какой момент приходит ошибка?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему программа посчитала 5000 «ещё до ожидания»: в каком месте она прочитала остаток и чего потом ждала?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как банк записывает правило «на двух счетах вместе не меньше нуля» и кто его проверяет?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как SERIALIZABLE запоминает, что было прочитано: запоминает числа, строки или условия поиска?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему база может отменить транзакцию зря, если она точно знает, кто что читал?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое «библиотека» и чем она отличается от самой программы и от базы?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое настройка базы и файл postgresql.conf: кто имеет право их менять?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему настройка действует только на новые соединения и что значит «переподключить программу»?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как код с ошибкой может изменить balance и забыть проводку, и почему отсутствие числа balance это исправляет?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что именно значит «та же первая команда»: какая это команда и почему Y на ней останавливается?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что значит «вложенный запрос в скобках» и что в итоге возвращает вся эта команда?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему база перечитывает только заблокированную строку, а проводки оставляет по старому снимку, хотя это одна команда?",
+  "before": "full",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как можно поставить на строку отметку «занято», не изменив её, и почему тогда база не считает это конфликтом?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему для правила про все переводы за день трудно назвать, что блокировать: разве нельзя заблокировать строку клиента?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что значит «транзакция прервана»: она уже отменена или всё ещё открыта и чего-то ждёт?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как savepoint помогает отменить одну неудачную вставку и что такое вставка?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Откуда сервер знает, что перевод с таким ID уже был, если после отката в базе ничего не осталось?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что значит «пауза случайная»: сколько она длится и кто её выбирает?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое строка-задание и как отдельная программа узнаёт, что в таблице появилось новое задание?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как получатель письма или внешний банк по ID понимает, что это повтор, если он не часть нашей базы?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое MySQL, InnoDB и «хранилище», и почему одно и то же название уровня ведёт там к молчаливой потере?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему отчёту в режиме READ ONLY нужен именно REPEATABLE READ и почему READ COMMITTED в одной транзакции не хватит?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что такое индекс и почему в нём остаются ссылки на старые версии строк?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему реплика вообще теряет старые версии, если их удалила основная база, а не она сама?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Что значит «закрывает соединение» и пропадут ли при этом уже сделанные в транзакции изменения безвозвратно для клиента?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как в тесте сделать так, чтобы оба списывали только после того, как прочитали оба?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Как строка «смена 5 мая» защищает врачей, если она сама при этом не меняется?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "isolation",
+  "question": "Почему перевод «сохранён целиком», но попадает в отчёт наполовину?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Кто ставит отметку «этим занят я»: программа отдельной командой или база сама?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит «защищает, только если каждый ставит её»: может ли кто-то изменить или прочитать счёт, не ставя отметку, и база это позволит?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое «номер версии счёта», кто его придумывает и чем он отличается от остатка?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит WHERE id = 'A' и чем id отличается от номера счёта, который видит клиент?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что происходит с Y, пока он ждёт: программа зависает, получает ответ «подожди» или повторяет запрос?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое «старый снимок данных» и почему на строгих уровнях Y получает ошибку вместо свежего остатка?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему в условном UPDATE база берёт остаток «который сейчас», если два таких UPDATE запущены одновременно?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Если проводки пишутся отдельной командой после UPDATE, что будет, когда программа упадёт между ними?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое триггер и где он записан: кто его один раз создаёт и как команды узнают новый номер версии?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Зачем вообще откатываться к savepoint вместо обычного ROLLBACK, если после этого счёт приходится блокировать заново?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит «программа зависла, а соединение живо»: как это возможно и как это заметить?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Чем FOR UPDATE строже FOR NO KEY UPDATE и что значит «ссылаться на строку»?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит ON CONFLICT DO NOTHING: что такое здесь «конфликт» и по чему база видит, что ID уже есть?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое «строка перевода»: в какой таблице она лежит и чем отличается от проводок и от строки счёта?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Как сообщить внешней системе о переводе, если внутри транзакции её вызывать нельзя?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит «между командами могло прийти зачисление», если транзакция ещё не закончилась?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему при готовых числах 9000 и 3000 получается потеря, если обе программы прочитали одно и то же 2000?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Как база «ищет круг» и почему ждёт именно 1 секунду, а не ищет сразу?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит «сначала сортирует, потом блокирует» и может ли база блокировать строки не в том порядке, что написан в ORDER BY?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему можно сначала зачислить деньги получателю, а уже потом проверять, хватает ли их у отправителя?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему нельзя заблокировать всю таблицу проводок, раз новых строк ещё нет?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему подсчёт суммы в той же команде, что и блокировка, берёт старые данные?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое уникальное ограничение и пара (client_id, currency): что означают эти два названия и почему дубль определяется по ним?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит «между чтением и записью думает человек» и где в этом случае открыта транзакция?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит bigint в записи balance bigint CHECK (balance >= 0)?",
+  "before": "none",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое NOT NULL и «пустой лимит»: почему пустое значение пропускает любой минус, а не запрещает всё?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Как программа может случайно отправить проводки через «другое соединение», и почему она тогда встанет в ожидание?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что означает SET LOCAL и почему для двух счетов выходит почти 4 секунды, а не 2 на всю транзакцию?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Если не менять остаток счёта комиссий, почему вставка проводки не требует блокировки, и откуда потом берётся его остаток?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему проводка с меньшим номером может сохраниться позже проводки с большим?",
+  "before": "none",
+  "after": "none"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Как счёт разделяют на 10 строк: это всё ещё один счёт для клиента и кто выбирает «случайную» строку?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему каждый из двух переводов ждёт другого, если слабые блокировки друг другу не мешают?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что значит LIMIT 1 и «первое свободное»: по какому признаку задание считается первым и свободным?",
+  "before": "partial",
+  "after": "partial"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Если обработчик упал после отправки письма, но до конца транзакции, отправит ли другой то же письмо ещё раз?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое «срок» блокировки и «владелец», и чем это отличается от блокировки в основной базе, которая снимается при обрыве соединения?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Чем advisory lock отличается от блокировки строки, и почему он называется «рекомендательным»?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Кто такой обработчик и как он «доделает» перевод, сохранённый отдельной транзакцией?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Что такое pid, state, xact_start и pg_stat_activity, и кто обычно выполняет такой запрос?",
+  "before": "partial",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Если срок until прошёл, а человек всё ещё платит, что мешает продать место второму?",
+  "before": "full",
+  "after": "full"
+ },
+ {
+  "set": 3,
+  "topic": "locking",
+  "question": "Почему здесь сказано, что условие проверяет программа, и что это за условие: про buyer, sold или until?",
+  "before": "partial",
+  "after": "full"
+ }
+]

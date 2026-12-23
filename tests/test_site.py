@@ -621,7 +621,9 @@ def test_dictionary_canonical_links_and_return(page, url):
     page.locator("#kg-detail .tl-dict-backref a[data-go-id='d-db-4']").click()
     assert page.locator("#d-db-4").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical a[data-go-id='kg-isolation']").is_visible()
-    assert page.locator("#d-db-15 .tl-dict-canonical small").count() == 1
+    assert page.locator("#d-db-15 .tl-dict-canonical small").count() == 0
+    # у DNS пока только карта, без разбора
+    assert page.locator("#d-net-1 .tl-dict-canonical small").count() == 1
     page.goto(f"{url}#learning/bank/transaction")
     practice = page.locator("#bp-lesson a[href$='examples/bank_transaction.py']")
     assert practice.is_visible()
