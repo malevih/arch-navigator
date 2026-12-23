@@ -73,8 +73,9 @@ function openWord(id){
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bp-word]");if(b)openWord(b.dataset.bpWord)});
 function asksHTML(l){
- const asks=bankWords.asks[l.id];
- return `<section class="bp-asks"><h4>Вопросы к тексту · ${asks.length}</h4><p class="mut">Подчёркнутое слово открывает своё значение. Здесь ответы на вопросы «почему», «как именно» и «в чём разница», включая самые простые.</p>${asks.map(a=>`<details class="tl-question"><summary>${E(a.question)}</summary><div class="tl-answer"><p>${linked(a.answer)}</p>${questionRelations(a)}</div></details>`).join("")}</section>`;
+ const asks=bankWords.asks[l.id], main=asks.filter(a=>a.main), rest=asks.filter(a=>!a.main);
+ const list=xs=>xs.map(a=>`<details class="tl-question"><summary>${E(a.question)}</summary><div class="tl-answer"><p>${linked(a.answer)}</p>${questionRelations(a)}</div></details>`).join("");
+ return `<section class="bp-asks"><h4>Вопросы к тексту: главное</h4><p class="mut">Начни с этих вопросов. Подчёркнутое слово открывает своё значение.</p>${list(main)}<details class="bp-more"><summary>Остальные вопросы: ${rest.length}</summary>${list(rest)}</details></section>`;
 }
 function questionHTML(l,i){
  const q=l.questions[i],id=qid(l,i),a=state.answers[id]||{},shown=a.revealed&&a.draft?.trim(),rating=a.rating;
