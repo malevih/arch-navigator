@@ -80,7 +80,7 @@ def test_lesson_worked_examples():
 def test_ready_bank_steps_have_authored_prerequisites():
     pilot = json.loads((ROOT / "src/data/bank-pilot.json").read_text())["lessons"]
     ids = {l["topicId"] for l in LESSONS}
-    for step in pilot[:4] + [l for l in pilot if l["id"] == "idempotency"]:
+    for step in pilot[:4] + [l for l in pilot if l["id"] in ("idempotency", "events")]:
         assert {t["id"] for t in step["topics"]} <= ids
 
 
