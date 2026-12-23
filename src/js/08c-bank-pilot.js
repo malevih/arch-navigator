@@ -11,6 +11,7 @@ const feedbackTypes={shallow:"Не хватает глубины",missing:"Не 
 const stages={foundation:"Основы",mechanism:"Механизмы",engineering:"Инженерия"};
 const questionTypes=["Understand","Explore","Engineer"];
 const qid=(l,i)=>l.id+"-"+i;
+const level=(q,i)=>q.level??i; /* ID stays positional: saved answers depend on it */
 let data={};try{data=object(JSON.parse(localStorage.getItem(storageKey)||"{}"))}catch(e){}
 if(data.version!==P.version)data={};
 const state={version:P.version,selected:byId.has(data.selected)?data.selected:lessons[0].id,answers:{},feedback:{}};
@@ -51,7 +52,7 @@ const topicLink=t=>`<a href="#catalog" data-go-tab="catalog" data-go-id="kg-${t.
 function questionHTML(l,i){
  const q=l.questions[i],id=qid(l,i),a=state.answers[id]||{},shown=a.revealed&&a.draft?.trim(),rating=a.rating;
  return `<section class="bp-question" id="bp-q-${id}">
- <div class="bp-qheader"><span class="lbl">${questionTypes[i]}</span>${rating?`<span class="bp-rating-text">${E(ratings[rating])}</span>`:""}</div>
+ <div class="bp-qheader"><span class="lbl">${questionTypes[level(q,i)]}</span>${rating?`<span class="bp-rating-text">${E(ratings[rating])}</span>`:""}</div>
  <h4><label for="bp-answer-${id}">${E(q.prompt)}</label></h4>
  <textarea id="bp-answer-${id}" data-bp-answer="${id}" maxlength="2500" rows="3" placeholder="Ответь своими словами, не подглядывая.">${E(a.draft||"")}</textarea>
  <button type="button" data-bp-reveal="${id}" ${a.draft?.trim()?"":"disabled"}>${shown?"Эталон открыт":"Сверить ответ"}</button>
@@ -84,9 +85,10 @@ function render(){
  <h4>Как работает</h4><ol class="bp-mechanism">${l.mechanism.map(m=>`<li>${E(m)}</li>`).join("")}</ol>
  <div class="bp-example"><h4>Разобранный пример</h4><p>${E(l.example)}</p></div>
  ${l.id==="money"?moneyLabHTML():l.id==="runtime"?runtimeLabHTML():l.id==="ledger"?ledgerLabHTML():l.id==="transaction"?transactionPracticeHTML():""}
+ ${l.failures?`<section class="bp-failures"><h4>Что всплывает поздно</h4><ul>${l.failures.map(f=>`<li><p><b>${E(f.symptom)}</b></p><p><b>Причина</b> — ${E(f.cause)}</p><p><b>Как не допустить</b> — ${E(f.guard)}</p></li>`).join("")}</ul></section>`:""}
  <p class="bp-boundary"><b>Граница применимости</b> — ${E(l.boundary)}</p>
  ${linksHTML(l)}
- <h4>Проверь понимание</h4><div class="bp-questions">${l.questions.map((_,i)=>questionHTML(l,i)).join("")}</div>
+ <h4>Проверь понимание</h4><div class="bp-questions">${l.questions.map((q,i)=>[level(q,i),i]).sort((a,b)=>a[0]-b[0]).map(([,i])=>questionHTML(l,i)).join("")}</div>
  <section class="bp-feedback"><h4>Что мешает пониманию?</h4><label for="bp-feedback-type" class="lbl">Причина</label><select id="bp-feedback-type"><option value="">Нет замечаний</option>${Object.entries(feedbackTypes).map(([id,name])=>`<option value="${id}" ${f.kind===id?"selected":""}>${E(name)}</option>`).join("")}</select><label for="bp-feedback-note" class="lbl">Комментарий</label><textarea id="bp-feedback-note" maxlength="1500" rows="2" placeholder="Какое объяснение, связь или вопрос нужно исправить?">${E(f.note||"")}</textarea></section>
  <div class="bp-footer">${idx?`<button type="button" data-bp-open="${lessons[idx-1].id}">Предыдущая тема</button>`:"<span></span>"}${idx+1<lessons.length?`<button type="button" class="bp-primary" data-bp-open="${lessons[idx+1].id}">Следующая тема</button>`:`<button type="button" class="bp-primary" data-bp-export>Экспорт ответов</button>`}</div></article></div>`;
 }
