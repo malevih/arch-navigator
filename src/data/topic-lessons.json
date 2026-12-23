@@ -2140,6 +2140,13 @@
      "title": "AWS Builders' Library — Making retries safe with idempotent APIs",
      "guide": "Найди, как запрос узнают по ID клиента и почему запись ключа и изменения образуют одну операцию."
     }
+   ],
+   "main": [
+    "what",
+    "key",
+    "request-fields",
+    "atomic",
+    "parallel"
    ]
   },
   {
@@ -2343,6 +2350,13 @@
      "title": "Microsoft — Circuit Breaker pattern",
      "guide": "Раздел Solution: три состояния Closed, Open и Half-Open и отличие от Retry."
     }
+   ],
+   "main": [
+    "which",
+    "safe",
+    "backoff",
+    "limits",
+    "layer"
    ]
   },
   {
@@ -2629,6 +2643,13 @@
      "title": "Google SRE — Deadline propagation",
      "guide": "Разбери пример, где сервер передаёт дальше оставшееся время, а не назначает новое."
     }
+   ],
+   "main": [
+    "three",
+    "timeout",
+    "client-view",
+    "status",
+    "job"
    ]
   }
  ]

@@ -64,3 +64,10 @@ def test_related_links_exist():
             if "question" in r:
                 assert r["question"] in lessons[r["topic"]]
         assert "dict" not in item or item["dict"] in terms
+
+
+def test_main_questions_are_few_and_exist():
+    assert all(3 <= sum(a.get("main", False) for a in asks) <= 5 for asks in W["asks"].values())
+    for l in load("data/topic-lessons.json")["lessons"]:
+        ids = {q["id"] for g in l["groups"] for q in g["questions"]}
+        assert set(l.get("main", [])) <= ids and len(l.get("main", [])) <= 5
