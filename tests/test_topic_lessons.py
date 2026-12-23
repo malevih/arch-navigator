@@ -77,10 +77,10 @@ def test_lesson_worked_examples():
     assert fee.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) == Decimal("0.27")
     assert fee.quantize(Decimal("0.01"), rounding=ROUND_HALF_EVEN) == Decimal("0.26")
 
-def test_first_four_bank_steps_have_authored_prerequisites():
+def test_ready_bank_steps_have_authored_prerequisites():
     pilot = json.loads((ROOT / "src/data/bank-pilot.json").read_text())["lessons"]
     ids = {l["topicId"] for l in LESSONS}
-    for step in pilot[:4]:
+    for step in pilot[:4] + [l for l in pilot if l["id"] == "idempotency"]:
         assert {t["id"] for t in step["topics"]} <= ids
 
 
