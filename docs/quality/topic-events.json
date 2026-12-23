@@ -1,0 +1,3347 @@
+{
+ "note": "Вопросы писали и ответы искали агенты. full: ответ есть целиком, partly: часть, none: нет. fresh-1..3: новые вопросы к исправленному тексту, каждый набор проверен до следующих правок. После fresh-3 текст правили ещё раз, замер не повторяли.",
+ "initial": [
+  {
+   "id": "d1",
+   "topic": "delivery",
+   "question": "Что значит «провела перевод»: деньги уже списаны и зачислены или заявка только принята?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d2",
+   "topic": "delivery",
+   "question": "Как получатель получает E1: брокер сам присылает его или получатель приходит и спрашивает?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d3",
+   "topic": "delivery",
+   "question": "Что значит «упасть»: программа выключилась с ошибкой, зависла или пропала связь?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d4",
+   "topic": "delivery",
+   "question": "Что значит «прямой вызов» и почему банк при нём обязан ждать ответа каждого получателя?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d5",
+   "topic": "delivery",
+   "question": "Сколько брокер хранит сообщение, если получатель долго не возвращается: бесконечно или есть предел?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d6",
+   "topic": "delivery",
+   "question": "Что будет с сообщениями и переводами, если упадёт сам брокер?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d7",
+   "topic": "delivery",
+   "question": "Что должен делать отправитель, если подтверждение от брокера не пришло, и сколько его ждать?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d8",
+   "topic": "delivery",
+   "question": "Кто повторяет отправку без ACK и откуда берётся сам повтор: это настройка брокера или код, который надо написать?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d9",
+   "topic": "delivery",
+   "question": "Кто такой «поставщик» и какие границы он называет?",
+   "before": "partly",
+   "after": "partly"
+  },
+  {
+   "id": "d10",
+   "topic": "delivery",
+   "question": "Почему не берут «ровно один раз», раз там нет ни потерь, ни дублей?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d11",
+   "topic": "delivery",
+   "question": "Почему потеря подтверждения брокера отправителю приводит к дублю: кто и что повторяет, и как брокер обходится с повторно присланным E1?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d12",
+   "topic": "delivery",
+   "question": "Почему брокер может держать сообщение только в памяти: это настройка по умолчанию и как её проверить?",
+   "before": "none",
+   "after": "partly"
+  },
+  {
+   "id": "d13",
+   "topic": "delivery",
+   "question": "Как хранение на нескольких серверах защищает сообщение, и ждёт ли брокер всех копий, прежде чем подтвердить?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d14",
+   "topic": "delivery",
+   "question": "Как на практике проверить, что на один перевод T1 есть ровно одна строка отчёта: кто и когда это проверяет?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d15",
+   "topic": "delivery",
+   "question": "Что такое commit?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d16",
+   "topic": "delivery",
+   "question": "Что такое транзакция базы данных?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d17",
+   "topic": "delivery",
+   "question": "Что значит «база всё откатит» и почему она делает это, даже если программа упала?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d18",
+   "topic": "delivery",
+   "question": "Что значит «уникальная колонка» и что произойдёт, если вставить в неё уже существующий номер?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d19",
+   "topic": "delivery",
+   "question": "Что означает команда INSERT … ON CONFLICT DO NOTHING?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d20",
+   "topic": "delivery",
+   "question": "Как создаётся номер события, чтобы он не совпал с номером другого события?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d21",
+   "topic": "delivery",
+   "question": "Что будет, если программа банка провела перевод, но упала до того, как сохранила событие или отправила его?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d22",
+   "topic": "delivery",
+   "question": "Только ли в PostgreSQL второй INSERT ждёт первую транзакцию, или так делают и другие базы?",
+   "before": "partly",
+   "after": "partly"
+  },
+  {
+   "id": "d23",
+   "topic": "delivery",
+   "question": "Почему при «сначала спросить, потом вставить» оба увидят «нет», если всё это внутри транзакции?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d24",
+   "topic": "delivery",
+   "question": "Как SMS-сервис узнаёт повтор по нашему номеру и сколько времени он этот номер помнит?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d25",
+   "topic": "delivery",
+   "question": "Почему для сообщения о переводе вторая SMS лучше, чем потерянная?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "d26",
+   "topic": "delivery",
+   "question": "Как «узнать исход у внешней системы» и что делать, если она не отвечает или сама не знает?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d27",
+   "topic": "delivery",
+   "question": "Что будет в RabbitMQ, если получатель завис и не отправляет ACK, но соединение не закрылось?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d28",
+   "topic": "delivery",
+   "question": "Кто удаляет сообщение в Amazon SQS и является ли это удаление тем же самым, что ACK?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d29",
+   "topic": "delivery",
+   "question": "Что такое «группа получателей» в Kafka?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "d30",
+   "topic": "delivery",
+   "question": "Где и кем сохраняется позиция получателя, и что будет, если он упал, обработав строки, но не сохранив позицию?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d31",
+   "topic": "delivery",
+   "question": "Что значит «удалены по сроку»: кто задаёт этот срок и что будет с получателем, который не успел прочитать строки?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d32",
+   "topic": "delivery",
+   "question": "Что такое «транзакция Kafka» и чем она отличается от транзакции базы данных?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d33",
+   "topic": "delivery",
+   "question": "Что такое «читатели, настроенные видеть только завершённые транзакции», и что они увидят без этой настройки?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d34",
+   "topic": "delivery",
+   "question": "Зачем журнал делят на разделы и кто решает, сколько их?",
+   "before": "none",
+   "after": "partly"
+  },
+  {
+   "id": "d35",
+   "topic": "delivery",
+   "question": "Что такое «ключ» события и почему от него зависит, в какой раздел оно попадёт?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d36",
+   "topic": "delivery",
+   "question": "Когда ключом брать номер перевода, а когда номер счёта, и в чём разница для порядка?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d37",
+   "topic": "delivery",
+   "question": "Кто назначает версию перевода и как он знает, какая следующая?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d38",
+   "topic": "delivery",
+   "question": "Что делать получателю, который суммирует, если «возвращён» пришло раньше «проведён»: просто учесть или подождать первое?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d39",
+   "topic": "delivery",
+   "question": "Почему часы на серверах расходятся и насколько сильно?",
+   "before": "none",
+   "after": "partly"
+  },
+  {
+   "id": "d40",
+   "topic": "delivery",
+   "question": "Что делает дежурный, получив сообщение о ядовитом сообщении, и кто им назначается?",
+   "before": "partly",
+   "after": "partly"
+  },
+  {
+   "id": "d41",
+   "topic": "delivery",
+   "question": "Как отличить ядовитое сообщение от временного сбоя (например, база недоступна), чтобы не переложить в ошибки все подряд?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d42",
+   "topic": "delivery",
+   "question": "Что такое очереди типа quorum в RabbitMQ 4 и чем они отличаются от других?",
+   "before": "none",
+   "after": "partly"
+  },
+  {
+   "id": "d43",
+   "topic": "delivery",
+   "question": "Как отправить сообщения из очереди ошибок обратно: вручную, программой или кнопкой брокера?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d44",
+   "topic": "delivery",
+   "question": "Что такое «перечитывание недели» и зачем его вообще делают?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d45",
+   "topic": "delivery",
+   "question": "Сколько брокер ждёт ответа и кто задаёт этот срок?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d46",
+   "topic": "delivery",
+   "question": "Что случится с вынесенной задачей, если программа упадёт после ACK: кто заметит и выполнит её?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d47",
+   "topic": "delivery",
+   "question": "Что такое поток и почему строки раздают пяти потокам сразу?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d48",
+   "topic": "delivery",
+   "question": "Если готова только 101, почему сохраняют 102: это номер следующей строки или уже обработанной?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d49",
+   "topic": "delivery",
+   "question": "Какой возраст сообщения или какое их число уже считать проблемой?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d50",
+   "topic": "delivery",
+   "question": "Зачем в событии сумма 3000 и валюта, если по номеру T1 можно спросить их у банка?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d51",
+   "topic": "delivery",
+   "question": "Какие личные данные считаются лишними для события о переводе?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d52",
+   "topic": "delivery",
+   "question": "Что такое код 200?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d53",
+   "topic": "delivery",
+   "question": "Что такое подпись отправителя и что будет, если её не проверить?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "d54",
+   "topic": "delivery",
+   "question": "Что такое сверка: что с чем сравнивают, кто это делает и как часто?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "d55",
+   "topic": "delivery",
+   "question": "Что значит «испорченное поле» и почему из-за него сообщение попадает в очередь ошибок, а не останавливает получателя?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "d56",
+   "topic": "delivery",
+   "question": "Почему сказано про падение «между ACK и commit» и что значит «сообщения были в работе»: может ли потеряться больше одного за раз?",
+   "before": "full",
+   "after": "partly"
+  },
+  {
+   "id": "d57",
+   "topic": "delivery",
+   "question": "Как выбрать начальную позицию «с текущего момента» и что будет с переводами, прошедшими пока сервис SMS запускался или стоял?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o1",
+   "topic": "outbox",
+   "question": "Что значит слово transactional в названии: что такое транзакция?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o2",
+   "topic": "outbox",
+   "question": "Таблица «исходящие» — исходящие что, и кто из неё их отправляет?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o3",
+   "topic": "outbox",
+   "question": "Что такое «строка события» и чем событие отличается от самого перевода?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o4",
+   "topic": "outbox",
+   "question": "Какие «другие программы» получают сообщения от брокера в банке?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o5",
+   "topic": "outbox",
+   "question": "О каком уведомлении речь: кому оно должно прийти?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o6",
+   "topic": "outbox",
+   "question": "Что такое commit?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o7",
+   "topic": "outbox",
+   "question": "Что значит «база откатила перевод»?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o8",
+   "topic": "outbox",
+   "question": "Почему нельзя просто послать вслед второе сообщение «отмена»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o9",
+   "topic": "outbox",
+   "question": "Что такое rollback?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o10",
+   "topic": "outbox",
+   "question": "Что такое блокировка счёта и почему из-за неё другие переводы ждут?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o11",
+   "topic": "outbox",
+   "question": "Чем порядковый номер строки отличается от event_id: зачем два номера?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o12",
+   "topic": "outbox",
+   "question": "Что лежит в колонке «содержимое»?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o13",
+   "topic": "outbox",
+   "question": "О каких повторах речь и почему номер E1 при них не должен меняться?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o14",
+   "topic": "outbox",
+   "question": "Что значит «наблюдение» за таблицей и программой: кто и за чем следит?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o15",
+   "topic": "outbox",
+   "question": "Откуда берётся «раз в секунду»: это обязательная частота?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o16",
+   "topic": "outbox",
+   "question": "Что значит, что брокер «сохранил» событие: где и зачем?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o17",
+   "topic": "outbox",
+   "question": "Что именно фиксирует этот commit после записи sent_at?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o18",
+   "topic": "outbox",
+   "question": "Как именно получатель узнаёт дубль по номеру E1: что он должен у себя хранить?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o19",
+   "topic": "outbox",
+   "question": "Что такое PostgreSQL?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o20",
+   "topic": "outbox",
+   "question": "Что значит «свои» строки: как они достаются каждому экземпляру?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o21",
+   "topic": "outbox",
+   "question": "Как база узнаёт, что первый relay упал, и когда снимает блокировку?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o22",
+   "topic": "outbox",
+   "question": "Что значит «номера выдаются в начале»: в начале чего?",
+   "before": "full",
+   "after": "partly"
+  },
+  {
+   "id": "o23",
+   "topic": "outbox",
+   "question": "Что такое PostgreSQL 16 и что именно повторили: какой был результат?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o24",
+   "topic": "outbox",
+   "question": "Что такое «ключ сообщения» и что даёт то, что это T1?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o25",
+   "topic": "outbox",
+   "question": "Что такое версия события и кто её назначает?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o26",
+   "topic": "outbox",
+   "question": "Что делает получатель, если пришла версия не по порядку, например 2 раньше 1?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o27",
+   "topic": "outbox",
+   "question": "Что такое журнал базы (WAL) и зачем база туда пишет?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o28",
+   "topic": "outbox",
+   "question": "Что такое Debezium?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o29",
+   "topic": "outbox",
+   "question": "Почему PostgreSQL продолжает хранить старый журнал, если читающая система остановилась?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o30",
+   "topic": "outbox",
+   "question": "Что будет с банком, если диск заполнится целиком?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "o31",
+   "topic": "outbox",
+   "question": "Что такое проверка остатка перед списанием и откуда её надо брать, если не из событий?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o32",
+   "topic": "outbox",
+   "question": "Что такое LISTEN/NOTIFY и почему этот сигнал может потеряться?",
+   "before": "partly",
+   "after": "partly"
+  },
+  {
+   "id": "o33",
+   "topic": "outbox",
+   "question": "Что значит «получатель придёт к нам за подробностями»: как именно он это делает?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o34",
+   "topic": "outbox",
+   "question": "Почему плохо, если личные данные разойдутся по чужим базам?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o35",
+   "topic": "outbox",
+   "question": "Чем опасна «волна» старых событий для получателей?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o36",
+   "topic": "outbox",
+   "question": "Что такое «очередь» здесь и почему одна строка может остановить все остальные?",
+   "before": "full",
+   "after": "partly"
+  },
+  {
+   "id": "o37",
+   "topic": "outbox",
+   "question": "Кто такой дежурный?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "o38",
+   "topic": "outbox",
+   "question": "Как именно пометить строку ошибочной и что с ней делают потом?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o39",
+   "topic": "outbox",
+   "question": "Что значит «придержать» следующие события того же перевода и когда их отпускают?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o40",
+   "topic": "outbox",
+   "question": "Как relay отличает общий сбой брокера от проблемы в одной строке?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o41",
+   "topic": "outbox",
+   "question": "Что такое «старые версии строк» и почему долгая транзакция мешает их убирать?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "o42",
+   "topic": "outbox",
+   "question": "Что такое таймаут?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o43",
+   "topic": "outbox",
+   "question": "Почему пачки небольшие и откуда числа 5 секунд и 100?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o44",
+   "topic": "outbox",
+   "question": "Почему после таймаута исход отправки неизвестен?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o45",
+   "topic": "outbox",
+   "question": "Что происходит со строками после отката транзакции?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o46",
+   "topic": "outbox",
+   "question": "Почему один огромный DELETE нагружает базу?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "o47",
+   "topic": "outbox",
+   "question": "Что такое индекс и что значит индекс «только по неотправленным»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o48",
+   "topic": "outbox",
+   "question": "Почему ошибок нет, если relay остановился?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o49",
+   "topic": "outbox",
+   "question": "Что такое «число попыток» и почему его рост указывает на брокер, а не на relay?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o50",
+   "topic": "outbox",
+   "question": "Почему переводы за десять минут исчезли из базы после восстановления?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o51",
+   "topic": "outbox",
+   "question": "Как сверить свои записи с получателями и что делать с найденными расхождениями?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "o52",
+   "topic": "outbox",
+   "question": "Что такое уникальное ограничение и почему второе E1 его не пройдёт?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o53",
+   "topic": "outbox",
+   "question": "Что значит «один эффект при любом числе доставок»?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o54",
+   "topic": "outbox",
+   "question": "Что значит «атомарный» перевод?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o55",
+   "topic": "outbox",
+   "question": "Что такое saga и что происходит, если один из шагов не удался?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "o56",
+   "topic": "outbox",
+   "question": "Что такое фоновый поток?",
+   "before": "partly",
+   "after": "partly"
+  },
+  {
+   "id": "o57",
+   "topic": "outbox",
+   "question": "Что значит «то же соединение» и почему одной и той же базы мало?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s1",
+   "topic": "saga",
+   "question": "Что такое «транзакция в своей базе»?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s2",
+   "topic": "saga",
+   "question": "Что значит «результат сохраняется сразу», и почему не подождать конца всего процесса?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s3",
+   "topic": "saga",
+   "question": "Как понять, что шаг не удался «окончательно», а не временно?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s4",
+   "topic": "saga",
+   "question": "Что такое резерв: деньги куда-то переносят или только ставят пометку, и где она хранится?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s5",
+   "topic": "saga",
+   "question": "Что за «наш ID», кто его создаёт и зачем он другому банку?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s6",
+   "topic": "saga",
+   "question": "Что значит статус posted и чем он отличается от других статусов перевода?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s7",
+   "topic": "saga",
+   "question": "Что такое commit?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s8",
+   "topic": "saga",
+   "question": "В какой «истории» видны оба действия и зачем это нужно?",
+   "before": "full",
+   "after": "partly"
+  },
+  {
+   "id": "s9",
+   "topic": "saga",
+   "question": "Кто такой координатор в двухфазном commit и кто такие «все участники»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s10",
+   "topic": "saga",
+   "question": "Что такое блокировки и что именно не могут делать другие, пока участники их держат?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s11",
+   "topic": "saga",
+   "question": "Что такое согласованность и что значит, что она «достигается шагами»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s12",
+   "topic": "saga",
+   "question": "Кто такой «бизнес», с которым придумывают статусы?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "s13",
+   "topic": "saga",
+   "question": "Что такое outbox?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s14",
+   "topic": "saga",
+   "question": "Как вообще можно потерять сообщение?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s15",
+   "topic": "saga",
+   "question": "Что значит «положить команду в outbox», и кто потом достаёт её оттуда и отправляет?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s16",
+   "topic": "saga",
+   "question": "Что такое сервис и что значит «два своих сервиса»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s17",
+   "topic": "saga",
+   "question": "Что значит «номер перевода T1» и чем он отличается от ID для внешнего банка?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s18",
+   "topic": "saga",
+   "question": "Почему шаг записывают до внешнего вызова, а не после того, как он выполнен?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s19",
+   "topic": "saga",
+   "question": "Откуда берётся «другая программа» и как она узнаёт, что первая упала?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s20",
+   "topic": "saga",
+   "question": "Как другая программа поймёт, был ли отправлен запрос, если записано только «собираемся отправить»?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s21",
+   "topic": "saga",
+   "question": "Что такое «событие» и чем оно отличается от команды?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s22",
+   "topic": "saga",
+   "question": "Что такое журнал сервиса?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s23",
+   "topic": "saga",
+   "question": "Почему для денег вопрос поддержки «где сейчас перевод?» так важен?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "s24",
+   "topic": "saga",
+   "question": "Почему после согласия другого банка перевод уже нельзя отменить?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s25",
+   "topic": "saga",
+   "question": "Что делать, если шаг после точки невозврата всё время не удаётся, хотя «обязан когда-нибудь удаться»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s26",
+   "topic": "saga",
+   "question": "Что такое «проверки» и «проверить лимит»: какой это лимит и кто его задаёт?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s27",
+   "topic": "saga",
+   "question": "Что значит «база не держит транзакцию открытой» и чем это отличается от блокировки базы?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s28",
+   "topic": "saga",
+   "question": "Что будет, если какая-то операция не учтёт пометку о резерве?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s29",
+   "topic": "saga",
+   "question": "Что такое таймаут и кто решает, сколько ждать?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s30",
+   "topic": "saga",
+   "question": "Как узнать, распознаёт ли банк повторы по ID, и что делать, если не распознаёт?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s31",
+   "topic": "saga",
+   "question": "Как «спросить банк по тому же ID», и что делать, если банк не умеет отвечать на такие вопросы?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s32",
+   "topic": "saga",
+   "question": "Сколько это «долго», после которого передают человеку?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s33",
+   "topic": "saga",
+   "question": "Что значат held и released?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s34",
+   "topic": "saga",
+   "question": "Что значит «изменится 0 строк» и почему при втором снятии так получается?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s35",
+   "topic": "saga",
+   "question": "Почему деньги могли уйти, если банк сначала отказал?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "s36",
+   "topic": "saga",
+   "question": "Что такое выписка банка и как с ней сверяют?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s37",
+   "topic": "saga",
+   "question": "Что значит оформить списание отдельной операцией, если клиент уже потратил эти деньги после снятия резерва?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "s38",
+   "topic": "saga",
+   "question": "Что такое «растущая пауза» и зачем паузу увеличивать?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s39",
+   "topic": "saga",
+   "question": "Как первая saga может записать старое значение, если другая его уже изменила?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s40",
+   "topic": "saga",
+   "question": "Что такое «голое чтение»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s41",
+   "topic": "saga",
+   "question": "Что такое UPDATE и как в нём работает «условие на статус или версию»?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s42",
+   "topic": "saga",
+   "question": "Что значит статус sending и когда перевод его получает?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "s43",
+   "topic": "saga",
+   "question": "Что делает проигравший после того, как перечитал статус?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "s44",
+   "topic": "saga",
+   "question": "Что происходит с T1 после cancel_requested, если банк отвечает, что перевод уже принят, или не отвечает вовсе?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s45",
+   "topic": "saga",
+   "question": "Кто такой «участник»?",
+   "before": "none",
+   "after": "full"
+  },
+  {
+   "id": "s46",
+   "topic": "saga",
+   "question": "Как команда может задержаться в сети так, что отмена придёт раньше неё?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s47",
+   "topic": "saga",
+   "question": "Что значит, что программа «продолжает» застрявшую saga?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s48",
+   "topic": "saga",
+   "question": "Откуда берутся два экземпляра и зачем их два?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s49",
+   "topic": "saga",
+   "question": "Что значит занять строку «с временем окончания» и что происходит, когда это время вышло?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s50",
+   "topic": "saga",
+   "question": "Откуда может взяться резерв без активной saga и что с ним делать?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s51",
+   "topic": "saga",
+   "question": "Как перевести старую saga в новый шаг и кто это делает?",
+   "before": "partly",
+   "after": "partly"
+  },
+  {
+   "id": "s52",
+   "topic": "saga",
+   "question": "Что такое «наш журнал» и чем он отличается от статуса saga?",
+   "before": "full",
+   "after": "full"
+  },
+  {
+   "id": "s53",
+   "topic": "saga",
+   "question": "Что такое «учебный банк»?",
+   "before": "partly",
+   "after": "full"
+  },
+  {
+   "id": "s54",
+   "topic": "saga",
+   "question": "Что такое журнал проводок и как по нему найти, у кого остаток неверный?",
+   "before": "full",
+   "after": "full"
+  }
+ ],
+ "fresh-1": [
+  {
+   "id": "nd1",
+   "topic": "delivery",
+   "question": "Что значит «провела перевод T1»: что такое T1 и что за E1 — это одно и то же или разное?",
+   "status": "full"
+  },
+  {
+   "id": "nd2",
+   "topic": "delivery",
+   "question": "Откуда слово «commit»: кто его выполняет — программа или сама база, и что такое база, где это сохраняется?",
+   "status": "full"
+  },
+  {
+   "id": "nd3",
+   "topic": "delivery",
+   "question": "Если программа зависла, а не упала, она может потом «проснуться» и всё-таки доделать работу — что тогда?",
+   "status": "partly"
+  },
+  {
+   "id": "nd4",
+   "topic": "delivery",
+   "question": "Сколько брокер будет ждать получателя и что будет, если упадёт сам брокер?",
+   "status": "full"
+  },
+  {
+   "id": "nd5",
+   "topic": "delivery",
+   "question": "Что такое «открытое соединение» и что происходит с сообщениями, когда оно закрыто?",
+   "status": "partly"
+  },
+  {
+   "id": "nd6",
+   "topic": "delivery",
+   "question": "Как брокер подтверждает отправителю — отдельным сообщением? И кто в программе это ждёт?",
+   "status": "full"
+  },
+  {
+   "id": "nd7",
+   "topic": "delivery",
+   "question": "Откуда 5 секунд и сколько раз повторять, прежде чем сдаться? Что делать, когда сдались?",
+   "status": "partly"
+  },
+  {
+   "id": "nd8",
+   "topic": "delivery",
+   "question": "Что значит «повтор одного запущенного отправителя» и почему после перезапуска программы отсев не спасает?",
+   "status": "partly"
+  },
+  {
+   "id": "nd9",
+   "topic": "delivery",
+   "question": "«Большинство копий» — это сколько из скольких, и почему не все?",
+   "status": "none"
+  },
+  {
+   "id": "nd10",
+   "topic": "delivery",
+   "question": "Что такое «выпуск», и как именно проверить эти настройки?",
+   "status": "partly"
+  },
+  {
+   "id": "nd11",
+   "topic": "delivery",
+   "question": "Что значит «без ACK брокер присылает снова» — через какое время он решает, что ACK не будет?",
+   "status": "full"
+  },
+  {
+   "id": "nd12",
+   "topic": "delivery",
+   "question": "Что такое «определённая система» и почему из Kafka в Kafka получается без дублей, а до телефона нет?",
+   "status": "full"
+  },
+  {
+   "id": "nd13",
+   "topic": "delivery",
+   "question": "Почему брокер не может просто спросить получателя, обработал ли он E1?",
+   "status": "partly"
+  },
+  {
+   "id": "nd14",
+   "topic": "delivery",
+   "question": "Что делать отправителю, если он сам упал между переводом и повтором отправки: кто тогда повторит?",
+   "status": "full"
+  },
+  {
+   "id": "nd15",
+   "topic": "delivery",
+   "question": "Что такое уникальное ограничение и что делает программа, когда сверка нашла расхождение?",
+   "status": "partly"
+  },
+  {
+   "id": "nd16",
+   "topic": "delivery",
+   "question": "Что такое «открыть транзакцию» — это транзакция базы или что-то у брокера?",
+   "status": "full"
+  },
+  {
+   "id": "nd17",
+   "topic": "delivery",
+   "question": "Кто создаёт таблицу processed и что в ней кроме event_id?",
+   "status": "partly"
+  },
+  {
+   "id": "nd18",
+   "topic": "delivery",
+   "question": "Что будет, если ACK на дубль тоже потеряется?",
+   "status": "full"
+  },
+  {
+   "id": "nd19",
+   "topic": "delivery",
+   "question": "Что такое UUID и что значит «практически невозможно» — что будет, если всё же совпадёт?",
+   "status": "partly"
+  },
+  {
+   "id": "nd20",
+   "topic": "delivery",
+   "question": "Почему брокер не может понять, что это та же самая отправка, и даёт другой номер?",
+   "status": "partly"
+  },
+  {
+   "id": "nd21",
+   "topic": "delivery",
+   "question": "Почему второй INSERT ждёт, а не получает ошибку сразу? Ждёт ли он вечно, если первый завис?",
+   "status": "partly"
+  },
+  {
+   "id": "nd22",
+   "topic": "delivery",
+   "question": "Как «передать свой номер» SMS-сервису, и что если дубль придёт позже срока, который сервис помнит номер?",
+   "status": "partly"
+  },
+  {
+   "id": "nd23",
+   "topic": "delivery",
+   "question": "Что значит «узнай исход у внешней системы»: как узнать и что делать, если она не отвечает?",
+   "status": "full"
+  },
+  {
+   "id": "nd24",
+   "topic": "delivery",
+   "question": "Что такое «группа получателей» и «номер, до которого дочитала» — где он хранится и кто его двигает?",
+   "status": "full"
+  },
+  {
+   "id": "nd25",
+   "topic": "delivery",
+   "question": "Как узнать, что кто-то «не успел» и потерял строки, и можно ли их вернуть?",
+   "status": "partly"
+  },
+  {
+   "id": "nd26",
+   "topic": "delivery",
+   "question": "Что будет с разделами, если одна из трёх копий упала или добавилась четвёртая и седьмая?",
+   "status": "none"
+  },
+  {
+   "id": "nd27",
+   "topic": "delivery",
+   "question": "Что такое read_committed и что такое «отменённые записи» в Kafka, если журнал только дописывается?",
+   "status": "partly"
+  },
+  {
+   "id": "nd28",
+   "topic": "delivery",
+   "question": "Почему изменение числа разделов ломает порядок для одного ключа?",
+   "status": "partly"
+  },
+  {
+   "id": "nd29",
+   "topic": "delivery",
+   "question": "Что такое «версия перевода в строке перевода» — отдельная колонка, и кто следит, чтобы два изменения не получили одну версию?",
+   "status": "full"
+  },
+  {
+   "id": "nd30",
+   "topic": "delivery",
+   "question": "Что значит «получатель считает суммы» и почему при возврате порядок сложения не важен?",
+   "status": "partly"
+  },
+  {
+   "id": "nd31",
+   "topic": "delivery",
+   "question": "Кто считает попытки — брокер или получатель, и что дежурный должен сделать с сообщением?",
+   "status": "full"
+  },
+  {
+   "id": "nd32",
+   "topic": "delivery",
+   "question": "Как получатель автоматически поймёт, что это общий сбой, и когда снова начать чтение?",
+   "status": "partly"
+  },
+  {
+   "id": "nd33",
+   "topic": "delivery",
+   "question": "Что такое «основная очередь» в Kafka, где журнал, и какой командой это делают?",
+   "status": "partly"
+  },
+  {
+   "id": "nd34",
+   "topic": "delivery",
+   "question": "Как посчитать этот срок в цифрах, и что будет с дублем, который пришёл после удаления номера?",
+   "status": "partly"
+  },
+  {
+   "id": "nd35",
+   "topic": "delivery",
+   "question": "Если ACK отправлен сразу после сохранения задачи, кто повторит задачу, если она упала при выполнении?",
+   "status": "full"
+  },
+  {
+   "id": "nd36",
+   "topic": "delivery",
+   "question": "Как получатель узнаёт, до какой строки «готово всё подряд», и что с уже готовыми 103–105 после перезапуска?",
+   "status": "partly"
+  },
+  {
+   "id": "nd37",
+   "topic": "delivery",
+   "question": "Что значит «сообщений нет совсем» — за какое время, и что делать ночью, когда переводов мало?",
+   "status": "partly"
+  },
+  {
+   "id": "nd38",
+   "topic": "delivery",
+   "question": "Что значит «не успели» ответить — сколько времени даёт отправитель вебхука?",
+   "status": "none"
+  },
+  {
+   "id": "nd39",
+   "topic": "delivery",
+   "question": "Что такое общий секрет, откуда он у нас и у банка и что если его украдут?",
+   "status": "partly"
+  },
+  {
+   "id": "nd40",
+   "topic": "delivery",
+   "question": "Как именно сохранить позицию «конец журнала» и что делать с событиями, которые пришли между этим и запуском?",
+   "status": "partly"
+  },
+  {
+   "id": "no1",
+   "topic": "outbox",
+   "question": "Что такое «строка события» и чем таблица отличается от самого сообщения брокеру?",
+   "status": "full"
+  },
+  {
+   "id": "no2",
+   "topic": "outbox",
+   "question": "Что такое relay: это отдельная программа, которую пишут сами, и кто её запускает?",
+   "status": "partly"
+  },
+  {
+   "id": "no3",
+   "topic": "outbox",
+   "question": "Кто следит, что E1 не повторится, и как получатель «узнаёт» повтор?",
+   "status": "full"
+  },
+  {
+   "id": "no4",
+   "topic": "outbox",
+   "question": "Почему нельзя потом найти переводы без уведомления — ведь перевод в базе есть?",
+   "status": "full"
+  },
+  {
+   "id": "no5",
+   "topic": "outbox",
+   "question": "Как событие могло уйти до того, как база проверила, хватает ли денег?",
+   "status": "full"
+  },
+  {
+   "id": "no6",
+   "topic": "outbox",
+   "question": "Что такое блокировка счёта и сколько другие переводы будут ждать?",
+   "status": "full"
+  },
+  {
+   "id": "no7",
+   "topic": "outbox",
+   "question": "Что такое «тип события» и в каком виде хранится содержимое?",
+   "status": "partly"
+  },
+  {
+   "id": "no8",
+   "topic": "outbox",
+   "question": "Где считается число попыток и что будет после большого их числа?",
+   "status": "full"
+  },
+  {
+   "id": "no9",
+   "topic": "outbox",
+   "question": "Что будет, если ночной отчёт выбирает переводы, а некоторые изменились после выборки — это всё ещё не требует outbox?",
+   "status": "none"
+  },
+  {
+   "id": "no10",
+   "topic": "outbox",
+   "question": "Почему раз в секунду — что изменится, если чаще или реже?",
+   "status": "partly"
+  },
+  {
+   "id": "no11",
+   "topic": "outbox",
+   "question": "Как брокер даёт это подтверждение и сколько relay его ждёт?",
+   "status": "full"
+  },
+  {
+   "id": "no12",
+   "topic": "outbox",
+   "question": "Что значит «видит только строки завершённых транзакций» — кто это обеспечивает?",
+   "status": "partly"
+  },
+  {
+   "id": "no13",
+   "topic": "outbox",
+   "question": "Почему дубль всегда лучше потери — а если получатель не умеет узнавать дубли?",
+   "status": "partly"
+  },
+  {
+   "id": "no14",
+   "topic": "outbox",
+   "question": "Где получатель хранит обработанные номера и сколько времени?",
+   "status": "full"
+  },
+  {
+   "id": "no15",
+   "topic": "outbox",
+   "question": "Что такое SELECT и FOR UPDATE SKIP LOCKED простыми словами: что значит «блокирует строки»?",
+   "status": "full"
+  },
+  {
+   "id": "no16",
+   "topic": "outbox",
+   "question": "«Заметит позже» — это через сколько: минуты, часы? И что всё это время со строками?",
+   "status": "partly"
+  },
+  {
+   "id": "no17",
+   "topic": "outbox",
+   "question": "Почему номер выдаётся в начале, а строка становится видна только после commit?",
+   "status": "partly"
+  },
+  {
+   "id": "no18",
+   "topic": "outbox",
+   "question": "Что значит «мы повторили это» — что именно проверили и кто «мы»?",
+   "status": "partly"
+  },
+  {
+   "id": "no19",
+   "topic": "outbox",
+   "question": "Что такое «ключ сообщения» и как он помогает брокеру держать события вместе?",
+   "status": "full"
+  },
+  {
+   "id": "no20",
+   "topic": "outbox",
+   "question": "Что получатель делает, если версия 2 пришла раньше версии 1?",
+   "status": "full"
+  },
+  {
+   "id": "no21",
+   "topic": "outbox",
+   "question": "Что такое WAL и откуда в нём берутся события, если это служебный журнал базы?",
+   "status": "full"
+  },
+  {
+   "id": "no22",
+   "topic": "outbox",
+   "question": "Как ограничить этот рост журнала и заметить, что Debezium остановился?",
+   "status": "none"
+  },
+  {
+   "id": "no23",
+   "topic": "outbox",
+   "question": "Что значит «опрос заметно нагружает базу» — по какой цифре это понять?",
+   "status": "none"
+  },
+  {
+   "id": "no24",
+   "topic": "outbox",
+   "question": "Что такое «проверять остаток по событиям» и откуда тогда брать остаток перед списанием?",
+   "status": "full"
+  },
+  {
+   "id": "no25",
+   "topic": "outbox",
+   "question": "Что такое NOTIFY и кто его посылает?",
+   "status": "full"
+  },
+  {
+   "id": "no26",
+   "topic": "outbox",
+   "question": "Как потом удалить личные данные из чужих баз по просьбе клиента?",
+   "status": "none"
+  },
+  {
+   "id": "no27",
+   "topic": "outbox",
+   "question": "Кто и как решает, слать ли опоздавшую SMS, и можно ли это настроить заранее?",
+   "status": "partly"
+  },
+  {
+   "id": "no28",
+   "topic": "outbox",
+   "question": "Сколько это «несколько попыток» и что такое failed_at — колонка, которой не было в списке колонок?",
+   "status": "partly"
+  },
+  {
+   "id": "no29",
+   "topic": "outbox",
+   "question": "Что будет, если E1 исправить нельзя — E2 застрянет навсегда?",
+   "status": "partly"
+  },
+  {
+   "id": "no30",
+   "topic": "outbox",
+   "question": "Почему relay держит транзакцию открытой, пока ждёт брокера, — разве выборка строк не закончилась?",
+   "status": "full"
+  },
+  {
+   "id": "no31",
+   "topic": "outbox",
+   "question": "Что такое таймаут и rollback здесь: что именно откатывается, если сообщение уже могло дойти?",
+   "status": "full"
+  },
+  {
+   "id": "no32",
+   "topic": "outbox",
+   "question": "Что такое «растянет журнал базы» и что значит «удалять небольшими пачками»?",
+   "status": "partly"
+  },
+  {
+   "id": "no33",
+   "topic": "outbox",
+   "question": "Что значит «индекс только по неотправленным» и что за «архив»?",
+   "status": "partly"
+  },
+  {
+   "id": "no34",
+   "topic": "outbox",
+   "question": "Что делать, когда тревога сработала: кто получает и что проверяет?",
+   "status": "full"
+  },
+  {
+   "id": "no35",
+   "topic": "outbox",
+   "question": "Что значит «восстановили из копии» и как вообще перевод может исчезнуть из базы, если деньги уже переведены?",
+   "status": "partly"
+  },
+  {
+   "id": "no36",
+   "topic": "outbox",
+   "question": "Что такое «журнал брокера» и что делать, если брокер уже удалил старые события?",
+   "status": "partly"
+  },
+  {
+   "id": "no37",
+   "topic": "outbox",
+   "question": "Что такое уникальное ограничение и как оно «не пропускает» второе E1 — ошибкой?",
+   "status": "full"
+  },
+  {
+   "id": "no38",
+   "topic": "outbox",
+   "question": "Что такое «перевод в другой банк атомарным» — что может произойти, если он не атомарный?",
+   "status": "full"
+  },
+  {
+   "id": "no39",
+   "topic": "outbox",
+   "question": "Почему две транзакции, завершённые в обратном порядке, должны дать обе строки и что значит «открой две транзакции» руками?",
+   "status": "full"
+  },
+  {
+   "id": "no40",
+   "topic": "outbox",
+   "question": "Что такое «соединение» с базой и как программа узнаёт, что две записи идут через одно и то же?",
+   "status": "partly"
+  },
+  {
+   "id": "ns1",
+   "topic": "saga",
+   "question": "Если результат шага «сохраняется сразу», кто видит его раньше, чем закончился весь процесс?",
+   "status": "full"
+  },
+  {
+   "id": "ns2",
+   "topic": "saga",
+   "question": "Что делать, если ответ просто пропал и ясного отказа так и нет?",
+   "status": "full"
+  },
+  {
+   "id": "ns3",
+   "topic": "saga",
+   "question": "Где живёт координатор: в банке-отправителе, и кто его пишет?",
+   "status": "partly"
+  },
+  {
+   "id": "ns4",
+   "topic": "saga",
+   "question": "Что такое резерв в базе — отдельная запись или поле, и кто высчитывает «доступно 7000»?",
+   "status": "full"
+  },
+  {
+   "id": "ns5",
+   "topic": "saga",
+   "question": "Что значит статусы sending, posted, rejected: где они хранятся и кто их меняет?",
+   "status": "full"
+  },
+  {
+   "id": "ns6",
+   "topic": "saga",
+   "question": "Как банк узнаёт повтор по нашему ID и все ли банки это умеют?",
+   "status": "full"
+  },
+  {
+   "id": "ns7",
+   "topic": "saga",
+   "question": "Что такое «сверка» и зачем для неё номер банка?",
+   "status": "partly"
+  },
+  {
+   "id": "ns8",
+   "topic": "saga",
+   "question": "Что значит «другие запросы успели увидеть остаток 7000» и почему это мешает просто сделать rollback?",
+   "status": "full"
+  },
+  {
+   "id": "ns9",
+   "topic": "saga",
+   "question": "Что такое блокировки и почему участники ждут, если координатор пропал, а не отменяют сами?",
+   "status": "partly"
+  },
+  {
+   "id": "ns10",
+   "topic": "saga",
+   "question": "Кто «отвечает за продукт» и можно ли клиенту отменить перевод, пока он «выполняется»?",
+   "status": "partly"
+  },
+  {
+   "id": "ns11",
+   "topic": "saga",
+   "question": "Что такое «команда для следующего шага» в outbox — кто её читает и выполняет?",
+   "status": "full"
+  },
+  {
+   "id": "ns12",
+   "topic": "saga",
+   "question": "Почему постоянная saga между своими сервисами — плохой знак: что тогда переделывать?",
+   "status": "full"
+  },
+  {
+   "id": "ns13",
+   "topic": "saga",
+   "question": "Что такое «просроченное время» и кто эта «другая копия»?",
+   "status": "full"
+  },
+  {
+   "id": "ns14",
+   "topic": "saga",
+   "question": "Что делать, если банк на запрос по ID отвечает «не знаю такого»: значит ли это, что запрос не ушёл?",
+   "status": "none"
+  },
+  {
+   "id": "ns15",
+   "topic": "saga",
+   "question": "Что будет с переводом, если координатор долго не поднимается, а деньги уже отложены?",
+   "status": "full"
+  },
+  {
+   "id": "ns16",
+   "topic": "saga",
+   "question": "Как сервис отправки «слышит» событие и что будет, если он в это время выключен?",
+   "status": "full"
+  },
+  {
+   "id": "ns17",
+   "topic": "saga",
+   "question": "Откуда известно, что согласие банка принять перевод уже нельзя отменить — это правило или договор?",
+   "status": "full"
+  },
+  {
+   "id": "ns18",
+   "topic": "saga",
+   "question": "Сколько продолжать повторять и что клиенту видно всё это время?",
+   "status": "full"
+  },
+  {
+   "id": "ns19",
+   "topic": "saga",
+   "question": "Что такое «законный отказ» и чем он отличается от обычной ошибки?",
+   "status": "partly"
+  },
+  {
+   "id": "ns20",
+   "topic": "saga",
+   "question": "Что такое «просить другой банк о возврате» — как это делается и что если он отказал?",
+   "status": "full"
+  },
+  {
+   "id": "ns21",
+   "topic": "saga",
+   "question": "Что значит «semantic lock»: кто проверяет доступные 7000 и как гарантировать, что все программы это делают?",
+   "status": "partly"
+  },
+  {
+   "id": "ns22",
+   "topic": "saga",
+   "question": "Что значит «повтори отправку, только если банк узнаёт повторы по ID» — откуда это знать заранее и чем повтор опасен иначе?",
+   "status": "full"
+  },
+  {
+   "id": "ns23",
+   "topic": "saga",
+   "question": "Что делает человек, которому передали перевод, и что за «срок из договора», если договора нет?",
+   "status": "partly"
+  },
+  {
+   "id": "ns24",
+   "topic": "saga",
+   "question": "Что такое выписка и что если перевод в ней появится уже после снятия резерва?",
+   "status": "full"
+  },
+  {
+   "id": "ns25",
+   "topic": "saga",
+   "question": "Что такое R1, held и released и откуда у резерва номер?",
+   "status": "partly"
+  },
+  {
+   "id": "ns26",
+   "topic": "saga",
+   "question": "Почему изменится 0 строк и как программа должна на это реагировать?",
+   "status": "full"
+  },
+  {
+   "id": "ns27",
+   "topic": "saga",
+   "question": "Что такое «промежуточная система» и как она может отказать, когда деньги ушли?",
+   "status": "none"
+  },
+  {
+   "id": "ns28",
+   "topic": "saga",
+   "question": "Что значит «оформи списание отдельной операцией», если у клиента уже не хватает денег?",
+   "status": "full"
+  },
+  {
+   "id": "ns29",
+   "topic": "saga",
+   "question": "Что значит «повторять, чтобы не мешать восстановиться», и сколько раз повторять до человека?",
+   "status": "partly"
+  },
+  {
+   "id": "ns30",
+   "topic": "saga",
+   "question": "Кто и где записывает «обратим сам, с чужого согласия или необратим», и что с этим делает программа?",
+   "status": "partly"
+  },
+  {
+   "id": "ns31",
+   "topic": "saga",
+   "question": "Как одна saga может записать старое значение остатка — разве база не защищает от этого сама?",
+   "status": "full"
+  },
+  {
+   "id": "ns32",
+   "topic": "saga",
+   "question": "Что такое version = 5: откуда это число и что за колонка version?",
+   "status": "full"
+  },
+  {
+   "id": "ns33",
+   "topic": "saga",
+   "question": "Что такое cancel_requested и что будет, если банк вообще не принимает отмену?",
+   "status": "partly"
+  },
+  {
+   "id": "ns34",
+   "topic": "saga",
+   "question": "Сколько участник должен помнить отмену и где он это хранит?",
+   "status": "none"
+  },
+  {
+   "id": "ns35",
+   "topic": "saga",
+   "question": "Что значит «занято до 12:05», если первая копия не упала, а просто работает дольше?",
+   "status": "partly"
+  },
+  {
+   "id": "ns36",
+   "topic": "saga",
+   "question": "Как проверить, не ушёл ли перевод, если saga для этого резерва не осталось и нет ID банка?",
+   "status": "partly"
+  },
+  {
+   "id": "ns37",
+   "topic": "saga",
+   "question": "Что такое «соответствие шагов» и «отдельная проверенная команда» — кто её запускает?",
+   "status": "partly"
+  },
+  {
+   "id": "ns38",
+   "topic": "saga",
+   "question": "Что такое «наш журнал» и строка в выписке банка, и что если выписка приходит с опозданием?",
+   "status": "partly"
+  },
+  {
+   "id": "ns39",
+   "topic": "saga",
+   "question": "Что значит «отложить товар» и что будет, если покупатель не оплатил — сколько товар держать?",
+   "status": "partly"
+  },
+  {
+   "id": "ns40",
+   "topic": "saga",
+   "question": "Что такое журнал проводок и проводка?",
+   "status": "full"
+  }
+ ],
+ "fresh-2": [
+  {
+   "id": "td1",
+   "topic": "delivery",
+   "question": "Что такое программа-посредник: между кем и кем она стоит и что делает сама?",
+   "status": "full"
+  },
+  {
+   "id": "td2",
+   "topic": "delivery",
+   "question": "Как база узнаёт, что программа пропала?",
+   "status": "full"
+  },
+  {
+   "id": "td3",
+   "topic": "delivery",
+   "question": "Что это за срок, по истечении которого брокер поймёт, что получатель пропал?",
+   "status": "full"
+  },
+  {
+   "id": "td4",
+   "topic": "delivery",
+   "question": "Что случится с сообщением, если получатель не вернётся до конца заданного срока?",
+   "status": "full"
+  },
+  {
+   "id": "td5",
+   "topic": "delivery",
+   "question": "Что такое Amazon SQS?",
+   "status": "partly"
+  },
+  {
+   "id": "td6",
+   "topic": "delivery",
+   "question": "Почему срок ожидания должен быть заметно больше обычного ответа брокера?",
+   "status": "partly"
+  },
+  {
+   "id": "td7",
+   "topic": "delivery",
+   "question": "Зачем увеличивать паузы между повторами?",
+   "status": "full"
+  },
+  {
+   "id": "td8",
+   "topic": "delivery",
+   "question": "Как по номеру отправителя и номерам его сообщений Kafka замечает повтор?",
+   "status": "partly"
+  },
+  {
+   "id": "td9",
+   "topic": "delivery",
+   "question": "Почему достаточно, чтобы сообщение было на двух серверах из трёх, а не на одном?",
+   "status": "full"
+  },
+  {
+   "id": "td10",
+   "topic": "delivery",
+   "question": "Что означает настройка acks=all у отправителя?",
+   "status": "partly"
+  },
+  {
+   "id": "td11",
+   "topic": "delivery",
+   "question": "Почему значения настроек нельзя брать из памятки?",
+   "status": "none"
+  },
+  {
+   "id": "td12",
+   "topic": "delivery",
+   "question": "Почему «ровно один раз» не может распространяться до телефона клиента?",
+   "status": "full"
+  },
+  {
+   "id": "td13",
+   "topic": "delivery",
+   "question": "Что такое outbox?",
+   "status": "full"
+  },
+  {
+   "id": "td14",
+   "topic": "delivery",
+   "question": "Что такое уникальное ограничение в базе?",
+   "status": "full"
+  },
+  {
+   "id": "td15",
+   "topic": "delivery",
+   "question": "Что делает программа, если при ежедневном сравнении находит перевод без строки отчёта?",
+   "status": "partly"
+  },
+  {
+   "id": "td16",
+   "topic": "delivery",
+   "question": "Что значит «добавит 0 строк»: это ошибка или обычный результат?",
+   "status": "full"
+  },
+  {
+   "id": "td17",
+   "topic": "delivery",
+   "question": "Насколько старыми должны быть строки processed, чтобы их можно было удалять?",
+   "status": "full"
+  },
+  {
+   "id": "td18",
+   "topic": "delivery",
+   "question": "Что такое UUID?",
+   "status": "full"
+  },
+  {
+   "id": "td19",
+   "topic": "delivery",
+   "question": "Почему чужую незавершённую запись не видно другой транзакции?",
+   "status": "partly"
+  },
+  {
+   "id": "td20",
+   "topic": "delivery",
+   "question": "Что такое поле, которое SMS-сервис отвёл для номера E1?",
+   "status": "partly"
+  },
+  {
+   "id": "td21",
+   "topic": "delivery",
+   "question": "Как узнать исход действия у внешней системы?",
+   "status": "full"
+  },
+  {
+   "id": "td22",
+   "topic": "delivery",
+   "question": "Что значит, что Amazon SQS «прячет» выданное сообщение: от кого и зачем?",
+   "status": "partly"
+  },
+  {
+   "id": "td23",
+   "topic": "delivery",
+   "question": "Почему позиция «читать строку 105» означает, что строки до 104 обработаны, а не только прочитаны?",
+   "status": "full"
+  },
+  {
+   "id": "td24",
+   "topic": "delivery",
+   "question": "Что будет, если разделов выбрали слишком мало?",
+   "status": "full"
+  },
+  {
+   "id": "td25",
+   "topic": "delivery",
+   "question": "Что такое завершённая транзакция Kafka и чем она отличается от отменённой?",
+   "status": "full"
+  },
+  {
+   "id": "td26",
+   "topic": "delivery",
+   "question": "Почему после добавления разделов тот же ключ может попасть в другой раздел?",
+   "status": "full"
+  },
+  {
+   "id": "td27",
+   "topic": "delivery",
+   "question": "Откуда взялось −3000, если речь о событии «возвращён»?",
+   "status": "partly"
+  },
+  {
+   "id": "td28",
+   "topic": "delivery",
+   "question": "Что такое отдельная очередь ошибок: где она находится и кто из неё читает?",
+   "status": "partly"
+  },
+  {
+   "id": "td29",
+   "topic": "delivery",
+   "question": "Что означают команды nack и reject?",
+   "status": "partly"
+  },
+  {
+   "id": "td30",
+   "topic": "delivery",
+   "question": "Почему в правиле выбраны именно 10 ошибок подряд и пауза 30 секунд?",
+   "status": "partly"
+  },
+  {
+   "id": "td31",
+   "topic": "delivery",
+   "question": "Как получатель сравнивает версии, чтобы решить, применять ли вернувшееся E1?",
+   "status": "full"
+  },
+  {
+   "id": "td32",
+   "topic": "delivery",
+   "question": "Как может результат сам содержать event_id?",
+   "status": "partly"
+  },
+  {
+   "id": "td33",
+   "topic": "delivery",
+   "question": "Почему очищать строки отчёта и номера нужно одной транзакцией?",
+   "status": "partly"
+  },
+  {
+   "id": "td34",
+   "topic": "delivery",
+   "question": "Что значит вынести долгую работу: кто потом её выполняет?",
+   "status": "partly"
+  },
+  {
+   "id": "td35",
+   "topic": "delivery",
+   "question": "Что такое «первый пробел» в готовых строках?",
+   "status": "full"
+  },
+  {
+   "id": "td36",
+   "topic": "delivery",
+   "question": "Почему событий может не быть, если переводы идут?",
+   "status": "full"
+  },
+  {
+   "id": "td37",
+   "topic": "delivery",
+   "question": "Почему поле, пока его кто-то читает, нельзя удалить?",
+   "status": "partly"
+  },
+  {
+   "id": "td38",
+   "topic": "delivery",
+   "question": "Что такое код ответа 200 и чем он отличается от ответа с ошибкой?",
+   "status": "full"
+  },
+  {
+   "id": "td39",
+   "topic": "delivery",
+   "question": "Что такое общий секрет и как он есть и у банка, и у нас?",
+   "status": "full"
+  },
+  {
+   "id": "td40",
+   "topic": "delivery",
+   "question": "Что такое группа, которой ставят позицию «конец журнала»?",
+   "status": "full"
+  },
+  {
+   "id": "to1",
+   "topic": "outbox",
+   "question": "Что значит, что relay «настраивает» команда, а не пишет: бывают ли готовые такие программы?",
+   "status": "full"
+  },
+  {
+   "id": "to2",
+   "topic": "outbox",
+   "question": "Зачем получателю event_id, если у строки уже есть номер?",
+   "status": "partly"
+  },
+  {
+   "id": "to3",
+   "topic": "outbox",
+   "question": "Что значит «след в базе, что событие не ушло»: как он выглядел бы?",
+   "status": "full"
+  },
+  {
+   "id": "to4",
+   "topic": "outbox",
+   "question": "Почему база может откатить перевод, когда событие уже отправляется?",
+   "status": "full"
+  },
+  {
+   "id": "to5",
+   "topic": "outbox",
+   "question": "Что такое блокировка счёта?",
+   "status": "full"
+  },
+  {
+   "id": "to6",
+   "topic": "outbox",
+   "question": "Что такое версия перевода и чем она отличается от номера T1?",
+   "status": "full"
+  },
+  {
+   "id": "to7",
+   "topic": "outbox",
+   "question": "Кто и по какому признаку признаёт строку ошибочной?",
+   "status": "full"
+  },
+  {
+   "id": "to8",
+   "topic": "outbox",
+   "question": "Как ночной отчёт узнаёт, что вчерашний перевод позже изменился?",
+   "status": "none"
+  },
+  {
+   "id": "to9",
+   "topic": "outbox",
+   "question": "Что такое подтверждение брокера, что он сохранил событие?",
+   "status": "full"
+  },
+  {
+   "id": "to10",
+   "topic": "outbox",
+   "question": "Что такое незавершённая транзакция и почему база не показывает relay её строки?",
+   "status": "partly"
+  },
+  {
+   "id": "to11",
+   "topic": "outbox",
+   "question": "Откуда получатель знает, что номер E1 он уже обрабатывал?",
+   "status": "full"
+  },
+  {
+   "id": "to12",
+   "topic": "outbox",
+   "question": "Почему дубль считается безопасным, а потеря нет?",
+   "status": "full"
+  },
+  {
+   "id": "to13",
+   "topic": "outbox",
+   "question": "Что означают слова FOR UPDATE SKIP LOCKED в этом запросе?",
+   "status": "full"
+  },
+  {
+   "id": "to14",
+   "topic": "outbox",
+   "question": "Как ограничить простой транзакции: что произойдёт, когда минута пройдёт?",
+   "status": "partly"
+  },
+  {
+   "id": "to15",
+   "topic": "outbox",
+   "question": "Что такое INSERT?",
+   "status": "full"
+  },
+  {
+   "id": "to16",
+   "topic": "outbox",
+   "question": "Что именно было проверено в PostgreSQL 16?",
+   "status": "full"
+  },
+  {
+   "id": "to17",
+   "topic": "outbox",
+   "question": "Что такое ключ сообщения?",
+   "status": "full"
+  },
+  {
+   "id": "to18",
+   "topic": "outbox",
+   "question": "Что такое WAL: чем этот журнал отличается от самой таблицы?",
+   "status": "full"
+  },
+  {
+   "id": "to19",
+   "topic": "outbox",
+   "question": "Что такое предел max_slot_wal_keep_size?",
+   "status": "full"
+  },
+  {
+   "id": "to20",
+   "topic": "outbox",
+   "question": "Как измерить, какую долю времени базы забирает опрос?",
+   "status": "none"
+  },
+  {
+   "id": "to21",
+   "topic": "outbox",
+   "question": "Почему при чтении журнала никто не заполняет sent_at?",
+   "status": "partly"
+  },
+  {
+   "id": "to22",
+   "topic": "outbox",
+   "question": "Что такое сигнал NOTIFY и кто его посылает?",
+   "status": "full"
+  },
+  {
+   "id": "to23",
+   "topic": "outbox",
+   "question": "Что такое API банка?",
+   "status": "full"
+  },
+  {
+   "id": "to24",
+   "topic": "outbox",
+   "question": "Почему личные данные труднее защитить, когда они лежат в чужих базах?",
+   "status": "partly"
+  },
+  {
+   "id": "to25",
+   "topic": "outbox",
+   "question": "Кто такой владелец продукта?",
+   "status": "partly"
+  },
+  {
+   "id": "to26",
+   "topic": "outbox",
+   "question": "Почему после 10 неудачных попыток строку можно перестать отправлять, если событие всё ещё нужно получателям?",
+   "status": "full"
+  },
+  {
+   "id": "to27",
+   "topic": "outbox",
+   "question": "Как отличить, что не уходит ни одна строка из-за брокера, а не из-за самой строки?",
+   "status": "full"
+  },
+  {
+   "id": "to28",
+   "topic": "outbox",
+   "question": "Как человек «отмечает» E1 пропущенным: что он меняет в таблице?",
+   "status": "none"
+  },
+  {
+   "id": "to29",
+   "topic": "outbox",
+   "question": "Почему PostgreSQL при изменении оставляет старую версию строки?",
+   "status": "full"
+  },
+  {
+   "id": "to30",
+   "topic": "outbox",
+   "question": "Что такое таймаут?",
+   "status": "full"
+  },
+  {
+   "id": "to31",
+   "topic": "outbox",
+   "question": "Почему один огромный DELETE надолго занимает диск?",
+   "status": "none"
+  },
+  {
+   "id": "to32",
+   "topic": "outbox",
+   "question": "Как создать индекс только по неотправленным строкам?",
+   "status": "partly"
+  },
+  {
+   "id": "to33",
+   "topic": "outbox",
+   "question": "Какие строки называются придержанными?",
+   "status": "partly"
+  },
+  {
+   "id": "to34",
+   "topic": "outbox",
+   "question": "Почему события уже ушли, а переводов в восстановленной копии нет?",
+   "status": "full"
+  },
+  {
+   "id": "to35",
+   "topic": "outbox",
+   "question": "Что такое копия, которая непрерывно досылает журнал базы?",
+   "status": "partly"
+  },
+  {
+   "id": "to36",
+   "topic": "outbox",
+   "question": "Что такое таблица inbox: какие записи в ней лежат?",
+   "status": "full"
+  },
+  {
+   "id": "to37",
+   "topic": "outbox",
+   "question": "Почему перевод в другой банк не может быть атомарным в одной нашей транзакции с outbox?",
+   "status": "full"
+  },
+  {
+   "id": "to38",
+   "topic": "outbox",
+   "question": "Какую ошибку с последним номером ловит этот тест?",
+   "status": "full"
+  },
+  {
+   "id": "to39",
+   "topic": "outbox",
+   "question": "Что значит «записываться через то же соединение»: что такое соединение с базой?",
+   "status": "full"
+  },
+  {
+   "id": "to40",
+   "topic": "outbox",
+   "question": "Что такое команды BEGIN и COMMIT в коде?",
+   "status": "full"
+  },
+  {
+   "id": "ts1",
+   "topic": "saga",
+   "question": "Что значит, что результат шага сохраняется сразу: можно ли его потом отменить?",
+   "status": "full"
+  },
+  {
+   "id": "ts2",
+   "topic": "saga",
+   "question": "Почему у сервиса обычно своя база?",
+   "status": "none"
+  },
+  {
+   "id": "ts3",
+   "topic": "saga",
+   "question": "Что такое резерв: где записано, что 3000 «заняты под T1»?",
+   "status": "full"
+  },
+  {
+   "id": "ts4",
+   "topic": "saga",
+   "question": "Что такое этап sending и чем он отличается от статуса pending?",
+   "status": "full"
+  },
+  {
+   "id": "ts5",
+   "topic": "saga",
+   "question": "Почему ID для банка нужно сохранить до первого вызова, а не после?",
+   "status": "full"
+  },
+  {
+   "id": "ts6",
+   "topic": "saga",
+   "question": "Что такое сверка?",
+   "status": "full"
+  },
+  {
+   "id": "ts7",
+   "topic": "saga",
+   "question": "Кто и где мог увидеть остаток 7000?",
+   "status": "full"
+  },
+  {
+   "id": "ts8",
+   "topic": "saga",
+   "question": "Что значит, что участники «держат блокировки»?",
+   "status": "full"
+  },
+  {
+   "id": "ts9",
+   "topic": "saga",
+   "question": "Почему клиенту нужно показывать промежуточное состояние, а не скрыть его до конца?",
+   "status": "full"
+  },
+  {
+   "id": "ts10",
+   "topic": "saga",
+   "question": "Что такое outbox?",
+   "status": "full"
+  },
+  {
+   "id": "ts11",
+   "topic": "saga",
+   "question": "Что значит, что граница между сервисами «своя», а не настоящая?",
+   "status": "full"
+  },
+  {
+   "id": "ts12",
+   "topic": "saga",
+   "question": "Как «спросить банк по ID»: что банк на это отвечает?",
+   "status": "full"
+  },
+  {
+   "id": "ts13",
+   "topic": "saga",
+   "question": "Как начатый перевод продолжится после того, как координатор упал?",
+   "status": "full"
+  },
+  {
+   "id": "ts14",
+   "topic": "saga",
+   "question": "Что значит, что новый шаг меняет несколько сервисов?",
+   "status": "partly"
+  },
+  {
+   "id": "ts15",
+   "topic": "saga",
+   "question": "Что значит, что отчёты «слушают» событие?",
+   "status": "full"
+  },
+  {
+   "id": "ts16",
+   "topic": "saga",
+   "question": "Что считается окончательным отказом?",
+   "status": "full"
+  },
+  {
+   "id": "ts17",
+   "topic": "saga",
+   "question": "Почему после согласия банка причина сбоя обычно у нас?",
+   "status": "partly"
+  },
+  {
+   "id": "ts18",
+   "topic": "saga",
+   "question": "Кто проверяет лимит: наш банк или другой?",
+   "status": "partly"
+  },
+  {
+   "id": "ts19",
+   "topic": "saga",
+   "question": "Что значит «одной командой проверяет и уменьшает»: почему нельзя двумя?",
+   "status": "full"
+  },
+  {
+   "id": "ts20",
+   "topic": "saga",
+   "question": "Что такое таймаут?",
+   "status": "full"
+  },
+  {
+   "id": "ts21",
+   "topic": "saga",
+   "question": "Как по выписке понять, что найденная в ней операция — именно перевод T1?",
+   "status": "full"
+  },
+  {
+   "id": "ts22",
+   "topic": "saga",
+   "question": "Что такое база банка «для чтения» и почему она может отставать?",
+   "status": "full"
+  },
+  {
+   "id": "ts23",
+   "topic": "saga",
+   "question": "Что такое номер резерва R1 и чем он отличается от номера перевода T1?",
+   "status": "full"
+  },
+  {
+   "id": "ts24",
+   "topic": "saga",
+   "question": "Что такое посредник между банками?",
+   "status": "partly"
+  },
+  {
+   "id": "ts25",
+   "topic": "saga",
+   "question": "Что такое растущая пауза между повторами?",
+   "status": "full"
+  },
+  {
+   "id": "ts26",
+   "topic": "saga",
+   "question": "Почему у банка может не быть права забрать деньги со счёта получателя?",
+   "status": "partly"
+  },
+  {
+   "id": "ts27",
+   "topic": "saga",
+   "question": "Как первая saga может записать старое значение остатка: что именно она пишет?",
+   "status": "full"
+  },
+  {
+   "id": "ts28",
+   "topic": "saga",
+   "question": "Что такое version в этой команде и кто увеличивает это число?",
+   "status": "full"
+  },
+  {
+   "id": "ts29",
+   "topic": "saga",
+   "question": "Что делает координатор с отметкой cancel_requested, когда приходит ответ «принял»?",
+   "status": "full"
+  },
+  {
+   "id": "ts30",
+   "topic": "saga",
+   "question": "Почему после неполученного ответа координатор посылает отмену, если таймаут не говорит, выполнена ли команда?",
+   "status": "partly"
+  },
+  {
+   "id": "ts31",
+   "topic": "saga",
+   "question": "Как узнать, на сколько самое большее может задержаться команда?",
+   "status": "partly"
+  },
+  {
+   "id": "ts32",
+   "topic": "saga",
+   "question": "Что значит «копия пишет в строку „занято до 12:05“»: что это за строка?",
+   "status": "full"
+  },
+  {
+   "id": "ts33",
+   "topic": "saga",
+   "question": "Что значит менять статус «с условием на старый»?",
+   "status": "full"
+  },
+  {
+   "id": "ts34",
+   "topic": "saga",
+   "question": "Что такое журнал программы?",
+   "status": "full"
+  },
+  {
+   "id": "ts35",
+   "topic": "saga",
+   "question": "Что значит, что новый код «не поймёт» строку?",
+   "status": "full"
+  },
+  {
+   "id": "ts36",
+   "topic": "saga",
+   "question": "Что такое скрипт, который запускают один раз?",
+   "status": "partly"
+  },
+  {
+   "id": "ts37",
+   "topic": "saga",
+   "question": "Что такое журнал проводок?",
+   "status": "full"
+  },
+  {
+   "id": "ts38",
+   "topic": "saga",
+   "question": "Как маленькая учебная программа может заменить настоящий банк при проверке?",
+   "status": "full"
+  },
+  {
+   "id": "ts39",
+   "topic": "saga",
+   "question": "Что значит «отложить товар»?",
+   "status": "full"
+  },
+  {
+   "id": "ts40",
+   "topic": "saga",
+   "question": "Почему смена статуса конкретного резерва защищает от повторного снятия, а прибавление числа нет?",
+   "status": "full"
+  }
+ ],
+ "fresh-3": [
+  {
+   "id": "ud1",
+   "topic": "delivery",
+   "question": "Что значит, что получатель или брокер «падает отдельно»: остальные двое об этом как-то узнают?",
+   "status": "partly"
+  },
+  {
+   "id": "ud2",
+   "topic": "delivery",
+   "question": "Что это за «срок», по истечении которого брокер поймёт, что получатель пропал, и кто его задаёт?",
+   "status": "full"
+  },
+  {
+   "id": "ud3",
+   "topic": "delivery",
+   "question": "Что происходит с сообщением, если получатель не вернулся до конца заданного срока хранения?",
+   "status": "full"
+  },
+  {
+   "id": "ud4",
+   "topic": "delivery",
+   "question": "Что происходит с сообщениями RabbitMQ, пока соединение с получателем закрыто?",
+   "status": "full"
+  },
+  {
+   "id": "ud5",
+   "topic": "delivery",
+   "question": "Что именно означает первое подтверждение (от брокера отправителю), если брокер мог сохранить E1 только в памяти?",
+   "status": "partly"
+  },
+  {
+   "id": "ud6",
+   "topic": "delivery",
+   "question": "Почему событие «лежит в базе» у отправителя: кто и когда его туда записал?",
+   "status": "full"
+  },
+  {
+   "id": "ud7",
+   "topic": "delivery",
+   "question": "Что это за номер, который Kafka даёт запущенному отправителю, и чем он отличается от номера E1?",
+   "status": "full"
+  },
+  {
+   "id": "ud8",
+   "topic": "delivery",
+   "question": "Почему именно два сервера из трёх, а не один?",
+   "status": "full"
+  },
+  {
+   "id": "ud9",
+   "topic": "delivery",
+   "question": "Что значит копия, которая «не отстала»: от чего она может отстать?",
+   "status": "none"
+  },
+  {
+   "id": "ud10",
+   "topic": "delivery",
+   "question": "Что значит «внутри одной системы», если из Kafka в Kafka всё равно участвуют отдельные программы?",
+   "status": "full"
+  },
+  {
+   "id": "ud11",
+   "topic": "delivery",
+   "question": "Кто должен повторить отправку, если отправитель сам упал, не дождавшись ACK брокера?",
+   "status": "full"
+  },
+  {
+   "id": "ud12",
+   "topic": "delivery",
+   "question": "Как отправитель узнаёт, что брокер не нашёл очередь, когда флаг mandatory включён?",
+   "status": "none"
+  },
+  {
+   "id": "ud13",
+   "topic": "delivery",
+   "question": "Что такое уникальное ограничение в базе?",
+   "status": "full"
+  },
+  {
+   "id": "ud14",
+   "topic": "delivery",
+   "question": "Что такое колонка event_id и чем она отличается от номера перевода?",
+   "status": "full"
+  },
+  {
+   "id": "ud15",
+   "topic": "delivery",
+   "question": "Почему отчёт решит, что E1 уже обработано, если он сам его ещё не видел?",
+   "status": "full"
+  },
+  {
+   "id": "ud16",
+   "topic": "delivery",
+   "question": "Что такое PostgreSQL?",
+   "status": "full"
+  },
+  {
+   "id": "ud17",
+   "topic": "delivery",
+   "question": "Что такое UUID?",
+   "status": "partly"
+  },
+  {
+   "id": "ud18",
+   "topic": "delivery",
+   "question": "Почему второй INSERT ждёт первую транзакцию, а не получает сразу «0 строк»?",
+   "status": "full"
+  },
+  {
+   "id": "ud19",
+   "topic": "delivery",
+   "question": "Что такое ключ идемпотентности?",
+   "status": "full"
+  },
+  {
+   "id": "ud20",
+   "topic": "delivery",
+   "question": "Как «узнать исход у внешней системы», если после вызова программа упала и ничего не записала?",
+   "status": "full"
+  },
+  {
+   "id": "ud21",
+   "topic": "delivery",
+   "question": "Почему в SQS удаление сообщения считается подтверждением: кто его удаляет и в какой момент?",
+   "status": "full"
+  },
+  {
+   "id": "ud22",
+   "topic": "delivery",
+   "question": "Откуда Kafka узнаёт, какую позицию сохранить: кто ей это сообщает и когда?",
+   "status": "full"
+  },
+  {
+   "id": "ud23",
+   "topic": "delivery",
+   "question": "По какому признаку сообщения распределяют по шести разделам?",
+   "status": "full"
+  },
+  {
+   "id": "ud24",
+   "topic": "delivery",
+   "question": "Что значит «отметить» строку: это то же самое, что сохранить позицию?",
+   "status": "partly"
+  },
+  {
+   "id": "ud25",
+   "topic": "delivery",
+   "question": "Что такое отменённая транзакция в Kafka, если сообщения из неё уже записаны в журнал?",
+   "status": "full"
+  },
+  {
+   "id": "ud26",
+   "topic": "delivery",
+   "question": "Почему после добавления разделов события перевода T1 могут попасть в другой раздел и чем это плохо для порядка?",
+   "status": "full"
+  },
+  {
+   "id": "ud27",
+   "topic": "delivery",
+   "question": "Где получатель хранит номер версии, с которым сравнивает новое событие?",
+   "status": "none"
+  },
+  {
+   "id": "ud28",
+   "topic": "delivery",
+   "question": "Что такое «оборот» в этом примере?",
+   "status": "partly"
+  },
+  {
+   "id": "ud29",
+   "topic": "delivery",
+   "question": "Что считается «неудачной доставкой» в RabbitMQ?",
+   "status": "partly"
+  },
+  {
+   "id": "ud30",
+   "topic": "delivery",
+   "question": "Что делает настройка overflow=reject-publish и почему без неё режим at-least-once не работает?",
+   "status": "partly"
+  },
+  {
+   "id": "ud31",
+   "topic": "delivery",
+   "question": "Почему останавливают всё чтение после 10 ошибок, а не складывают эти сообщения в очередь ошибок?",
+   "status": "full"
+  },
+  {
+   "id": "ud32",
+   "topic": "delivery",
+   "question": "Что значит «отправить туда, откуда получатель читает обычно»: не увидят ли это сообщение заново и другие получатели?",
+   "status": "partly"
+  },
+  {
+   "id": "ud33",
+   "topic": "delivery",
+   "question": "Почему хранить номера нужно дольше 30 дней: от какого момента считаются эти 30 дней?",
+   "status": "partly"
+  },
+  {
+   "id": "ud34",
+   "topic": "delivery",
+   "question": "Что такое «номера за этот период»: как получатель знает, какие номера событий относятся к какому периоду?",
+   "status": "none"
+  },
+  {
+   "id": "ud35",
+   "topic": "delivery",
+   "question": "Если ACK отправлен, а задачу ещё не выполнили, кто гарантирует, что она не потеряется при падении получателя?",
+   "status": "full"
+  },
+  {
+   "id": "ud36",
+   "topic": "delivery",
+   "question": "Почему позиция «следующая 102» означает, что сохранить дальше нельзя, хотя 103–105 уже готовы?",
+   "status": "full"
+  },
+  {
+   "id": "ud37",
+   "topic": "delivery",
+   "question": "Как программа узнаёт, что переводы были, а событий нет: что и с чем она сравнивает?",
+   "status": "partly"
+  },
+  {
+   "id": "ud38",
+   "topic": "delivery",
+   "question": "Что значит добавить поле «необязательным»?",
+   "status": "none"
+  },
+  {
+   "id": "ud39",
+   "topic": "delivery",
+   "question": "Почему изменённая сумма «ломает» подпись?",
+   "status": "full"
+  },
+  {
+   "id": "ud40",
+   "topic": "delivery",
+   "question": "Что такое «позиция конец журнала» и что значит сбросить на latest?",
+   "status": "full"
+  },
+  {
+   "id": "uo1",
+   "topic": "outbox",
+   "question": "Что значит «сохраняются одной транзакцией», если это два разных действия: перевод и строка события?",
+   "status": "full"
+  },
+  {
+   "id": "uo2",
+   "topic": "outbox",
+   "question": "Что значит, что relay команда «настраивает»: это может быть готовая программа?",
+   "status": "partly"
+  },
+  {
+   "id": "uo3",
+   "topic": "outbox",
+   "question": "Почему номер строки помогает брать именно старые строки первыми?",
+   "status": "partly"
+  },
+  {
+   "id": "uo4",
+   "topic": "outbox",
+   "question": "Почему в базе нет следа, что событие не ушло, если сам перевод там записан?",
+   "status": "partly"
+  },
+  {
+   "id": "uo5",
+   "topic": "outbox",
+   "question": "Почему база может откатить перевод уже после того, как событие о нём отправлено?",
+   "status": "full"
+  },
+  {
+   "id": "uo6",
+   "topic": "outbox",
+   "question": "Что такое второе сообщение «отмена»: кто и кому его посылает?",
+   "status": "partly"
+  },
+  {
+   "id": "uo7",
+   "topic": "outbox",
+   "question": "Что такое блокировка счетов?",
+   "status": "full"
+  },
+  {
+   "id": "uo8",
+   "topic": "outbox",
+   "question": "Что такое версия перевода?",
+   "status": "full"
+  },
+  {
+   "id": "uo9",
+   "topic": "outbox",
+   "question": "Что значит, что строку «признали ошибочной»: кто это делает и по какой причине?",
+   "status": "full"
+  },
+  {
+   "id": "uo10",
+   "topic": "outbox",
+   "question": "Что такое колонка updated_at?",
+   "status": "partly"
+  },
+  {
+   "id": "uo11",
+   "topic": "outbox",
+   "question": "Откуда relay знает, какие строки он уже отправил?",
+   "status": "full"
+  },
+  {
+   "id": "uo12",
+   "topic": "outbox",
+   "question": "Как база определяет, что строка принадлежит незавершённой транзакции, и скрывает её от relay?",
+   "status": "partly"
+  },
+  {
+   "id": "uo13",
+   "topic": "outbox",
+   "question": "Почему потерю события «заметить некому»?",
+   "status": "full"
+  },
+  {
+   "id": "uo14",
+   "topic": "outbox",
+   "question": "Где получатель «помнит» обработанные номера?",
+   "status": "full"
+  },
+  {
+   "id": "uo15",
+   "topic": "outbox",
+   "question": "Что означают слова FOR UPDATE SKIP LOCKED в этом запросе?",
+   "status": "full"
+  },
+  {
+   "id": "uo16",
+   "topic": "outbox",
+   "question": "Что значит «простой транзакции» и почему его нужно ограничивать?",
+   "status": "partly"
+  },
+  {
+   "id": "uo17",
+   "topic": "outbox",
+   "question": "Что такое INSERT?",
+   "status": "full"
+  },
+  {
+   "id": "uo18",
+   "topic": "outbox",
+   "question": "Что именно было проверено в PostgreSQL 16: что строка действительно теряется?",
+   "status": "full"
+  },
+  {
+   "id": "uo19",
+   "topic": "outbox",
+   "question": "Что значит «ключ сообщения» и как он помогает брокеру держать события вместе?",
+   "status": "full"
+  },
+  {
+   "id": "uo20",
+   "topic": "outbox",
+   "question": "Что такое WAL, журнал базы?",
+   "status": "full"
+  },
+  {
+   "id": "uo21",
+   "topic": "outbox",
+   "question": "Что такое max_slot_wal_keep_size?",
+   "status": "full"
+  },
+  {
+   "id": "uo22",
+   "topic": "outbox",
+   "question": "Что значит «слишком рано»: сколько времени отправленные строки нужно хранить на случай пропущенного журнала?",
+   "status": "partly"
+  },
+  {
+   "id": "uo23",
+   "topic": "outbox",
+   "question": "Что такое pg_stat_statements?",
+   "status": "partly"
+  },
+  {
+   "id": "uo24",
+   "topic": "outbox",
+   "question": "Почему программа, читающая журнал, не может заполнить sent_at?",
+   "status": "full"
+  },
+  {
+   "id": "uo25",
+   "topic": "outbox",
+   "question": "Что значит «проверять остаток по событиям» и кто мог бы так делать?",
+   "status": "partly"
+  },
+  {
+   "id": "uo26",
+   "topic": "outbox",
+   "question": "Что значит, что сигнал NOTIFY «не сохраняется»?",
+   "status": "full"
+  },
+  {
+   "id": "uo27",
+   "topic": "outbox",
+   "question": "Почему за защиту личных данных в чужих базах «отвечаем уже не мы», если это мы их туда отправили?",
+   "status": "none"
+  },
+  {
+   "id": "uo28",
+   "topic": "outbox",
+   "question": "Что значит «он видит время события»: как по этому времени сервис SMS решает, отправлять или нет?",
+   "status": "partly"
+  },
+  {
+   "id": "uo29",
+   "topic": "outbox",
+   "question": "Почему пропускать строку начинают именно после 10 отказов?",
+   "status": "partly"
+  },
+  {
+   "id": "uo30",
+   "topic": "outbox",
+   "question": "Кто этот человек, записывающий skipped_at, и каким образом он сообщает получателям итог?",
+   "status": "partly"
+  },
+  {
+   "id": "uo31",
+   "topic": "outbox",
+   "question": "Что такое «старая версия строки» и зачем PostgreSQL её оставляет?",
+   "status": "full"
+  },
+  {
+   "id": "uo32",
+   "topic": "outbox",
+   "question": "Почему после rollback по таймауту возможен дубль, если транзакция отменена?",
+   "status": "full"
+  },
+  {
+   "id": "uo33",
+   "topic": "outbox",
+   "question": "Что такое журнал базы, в который записывается каждое удаление, и почему он занимает диск?",
+   "status": "full"
+  },
+  {
+   "id": "uo34",
+   "topic": "outbox",
+   "question": "Что значит «те, что ждут за ними»: кто и чего ждёт за ошибочными строками?",
+   "status": "full"
+  },
+  {
+   "id": "uo35",
+   "topic": "outbox",
+   "question": "Что такое «число попыток» и кто его увеличивает?",
+   "status": "full"
+  },
+  {
+   "id": "uo36",
+   "topic": "outbox",
+   "question": "Как можно сверить номера переводов с «журналом брокера»: что в нём записано?",
+   "status": "full"
+  },
+  {
+   "id": "uo37",
+   "topic": "outbox",
+   "question": "Что такое уникальное ограничение, из-за которого второе E1 не пройдёт?",
+   "status": "full"
+  },
+  {
+   "id": "uo38",
+   "topic": "outbox",
+   "question": "Почему перевод в другой банк нельзя сделать «либо целиком, либо никак»?",
+   "status": "full"
+  },
+  {
+   "id": "uo39",
+   "topic": "outbox",
+   "question": "Почему при завершении второй транзакции раньше первой строка может потеряться?",
+   "status": "full"
+  },
+  {
+   "id": "uo40",
+   "topic": "outbox",
+   "question": "Что такое «соединение» программы с базой и почему нельзя одной транзакцией охватить два соединения?",
+   "status": "full"
+  },
+  {
+   "id": "us1",
+   "topic": "saga",
+   "question": "Чем ясный отказ отличается от пропавшего ответа?",
+   "status": "full"
+  },
+  {
+   "id": "us2",
+   "topic": "saga",
+   "question": "Почему отдельная база нужна, чтобы другие программы не меняли данные напрямую?",
+   "status": "partly"
+  },
+  {
+   "id": "us3",
+   "topic": "saga",
+   "question": "Почему от события нельзя отказаться?",
+   "status": "full"
+  },
+  {
+   "id": "us4",
+   "topic": "saga",
+   "question": "Что такое резерв: где эта запись хранится и кто её видит?",
+   "status": "full"
+  },
+  {
+   "id": "us5",
+   "topic": "saga",
+   "question": "Что такое статус posted?",
+   "status": "full"
+  },
+  {
+   "id": "us6",
+   "topic": "saga",
+   "question": "Что значит «спрашиваем статус» по ID: все банки это умеют?",
+   "status": "full"
+  },
+  {
+   "id": "us7",
+   "topic": "saga",
+   "question": "Какие «другие запросы» успели увидеть остаток 7000 и почему это делает снятие резерва компенсацией?",
+   "status": "full"
+  },
+  {
+   "id": "us8",
+   "topic": "saga",
+   "question": "Почему двухфазный commit заставляет участников держать блокировки?",
+   "status": "full"
+  },
+  {
+   "id": "us9",
+   "topic": "saga",
+   "question": "Что значит, что клиент может что-то «отменить», пока перевод выполняется?",
+   "status": "full"
+  },
+  {
+   "id": "us10",
+   "topic": "saga",
+   "question": "Что такое outbox?",
+   "status": "full"
+  },
+  {
+   "id": "us11",
+   "topic": "saga",
+   "question": "Что значит «шаг записывают»: в какую таблицу и чем это отличается от выполнения самого шага?",
+   "status": "full"
+  },
+  {
+   "id": "us12",
+   "topic": "saga",
+   "question": "Что такое «просроченное время» у строки?",
+   "status": "full"
+  },
+  {
+   "id": "us13",
+   "topic": "saga",
+   "question": "Как координатор «ждёт ответов», если участник отвечает через несколько часов?",
+   "status": "full"
+  },
+  {
+   "id": "us14",
+   "topic": "saga",
+   "question": "Откуда сервис отправки «услышал» сообщение «резерв готов»?",
+   "status": "partly"
+  },
+  {
+   "id": "us15",
+   "topic": "saga",
+   "question": "Что такое «сроки» в этом контексте: чьи и на что?",
+   "status": "full"
+  },
+  {
+   "id": "us16",
+   "topic": "saga",
+   "question": "Что такое «окончательный отказ» и как отличить его от неокончательного?",
+   "status": "partly"
+  },
+  {
+   "id": "us17",
+   "topic": "saga",
+   "question": "Что означает слово pivot?",
+   "status": "full"
+  },
+  {
+   "id": "us18",
+   "topic": "saga",
+   "question": "Что значит «растущая пауза»?",
+   "status": "full"
+  },
+  {
+   "id": "us19",
+   "topic": "saga",
+   "question": "Что такое проверка лимита: какой лимит и кто его проверяет?",
+   "status": "full"
+  },
+  {
+   "id": "us20",
+   "topic": "saga",
+   "question": "Что значит «одной командой проверяет и уменьшает»?",
+   "status": "full"
+  },
+  {
+   "id": "us21",
+   "topic": "saga",
+   "question": "Что такое этап sending?",
+   "status": "full"
+  },
+  {
+   "id": "us22",
+   "topic": "saga",
+   "question": "Как найти в выписке свой перевод, если банк не отвечает о статусе по нашему ID?",
+   "status": "partly"
+  },
+  {
+   "id": "us23",
+   "topic": "saga",
+   "question": "Что значит, что база банка «для чтения» отстаёт?",
+   "status": "partly"
+  },
+  {
+   "id": "us24",
+   "topic": "saga",
+   "question": "Что такое статусы held и released?",
+   "status": "full"
+  },
+  {
+   "id": "us25",
+   "topic": "saga",
+   "question": "Как посредник может отказать, не дождавшись настоящего ответа банка?",
+   "status": "partly"
+  },
+  {
+   "id": "us26",
+   "topic": "saga",
+   "question": "Кто такой «ответственный» за перевод со статусом «нужен человек»?",
+   "status": "full"
+  },
+  {
+   "id": "us27",
+   "topic": "saga",
+   "question": "Что такое «законное основание», чтобы банк списал деньги у получателя без его согласия?",
+   "status": "none"
+  },
+  {
+   "id": "us28",
+   "topic": "saga",
+   "question": "Как одна saga может записать «старое значение» остатка?",
+   "status": "full"
+  },
+  {
+   "id": "us29",
+   "topic": "saga",
+   "question": "Что такое version и почему она меняется с 5 на 6?",
+   "status": "full"
+  },
+  {
+   "id": "us30",
+   "topic": "saga",
+   "question": "Что происходит со статусом cancel_requested дальше: кто по нему что-то делает?",
+   "status": "full"
+  },
+  {
+   "id": "us31",
+   "topic": "saga",
+   "question": "Что такое API банка?",
+   "status": "full"
+  },
+  {
+   "id": "us32",
+   "topic": "saga",
+   "question": "Почему 3000 останутся отложенными «навсегда» и отмены больше не будет?",
+   "status": "full"
+  },
+  {
+   "id": "us33",
+   "topic": "saga",
+   "question": "Что такое «срок жизни сообщений у брокера»?",
+   "status": "full"
+  },
+  {
+   "id": "us34",
+   "topic": "saga",
+   "question": "Почему две копии программы не могут одновременно записать «занято до 12:05» в одну строку?",
+   "status": "partly"
+  },
+  {
+   "id": "us35",
+   "topic": "saga",
+   "question": "Что такое «условный UPDATE» и почему важно, что изменилась именно 1 строка?",
+   "status": "full"
+  },
+  {
+   "id": "us36",
+   "topic": "saga",
+   "question": "Что такое журнал программы, в котором ищут запрос?",
+   "status": "full"
+  },
+  {
+   "id": "us37",
+   "topic": "saga",
+   "question": "Что значит «довести старые процессы прежними шагами», если старого кода в новой версии нет?",
+   "status": "full"
+  },
+  {
+   "id": "us38",
+   "topic": "saga",
+   "question": "Что такое журнал проводок?",
+   "status": "full"
+  },
+  {
+   "id": "us39",
+   "topic": "saga",
+   "question": "Кто и как возвращает товар в продажу через 15 минут?",
+   "status": "partly"
+  },
+  {
+   "id": "us40",
+   "topic": "saga",
+   "question": "Почему сумма проводок минус активные резервы должна быть равна доступному остатку?",
+   "status": "partly"
+  }
+ ]
+}
