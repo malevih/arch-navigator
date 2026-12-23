@@ -1,0 +1,6173 @@
+{
+ "note": "Вопросы задавали и ответы искали агенты. full: ответ есть целиком, partly: часть, none: нет. where: номера предложений на момент проверки; перечисленные пробелы затем закрыты, замер после этого не повторяли.",
+ "idempotency": [
+  {
+   "id": "d1",
+   "question": "С какими параметрами повторяют запрос и откуда они взялись?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#29",
+     "idempotency#30",
+     "idempotency#31"
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "question": "Что такое область ключа и зачем в неё включают субъекта и тип операции?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#34",
+     "idempotency#35",
+     "idempotency#37"
+    ]
+   }
+  },
+  {
+   "id": "d3",
+   "question": "Чем transfer ID отличается от обычного ID (ключа идемпотентности)?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#40",
+     "idempotency#41",
+     "idempotency#42"
+    ]
+   }
+  },
+  {
+   "id": "d4",
+   "question": "Как проверяется владелец?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#46",
+     "idempotency#48",
+     "idempotency#49"
+    ]
+   }
+  },
+  {
+   "id": "d5",
+   "question": "Кто такой субъект в области ключа?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#36",
+     "word-subject#1"
+    ]
+   }
+  },
+  {
+   "id": "l1",
+   "question": "Что такое счёт в модели: что в нём хранится и где лежит баланс?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-account#1",
+     "ledger#6",
+     "ask-ledger#5"
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "question": "Что такое T1: это ID, который кто-то присвоил, или просто название примера?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-transfer-id#1"
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "question": "Что значит «овердрафта нет»: где и когда проверяется, что денег хватает?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-overdraft#1",
+     "ask-ledger#8"
+    ]
+   }
+  },
+  {
+   "id": "l4",
+   "question": "Что считать одним «намерением» и кто определяет, где кончается одно и начинается другое?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-intent#1",
+     "idempotency#13",
+     "idempotency#16"
+    ]
+   }
+  },
+  {
+   "id": "l5",
+   "question": "Что значит «не меняет результат»: повтор получит тот же ответ или только деньги не спишутся?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#5",
+     "idempotency#6"
+    ]
+   }
+  },
+  {
+   "id": "l6",
+   "question": "Кто такие воркеры и почему они повторяют запросы?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-worker#1"
+    ]
+   }
+  },
+  {
+   "id": "l7",
+   "question": "Что такое «ключ» и чем он отличается от ID операции?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-idempotency#2"
+    ]
+   }
+  },
+  {
+   "id": "l8",
+   "question": "Что такое атомарный барьер и чем он реализуется?",
+   "before": "partly",
+   "after": {
+    "status": "partly",
+    "where": [
+     "idempotency#5",
+     "idempotency#84",
+     "word-unique#1"
+    ],
+    "missing": "Само выражение «атомарный барьер» не объяснено: есть только уникальное ограничение и транзакция."
+   }
+  },
+  {
+   "id": "l9",
+   "question": "Как именно возникает гонка между проверкой ключа и записью?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-idempotency#6"
+    ]
+   }
+  },
+  {
+   "id": "l15",
+   "question": "Что входит в «денежные изменения»?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "transaction#5"
+    ]
+   }
+  },
+  {
+   "id": "l16",
+   "question": "Как технически обеспечивается уникальность ID и что значит зафиксировать её вместе с деньгами в одной транзакции?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-unique#1",
+     "idempotency#38",
+     "idempotency#80"
+    ]
+   }
+  },
+  {
+   "id": "l17",
+   "question": "Где хранятся параметры и исход первого запроса, чтобы с ними сравнить?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#41",
+     "idempotency#60"
+    ]
+   }
+  },
+  {
+   "id": "l18",
+   "question": "Что получит клиент, если параметры не совпали?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#108",
+     "idempotency#111"
+    ]
+   }
+  },
+  {
+   "id": "l19",
+   "question": "Что такое проводки?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-posting#1"
+    ]
+   }
+  },
+  {
+   "id": "l20",
+   "question": "Что получит параллельный повтор после конфликта: ошибку или исход первого перевода? Что для этого должен сделать сервер?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#87",
+     "idempotency#88",
+     "idempotency#89"
+    ]
+   }
+  },
+  {
+   "id": "l21",
+   "question": "Сколько повтор будет ждать и что, если первая транзакция зависла?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#92",
+     "idempotency#93",
+     "idempotency#94"
+    ]
+   }
+  },
+  {
+   "id": "l22",
+   "question": "Как сохранить отказ, если транзакция с отказом откатывается?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#71",
+     "idempotency#72"
+    ]
+   }
+  },
+  {
+   "id": "l23",
+   "question": "Какие отказы считаются окончательными и сохраняются, а какие нет?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#71",
+     "idempotency#72",
+     "idempotency#73"
+    ]
+   }
+  },
+  {
+   "id": "l24",
+   "question": "Как клиент узнаёт, зафиксирован исход или нет?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-idempotency#10",
+     "failure-model#40"
+    ]
+   }
+  },
+  {
+   "id": "l25",
+   "question": "Какие ошибки считаются временными и чем они отличаются от отказа?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-idempotency#11"
+    ]
+   }
+  },
+  {
+   "id": "l26",
+   "question": "Что такое jitter и зачем он нужен?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-jitter#1"
+    ]
+   }
+  },
+  {
+   "id": "l27",
+   "question": "Что делать, когда срок или число повторов исчерпаны, а исход неизвестен?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#39",
+     "failure-model#44",
+     "failure-model#45"
+    ]
+   }
+  },
+  {
+   "id": "l28",
+   "question": "Кто определяет срок удержания ключа и из чего его считать?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#117",
+     "idempotency#118"
+    ]
+   }
+  },
+  {
+   "id": "l29",
+   "question": "Как проверить историю после удаления ключа и по каким данным искать?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-idempotency#12"
+    ]
+   }
+  },
+  {
+   "id": "l30",
+   "question": "3000 — это сумма в центах? Почему не 30.00?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-minor#1",
+     "ask-money#1"
+    ]
+   }
+  },
+  {
+   "id": "l31",
+   "question": "Что значит статус posted и какие ещё бывают статусы?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-status#1"
+    ]
+   }
+  },
+  {
+   "id": "l32",
+   "question": "Как сервер отвечает на конфликт параметров и что происходит с первым переводом?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#108",
+     "idempotency#52"
+    ]
+   }
+  },
+  {
+   "id": "l33",
+   "question": "Как тогда заметить двойное списание, если на сервере всё выглядит правильно?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#135",
+     "idempotency#136"
+    ]
+   }
+  },
+  {
+   "id": "l34",
+   "question": "Где на устройстве хранить ID и когда его можно удалить?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#55",
+     "idempotency#57",
+     "idempotency#58"
+    ]
+   }
+  },
+  {
+   "id": "l35",
+   "question": "Как приложение после перезапуска понимает, какие переводы ещё не завершены?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#55",
+     "idempotency#56"
+    ]
+   }
+  },
+  {
+   "id": "l36",
+   "question": "Как узнать самый поздний возможный повтор?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#118"
+    ]
+   }
+  },
+  {
+   "id": "l37",
+   "question": "Что такое запись перевода и чем она отличается от таблицы ключей?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#40",
+     "idempotency#41"
+    ]
+   }
+  },
+  {
+   "id": "l38",
+   "question": "Почему повтор не может сам довести перевод, если ключ есть, а проводок нет?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#81"
+    ]
+   }
+  },
+  {
+   "id": "l39",
+   "question": "Что такое внешний вызов и почему его нельзя включить в ту же транзакцию?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-external#1",
+     "ask-transaction#10"
+    ]
+   }
+  },
+  {
+   "id": "l40",
+   "question": "Что такое сохранённый этап, и кто и как ищет зависшие операции и проверяет их статус?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-idempotency#13"
+    ]
+   }
+  },
+  {
+   "id": "l41",
+   "question": "Чем идемпотентный эффект отличается от доставки ровно один раз?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#102",
+     "idempotency#103"
+    ]
+   }
+  },
+  {
+   "id": "l42",
+   "question": "Что такое контракт ключей внешней системы и что в нём проверять?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#126"
+    ]
+   }
+  },
+  {
+   "id": "l43",
+   "question": "Что такое ledger и чем он отличается от баланса счёта?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-ledger#1",
+     "ledger#21",
+     "ask-ledger#5"
+    ]
+   }
+  },
+  {
+   "id": "l44",
+   "question": "Как воркер узнаёт, что он «владелец» успешного ID?",
+   "before": "full",
+   "after": {
+    "status": "partly",
+    "where": [
+     "idempotency#87",
+     "idempotency#88",
+     "idempotency#49"
+    ],
+    "missing": "Прямо не сказано, что владелец — тот, чья вставка строки прошла, и как код это видит; описан только проигравший."
+   }
+  },
+  {
+   "id": "l45",
+   "question": "Как технически внедрить потерю ответа и конкурентный повтор в тесте?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#117",
+     "failure-model#118"
+    ]
+   }
+  },
+  {
+   "id": "l46",
+   "question": "Какие именно две проводки должны получиться?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-posting#1"
+    ]
+   }
+  },
+  {
+   "id": "l47",
+   "question": "Как клиент понимает, что нужна новая попытка с новым ID, а не повтор старого?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#16",
+     "idempotency#17"
+    ]
+   }
+  },
+  {
+   "id": "l48",
+   "question": "Как Redis может быть ускорителем и что будет, если он врёт или недоступен?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#98",
+     "idempotency#99",
+     "idempotency#100"
+    ]
+   }
+  },
+  {
+   "id": "l49",
+   "question": "Как переспросить клиента о повторном переводе и по какому признаку сервер или приложение это решают?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#135",
+     "idempotency#138",
+     "idempotency#139"
+    ]
+   }
+  },
+  {
+   "id": "l50",
+   "question": "Что такое отдельная операция возврата и нужен ли ей свой ID?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-reversal#1"
+    ]
+   }
+  },
+  {
+   "id": "l51",
+   "question": "Что делать, если оператор перезапустит сообщение позже выбранного срока?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#119"
+    ]
+   }
+  },
+  {
+   "id": "l52",
+   "question": "Почему после удаления ключа второго списания не будет: что именно его остановит?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-idempotency#12",
+     "idempotency#35"
+    ]
+   }
+  },
+  {
+   "id": "r1",
+   "question": "Что считается неудачным вызовом: ошибка, нет ответа или что-то ещё?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#5"
+    ]
+   }
+  },
+  {
+   "id": "r2",
+   "question": "Кто делает повтор: мой код, библиотека или сервер?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#7",
+     "retry#62"
+    ]
+   }
+  },
+  {
+   "id": "r3",
+   "question": "Почему повтор помогает, если экземпляр перезапускается? Куда попадёт повторный запрос?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#3",
+     "retry#6"
+    ]
+   }
+  },
+  {
+   "id": "r4",
+   "question": "Как клиенту понять, временная причина или постоянная?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#9",
+     "retry#10",
+     "ask-idempotency#11"
+    ]
+   }
+  },
+  {
+   "id": "r5",
+   "question": "Что значит 503 и кто присылает этот код?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#14"
+    ]
+   }
+  },
+  {
+   "id": "r6",
+   "question": "Остальные коды 5xx и 429 тоже повторять?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#14",
+     "retry#15"
+    ]
+   }
+  },
+  {
+   "id": "r7",
+   "question": "Как защитить перевод от второго списания?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#26",
+     "retry#27"
+    ]
+   }
+  },
+  {
+   "id": "r8",
+   "question": "Что такое взаимная блокировка и ошибка сериализации?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#19",
+     "retry#21"
+    ]
+   }
+  },
+  {
+   "id": "r9",
+   "question": "Почему тут повторять безопасно, если после временной ошибки операция могла пройти?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#22"
+    ]
+   }
+  },
+  {
+   "id": "r10",
+   "question": "Что значит повторить транзакцию целиком: какие шаги выполнить заново?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#23"
+    ]
+   }
+  },
+  {
+   "id": "r11",
+   "question": "Что это за ID, кто его создаёт и где он хранится?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#24",
+     "idempotency#25",
+     "idempotency#26"
+    ]
+   }
+  },
+  {
+   "id": "r12",
+   "question": "Как сервер узнаёт тот же ID и откуда берёт готовый исход?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#89",
+     "idempotency#60",
+     "idempotency#63"
+    ]
+   }
+  },
+  {
+   "id": "r13",
+   "question": "Что вернёт сервер, если первая попытка ещё выполняется?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#93",
+     "idempotency#94"
+    ]
+   }
+  },
+  {
+   "id": "r14",
+   "question": "Что будет, если с тем же ID пришли другие параметры?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#108"
+    ]
+   }
+  },
+  {
+   "id": "r15",
+   "question": "Откуда взять начальную паузу и предел для своей системы?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#41",
+     "retry#43",
+     "retry#45"
+    ]
+   }
+  },
+  {
+   "id": "r16",
+   "question": "Случайное время берётся от 0 до текущей паузы или добавляется сверх неё?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#35"
+    ]
+   }
+  },
+  {
+   "id": "r17",
+   "question": "Сколько попыток и какой общий срок выбрать?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#37",
+     "retry#41",
+     "retry#44"
+    ]
+   }
+  },
+  {
+   "id": "r18",
+   "question": "Как проверить статус перевода и кто это делает: клиент, человек или фоновая задача?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#40",
+     "failure-model#87"
+    ]
+   }
+  },
+  {
+   "id": "r19",
+   "question": "Что делать, если и проверка статуса не даёт окончательного ответа?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#44",
+     "failure-model#45",
+     "ask-network#10"
+    ]
+   }
+  },
+  {
+   "id": "r20",
+   "question": "Что такое Retry-After и когда сервер его присылает?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#47",
+     "retry#48",
+     "retry#51"
+    ]
+   }
+  },
+  {
+   "id": "r21",
+   "question": "Если прекратили попытки по сроку, что показать клиенту?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#39"
+    ]
+   }
+  },
+  {
+   "id": "r22",
+   "question": "На сколько случайного времени увеличивать срок?",
+   "before": "none",
+   "after": {
+    "status": "partly",
+    "where": [
+     "retry#50",
+     "retry#52"
+    ],
+    "missing": "Есть только пример 0–2 с; нет правила, как выбрать величину добавки."
+   }
+  },
+  {
+   "id": "r23",
+   "question": "Что значит слой и что такое сервис переводов?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#59"
+    ]
+   }
+  },
+  {
+   "id": "r24",
+   "question": "Какой слой выбрать для повторов и почему?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#60"
+    ]
+   }
+  },
+  {
+   "id": "r25",
+   "question": "Как верхним слоям узнать, что внизу повторы уже были и повторять не надо?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#61"
+    ]
+   }
+  },
+  {
+   "id": "r26",
+   "question": "Что значит процесс: программа, экземпляр сервиса или бизнес-процесс?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#69"
+    ]
+   }
+  },
+  {
+   "id": "r27",
+   "question": "Как код отличает повтор от обычного запроса?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#89"
+    ]
+   }
+  },
+  {
+   "id": "r28",
+   "question": "Что происходит с запросом, когда бюджет кончился?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#71"
+    ]
+   }
+  },
+  {
+   "id": "r29",
+   "question": "Как ограничить повторы всех процессов вместе?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#70"
+    ]
+   }
+  },
+  {
+   "id": "r30",
+   "question": "Что такое серия ошибок: сколько и за какое время?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#78"
+    ]
+   }
+  },
+  {
+   "id": "r31",
+   "question": "Что получает пользователь, пока circuit breaker отказывает: отказ или неизвестный исход?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#81",
+     "retry#82"
+    ]
+   }
+  },
+  {
+   "id": "r32",
+   "question": "Какой длины пауза и сколько пробных запросов?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#78"
+    ]
+   }
+  },
+  {
+   "id": "r33",
+   "question": "Можно ли использовать retry и circuit breaker вместе и в каком порядке?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#80"
+    ]
+   }
+  },
+  {
+   "id": "r34",
+   "question": "Где взять номер попытки на сервере, если повторяет клиент?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#90"
+    ]
+   }
+  },
+  {
+   "id": "r35",
+   "question": "Какая доля повторов уже опасна?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#87"
+    ]
+   }
+  },
+  {
+   "id": "r36",
+   "question": "На каком из двух слоёв оставить повторы?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#100"
+    ]
+   }
+  },
+  {
+   "id": "r37",
+   "question": "Что значит передать на разбор: кому, куда и что дальше?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#93",
+     "retry#94"
+    ]
+   }
+  },
+  {
+   "id": "r38",
+   "question": "Где хранить список повторяемых ошибок и что делать с ошибкой, которой в нём нет?",
+   "before": "none",
+   "after": {
+    "status": "partly",
+    "where": [
+     "retry#16",
+     "retry#17"
+    ],
+    "missing": "Не сказано, где именно хранить список (код, настройки, общая библиотека)."
+   }
+  },
+  {
+   "id": "i1",
+   "question": "Что значит «новый эффект»? Эффект для кого: для данных, для клиента, для ответа сервера?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#5",
+     "idempotency#6"
+    ]
+   }
+  },
+  {
+   "id": "i2",
+   "question": "Какая именно «отдельная защита» нужна для списания?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#12",
+     "idempotency#13"
+    ]
+   }
+  },
+  {
+   "id": "i3",
+   "question": "Какие части системы создают повторы и почему они не знают, что запрос уже выполнен?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#8",
+     "idempotency#9",
+     "idempotency#105"
+    ]
+   }
+  },
+  {
+   "id": "i4",
+   "question": "Что такое таймаут и почему после него нельзя понять, выполнен ли запрос?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#23",
+     "failure-model#24",
+     "failure-model#25"
+    ]
+   }
+  },
+  {
+   "id": "i5",
+   "question": "Что такое «намерение» и где в системе видно его ID?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-intent#1",
+     "idempotency#55"
+    ]
+   }
+  },
+  {
+   "id": "i6",
+   "question": "Как сервер или приложение понимают, что это новое решение, а не повтор?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#12",
+     "idempotency#13",
+     "retry#89"
+    ]
+   }
+  },
+  {
+   "id": "i7",
+   "question": "Что значит «исход неизвестен»? Как клиент это определяет и как потом узнаёт исход?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-network#3"
+    ]
+   }
+  },
+  {
+   "id": "i8",
+   "question": "Что значит «окончательно отклонён»? Чем это отличается от временной ошибки?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "ask-network#3",
+     "ask-idempotency#11"
+    ]
+   }
+  },
+  {
+   "id": "i9",
+   "question": "Что такое метод HTTP и что значат GET, PUT, POST, DELETE?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#22"
+    ]
+   }
+  },
+  {
+   "id": "i10",
+   "question": "Почему PUT вообще может записывать новое списание, если он обещан идемпотентным?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#18",
+     "idempotency#20",
+     "idempotency#21"
+    ]
+   }
+  },
+  {
+   "id": "i11",
+   "question": "Что должен делать код сервера, чтобы выполнить это обещание?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#21",
+     "idempotency#13"
+    ]
+   }
+  },
+  {
+   "id": "i12",
+   "question": "Что такое UUID и почему случайный UUID не совпадёт с чужим?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#51",
+     "idempotency#52"
+    ]
+   }
+  },
+  {
+   "id": "i13",
+   "question": "Где клиент сохраняет ключ и когда может его удалить?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#55",
+     "idempotency#57",
+     "idempotency#58"
+    ]
+   }
+  },
+  {
+   "id": "i14",
+   "question": "Какие именно параметры операции хранить и откуда они берутся?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#29",
+     "idempotency#30"
+    ]
+   }
+  },
+  {
+   "id": "i15",
+   "question": "Какие бывают исходы операции и что записано, пока она не закончена?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#157",
+     "word-status#1"
+    ]
+   }
+  },
+  {
+   "id": "i16",
+   "question": "Как сервер узнаёт, кто прислал запрос? Ключ уникален в пределах клиента, операции или всей системы?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#46",
+     "idempotency#38"
+    ]
+   }
+  },
+  {
+   "id": "i17",
+   "question": "Как сравнивают параметры повтора с сохранёнными?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#66"
+    ]
+   }
+  },
+  {
+   "id": "i18",
+   "question": "Если клиент после отказа хочет попробовать снова, а отказ сохранён под ключом, что ему делать?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#68"
+    ]
+   }
+  },
+  {
+   "id": "i19",
+   "question": "Что такое проводка и счёт?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-posting#1",
+     "word-account#1"
+    ]
+   }
+  },
+  {
+   "id": "i20",
+   "question": "Что такое commit и транзакция?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-commit#1",
+     "word-transaction#1"
+    ]
+   }
+  },
+  {
+   "id": "i21",
+   "question": "Какой сбой возможен между commit и кто потом это заметит и исправит?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#77",
+     "idempotency#78",
+     "ask-idempotency#13"
+    ]
+   }
+  },
+  {
+   "id": "i22",
+   "question": "Почему перевод зависнет? Разве повтор не может доделать проводки?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#81"
+    ]
+   }
+  },
+  {
+   "id": "i23",
+   "question": "Можно ли хранить ключ и проводки в одной транзакции, если они в разных базах или сервисах?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-redis#1",
+     "transactions#33",
+     "idempotency#75"
+    ]
+   }
+  },
+  {
+   "id": "i24",
+   "question": "Что такое уникальное ограничение и по каким колонкам его задают?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-unique#1",
+     "idempotency#38"
+    ]
+   }
+  },
+  {
+   "id": "i25",
+   "question": "Почему ключ нужно вставить до проводок, а не после, если всё в одной транзакции?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#90"
+    ]
+   }
+  },
+  {
+   "id": "i26",
+   "question": "Что делает INSERT … ON CONFLICT DO NOTHING и что получает второй запрос?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#87",
+     "idempotency#88",
+     "idempotency#89"
+    ]
+   }
+  },
+  {
+   "id": "i27",
+   "question": "Сколько второй запрос будет ждать и что, если первая транзакция зависла?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#92",
+     "idempotency#93"
+    ]
+   }
+  },
+  {
+   "id": "i28",
+   "question": "Как прочитать готовый исход и что вернуть клиенту?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#88",
+     "idempotency#157",
+     "failure-model#59"
+    ]
+   }
+  },
+  {
+   "id": "i29",
+   "question": "Что такое ошибка конфликта и что клиент должен делать, получив её?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#108",
+     "idempotency#111"
+    ]
+   }
+  },
+  {
+   "id": "i30",
+   "question": "Как узнать, когда будет самый поздний возможный повтор?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#118"
+    ]
+   }
+  },
+  {
+   "id": "i31",
+   "question": "Что происходит с повтором, который пришёл после удаления ключа?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#33",
+     "idempotency#133"
+    ]
+   }
+  },
+  {
+   "id": "i32",
+   "question": "Чем уникальный ID в записи перевода отличается от ключа идемпотентности?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#40",
+     "idempotency#41"
+    ]
+   }
+  },
+  {
+   "id": "i33",
+   "question": "Что такое внешний банк и его API в этой схеме, где здесь «наша база»?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-internal#1",
+     "word-api#1"
+    ]
+   }
+  },
+  {
+   "id": "i34",
+   "question": "Что значит «стабильный ID»? Это тот же ключ клиента или другой, и кто его создаёт?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#127",
+     "idempotency#128"
+    ]
+   }
+  },
+  {
+   "id": "i35",
+   "question": "Почему ответ «не найдено» не доказывает отказ?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#49"
+    ]
+   }
+  },
+  {
+   "id": "i36",
+   "question": "Кто и когда делает сверку и что делать, если записи не сошлись?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#103",
+     "failure-model#104",
+     "failure-model#106"
+    ]
+   }
+  },
+  {
+   "id": "i37",
+   "question": "Что видит клиент, пока перевод не завершён, и где деньги в это время?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#39",
+     "failure-model#97"
+    ]
+   }
+  },
+  {
+   "id": "i38",
+   "question": "Как в тесте устроить потерянный ответ и параллельные запросы?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#116",
+     "failure-model#117",
+     "failure-model#118"
+    ]
+   }
+  },
+  {
+   "id": "i39",
+   "question": "Почему кода ответа недостаточно?",
+   "before": "full",
+   "after": {
+    "status": "partly",
+    "where": [
+     "reconcile#3",
+     "idempotency#131"
+    ],
+    "missing": "прямо не объяснено, что правильный код ответа может прийти при лишних проводках"
+   }
+  },
+  {
+   "id": "i40",
+   "question": "Почему у проведённого перевода ровно две проводки? А если есть комиссия?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-posting#1",
+     "ask-ledger#7"
+    ]
+   }
+  },
+  {
+   "id": "i41",
+   "question": "Безопасно ли повторять удаление, если номер 7 могли занять другой картой?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#145"
+    ]
+   }
+  },
+  {
+   "id": "i42",
+   "question": "Как защититься от того, что повтор затрёт чужое изменение?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#144"
+    ]
+   }
+  },
+  {
+   "id": "i43",
+   "question": "Что такое хеш и зачем строить из него ключ?",
+   "before": "none",
+   "after": {
+    "status": "partly",
+    "where": [
+     "idempotency#67",
+     "idempotency#146",
+     "idempotency#150"
+    ],
+    "missing": "зачем строить из хеша ключ, какое в этом преимущество"
+   }
+  },
+  {
+   "id": "i44",
+   "question": "Что такое ведомость и почему номер строки обозначает одно решение?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#152"
+    ]
+   }
+  },
+  {
+   "id": "i45",
+   "question": "Чем pending отличается от «исход неизвестен» и что клиенту делать при pending?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-status#1",
+     "state-machine#21",
+     "failure-model#40"
+    ]
+   }
+  },
+  {
+   "id": "i46",
+   "question": "Что вернуть на повтор, если первый запрос ещё выполняется?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#94"
+    ]
+   }
+  },
+  {
+   "id": "f1",
+   "question": "Что значит «отказ» — что именно и как сломалось, и чем «частичный» отличается от полного?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#2",
+     "failure-model#3",
+     "failure-model#4"
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "question": "Если сеть оборвалась после перевода, как клиент узнает, что деньги ушли?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#40",
+     "ask-network#5"
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "question": "Кто такие «участники» и что значит «своя картина»?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#4",
+     "failure-model#5",
+     "failure-model#7"
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "question": "Почему можно быть уверенным, что запрос не дошёл и не дойдёт позже?",
+   "before": "partly",
+   "after": {
+    "status": "partly",
+    "where": [
+     "failure-model#14",
+     "failure-model#15"
+    ],
+    "missing": "как узнать, что запрос окончательно потерян и не дойдёт позже"
+   }
+  },
+  {
+   "id": "f5",
+   "question": "Что такое транзакция и что в неё здесь входит?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-transaction#1",
+     "transactions#16"
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "question": "Кто откатывает транзакцию, если сервер упал, и когда это произойдёт?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#19",
+     "failure-model#20",
+     "failure-model#21"
+    ]
+   }
+  },
+  {
+   "id": "f7",
+   "question": "Что такое commit и кто его делает?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#18",
+     "word-commit#1"
+    ]
+   }
+  },
+  {
+   "id": "f8",
+   "question": "Какой это срок, кто его задаёт и откуда он берётся?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#26",
+     "word-timeout#1"
+    ]
+   }
+  },
+  {
+   "id": "f9",
+   "question": "Чем падение процесса отличается от падения всего сервера? Почему ошибка приходит сразу?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#31",
+     "failure-model#32"
+    ]
+   }
+  },
+  {
+   "id": "f10",
+   "question": "Какие соединения и потоки держит медленный сервис и почему они кончаются?",
+   "before": "partly",
+   "after": {
+    "status": "partly",
+    "where": [
+     "failure-model#29",
+     "failure-model#34",
+     "failure-model#35"
+    ],
+    "missing": "почему кончаются потоки (что их число ограничено)"
+   }
+  },
+  {
+   "id": "f11",
+   "question": "Как не дать медленному сервису остановить остальные запросы?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#36",
+     "failure-model#37"
+    ]
+   }
+  },
+  {
+   "id": "f12",
+   "question": "Откуда сервер или приложение понимают, что исход неизвестен, и сколько можно показывать «Проверяем»?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#25",
+     "failure-model#43",
+     "failure-model#44"
+    ]
+   }
+  },
+  {
+   "id": "f13",
+   "question": "Что за ID: кто его создаёт, когда и где сохраняет?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#24",
+     "idempotency#26",
+     "idempotency#55"
+    ]
+   }
+  },
+  {
+   "id": "f14",
+   "question": "Что значат статусы posted и rejected и какие ещё бывают?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-status#1"
+    ]
+   }
+  },
+  {
+   "id": "f15",
+   "question": "Как приложение запрашивает статус: как часто, до каких пор, и что если оно было закрыто?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#43",
+     "failure-model#44",
+     "failure-model#45"
+    ]
+   }
+  },
+  {
+   "id": "f16",
+   "question": "Почему повтор с новым ID опасен?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "retry#27"
+    ]
+   }
+  },
+  {
+   "id": "f17",
+   "question": "Что такое отстающая копия базы и почему чтение может попасть на неё?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#52",
+     "failure-model#54"
+    ]
+   }
+  },
+  {
+   "id": "f18",
+   "question": "Как сервер узнаёт, что перевод с этим ID уже был или сейчас выполняется, и не выполняет его дважды?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#84",
+     "idempotency#87",
+     "idempotency#88"
+    ]
+   }
+  },
+  {
+   "id": "f19",
+   "question": "Что должно совпадать при повторе кроме ID? Что если тот же ID пришёл с другой суммой или получателем?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#13",
+     "idempotency#66",
+     "idempotency#108"
+    ]
+   }
+  },
+  {
+   "id": "f20",
+   "question": "Что такое COMMIT и чем обрыв на нём отличается от обрыва раньше?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#57",
+     "failure-model#19"
+    ]
+   }
+  },
+  {
+   "id": "f21",
+   "question": "Почему читать нужно именно из основной базы?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#54",
+     "failure-model#55"
+    ]
+   }
+  },
+  {
+   "id": "f22",
+   "question": "Что делать, если база долго недоступна: что отвечать клиенту?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#61",
+     "failure-model#62"
+    ]
+   }
+  },
+  {
+   "id": "f23",
+   "question": "Как передать вниз оставшееся время и что делает получатель, когда оно кончилось?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#70",
+     "failure-model#72"
+    ]
+   }
+  },
+  {
+   "id": "f24",
+   "question": "Почему остаётся меньше 4 секунд, а не ровно 4?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#71"
+    ]
+   }
+  },
+  {
+   "id": "f25",
+   "question": "Что такое внутренний и внешний срок?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#69"
+    ]
+   }
+  },
+  {
+   "id": "f26",
+   "question": "Что такое модель отказов и в каком виде её записывают?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#80",
+     "word-failure-model#1"
+    ]
+   }
+  },
+  {
+   "id": "f27",
+   "question": "Что будет с переводами при том, что модель не покрывает?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-failure-model#1",
+     "failure-model#83"
+    ]
+   }
+  },
+  {
+   "id": "f28",
+   "question": "Кто повторит запрос, если клиент сам уже не вернётся?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#46"
+    ]
+   }
+  },
+  {
+   "id": "f29",
+   "question": "Что значит pending и что происходит с деньгами, пока перевод в этом статусе?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-status#1",
+     "failure-model#97",
+     "failure-model#98"
+    ]
+   }
+  },
+  {
+   "id": "f30",
+   "question": "Кто такой обработчик, как часто он запускается и с какого возраста pending считается старым?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#90",
+     "failure-model#91"
+    ]
+   }
+  },
+  {
+   "id": "f31",
+   "question": "Как обработчик выясняет исход во внешнем банке и что делать, если банк не отвечает или не знает о переводе?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#92",
+     "failure-model#102",
+     "idempotency#123"
+    ]
+   }
+  },
+  {
+   "id": "f32",
+   "question": "Что такое проводки?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "word-posting#1"
+    ]
+   }
+  },
+  {
+   "id": "f33",
+   "question": "Как технически разрешить смену статуса только из pending, чтобы второй обработчик ничего не сделал?",
+   "before": "partly",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#94",
+     "failure-model#95"
+    ]
+   }
+  },
+  {
+   "id": "f34",
+   "question": "Если два обработчика оба отправят запрос во внешний банк, не уйдут ли деньги дважды ещё до смены статуса?",
+   "before": "partly",
+   "after": {
+    "status": "partly",
+    "where": [
+     "failure-model#92",
+     "idempotency#128"
+    ],
+    "missing": "не сказано прямо, что не даст двум обработчикам отправить деньги дважды: как отметка «занята» ставится без гонки и что банк сделает с повтором того же ID"
+   }
+  },
+  {
+   "id": "f35",
+   "question": "Как в тесте оборвать именно ответ после commit?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#116",
+     "failure-model#117"
+    ]
+   }
+  },
+  {
+   "id": "f36",
+   "question": "Почему проводок должно быть две?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "idempotency#75"
+    ]
+   }
+  },
+  {
+   "id": "f37",
+   "question": "Что такое прокси и откуда у него свой срок?",
+   "before": "none",
+   "after": {
+    "status": "partly",
+    "where": [
+     "failure-model#76"
+    ],
+    "missing": "откуда берётся срок прокси и кто его задаёт"
+   }
+  },
+  {
+   "id": "f38",
+   "question": "Как сервер может заметить обрыв и что ему тогда делать?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#75",
+     "failure-model#77",
+     "failure-model#78"
+    ]
+   }
+  },
+  {
+   "id": "f39",
+   "question": "Какие именно сроки и как их согласовать: кто должен ждать дольше?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#129",
+     "failure-model#68"
+    ]
+   }
+  },
+  {
+   "id": "f40",
+   "question": "Что делать, если исход по ID узнать не удаётся?",
+   "before": "full",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#102",
+     "failure-model#44"
+    ]
+   }
+  },
+  {
+   "id": "f41",
+   "question": "Почему обработчик мог их пропустить и как об этом узнать раньше, чем через сутки?",
+   "before": "none",
+   "after": {
+    "status": "full",
+    "where": [
+     "failure-model#108",
+     "failure-model#109",
+     "failure-model#110"
+    ]
+   }
+  }
+ ],
+ "route": [
+  {
+   "id": "money-1",
+   "sentence": "money#1",
+   "question": "Что такое БД?",
+   "status": "full",
+   "where": [
+    "word-db#1"
+   ]
+  },
+  {
+   "id": "money-2",
+   "sentence": "money#1",
+   "question": "Что такое EUR? Почему пишется тремя буквами?",
+   "status": "partly",
+   "where": [
+    "word-currency#1"
+   ],
+   "missing": "Не объяснено, почему код состоит из трёх букв (откуда этот стандарт)."
+  },
+  {
+   "id": "money-3",
+   "sentence": "money#2",
+   "question": "Что такое T1? Это имя, номер или что-то ещё? Откуда оно взялось?",
+   "status": "full",
+   "where": [
+    "word-transfer-id#1"
+   ]
+  },
+  {
+   "id": "money-4",
+   "sentence": "money#2",
+   "question": "Что такое овердрафт и что меняется, если его нет?",
+   "status": "full",
+   "where": [
+    "word-overdraft#1"
+   ]
+  },
+  {
+   "id": "money-5",
+   "sentence": "money#2",
+   "question": "Что значит «внутренний» перевод? Внутренний относительно чего и чем он отличается от внешнего?",
+   "status": "full",
+   "where": [
+    "word-internal#1"
+   ]
+  },
+  {
+   "id": "money-6",
+   "sentence": "money#5",
+   "question": "Что такое масштаб денежной суммы?",
+   "status": "full",
+   "where": [
+    "word-scale#1"
+   ]
+  },
+  {
+   "id": "money-7",
+   "sentence": "money#6",
+   "question": "Что такое минимальные единицы валюты?",
+   "status": "full",
+   "where": [
+    "word-minor#1"
+   ]
+  },
+  {
+   "id": "money-8",
+   "sentence": "money#6",
+   "question": "Что такое decimal?",
+   "status": "full",
+   "where": [
+    "word-decimal#1"
+   ]
+  },
+  {
+   "id": "money-9",
+   "sentence": "money#6",
+   "question": "В чём разница между целыми минимальными единицами и decimal и когда что выбирать?",
+   "status": "full",
+   "where": [
+    "ask-money#1"
+   ]
+  },
+  {
+   "id": "money-10",
+   "sentence": "money#6",
+   "question": "Что значит «decimal с заданной точностью»? Кто и где задаёт точность?",
+   "status": "full",
+   "where": [
+    "ask-money#1"
+   ]
+  },
+  {
+   "id": "money-11",
+   "sentence": "money#7",
+   "question": "Как вообще могут потеряться центы или смешаться валюты при передаче и записи?",
+   "status": "full",
+   "where": [
+    "ask-money#2"
+   ]
+  },
+  {
+   "id": "money-12",
+   "sentence": "money#8",
+   "question": "Какие суммы считаются недопустимыми и кто это решает?",
+   "status": "full",
+   "where": [
+    "ask-money#5"
+   ]
+  },
+  {
+   "id": "money-13",
+   "sentence": "money#8",
+   "question": "Что такое округление денег и почему оно вообще может понадобиться, если сумму ввёл человек?",
+   "status": "full",
+   "where": [
+    "word-rounding#1"
+   ]
+  },
+  {
+   "id": "money-14",
+   "sentence": "money#9",
+   "question": "Что такое float?",
+   "status": "full",
+   "where": [
+    "word-float#1"
+   ]
+  },
+  {
+   "id": "money-15",
+   "sentence": "money#9",
+   "question": "Почему в двоичном float число 0.1 не представляется точно, если это такое простое число?",
+   "status": "full",
+   "where": [
+    "word-binary#1"
+   ]
+  },
+  {
+   "id": "money-16",
+   "sentence": "money#10",
+   "question": "Чем дробь, хранящаяся приближённо, отличается от десятичной строки?",
+   "status": "full",
+   "where": [
+    "ask-money#4"
+   ]
+  },
+  {
+   "id": "money-17",
+   "sentence": "money#11",
+   "question": "Что такое локальный симулятор и где он «ниже»?",
+   "status": "full",
+   "where": [
+    "word-simulator#1"
+   ]
+  },
+  {
+   "id": "money-18",
+   "sentence": "money#12",
+   "question": "Что здесь называется контрактом? Это договор с кем?",
+   "status": "full",
+   "where": [
+    "word-contract#1"
+   ]
+  },
+  {
+   "id": "money-19",
+   "sentence": "money#12",
+   "question": "Что означают amount_minor и currency и почему именно 3000, а не 30?",
+   "status": "full",
+   "where": [
+    "word-minor#1",
+    "word-currency#1"
+   ]
+  },
+  {
+   "id": "money-20",
+   "sentence": "money#12",
+   "question": "Как именно строка «30.00» превращается в 3000, не проходя через float?",
+   "status": "full",
+   "where": [
+    "ask-money#3"
+   ]
+  },
+  {
+   "id": "money-21",
+   "sentence": "money#13",
+   "question": "Что такое JPY и что значит «масштаб равен нулю»?",
+   "status": "full",
+   "where": [
+    "word-currency#1",
+    "word-scale#1"
+   ]
+  },
+  {
+   "id": "money-22",
+   "sentence": "money#13",
+   "question": "Откуда программа узнаёт масштаб и правила для конкретной валюты или операции?",
+   "status": "full",
+   "where": [
+    "ask-money#7"
+   ]
+  },
+  {
+   "id": "money-23",
+   "sentence": "money#14",
+   "question": "Кто задаёт правило округления и в какой именно «выбранный момент» округлять?",
+   "status": "full",
+   "where": [
+    "ask-money#8"
+   ]
+  },
+  {
+   "id": "money-24",
+   "sentence": "money#14",
+   "question": "Почему важно, в какой момент округлить?",
+   "status": "full",
+   "where": [
+    "ask-money#8"
+   ]
+  },
+  {
+   "id": "money-25",
+   "sentence": "money#16",
+   "question": "Что такое ROUND_HALF_UP и ROUND_HALF_EVEN?",
+   "status": "full",
+   "where": [
+    "word-halfup#1",
+    "word-halfeven#1"
+   ]
+  },
+  {
+   "id": "money-26",
+   "sentence": "money#16",
+   "question": "Почему из одного и того же 0.265 получается то 0.27, то 0.26, и какой из результатов правильный?",
+   "status": "full",
+   "where": [
+    "ask-money#9"
+   ]
+  },
+  {
+   "id": "money-27",
+   "sentence": "money#18",
+   "question": "Что такое проверка диапазона суммы? Какие там границы и откуда они?",
+   "status": "full",
+   "where": [
+    "word-range#1"
+   ]
+  },
+  {
+   "id": "money-28",
+   "sentence": "money#19",
+   "question": "Что значит «правила зависят от продукта»? Что такое продукт банка?",
+   "status": "full",
+   "where": [
+    "ask-money#5"
+   ]
+  },
+  {
+   "id": "money-29",
+   "sentence": "money#21",
+   "question": "Что такое остаточная погрешность и где она проявится на деньгах?",
+   "status": "full",
+   "where": [
+    "word-residue#1"
+   ]
+  },
+  {
+   "id": "money-30",
+   "sentence": "money#28",
+   "question": "Что значит «отклонить или округлить в согласованной границе»? Что за граница и кто её согласует?",
+   "status": "full",
+   "where": [
+    "ask-money#10"
+   ]
+  },
+  {
+   "id": "money-31",
+   "sentence": "money#29",
+   "question": "Что такое tie?",
+   "status": "full",
+   "where": [
+    "word-tie#1"
+   ]
+  },
+  {
+   "id": "money-32",
+   "sentence": "money#29",
+   "question": "Почему ноль и отрицательную сумму надо проверять отдельно? Они всегда запрещены?",
+   "status": "full",
+   "where": [
+    "ask-money#6"
+   ]
+  },
+  {
+   "id": "money-33",
+   "sentence": "money#29",
+   "question": "Что такое «скрытый float», откуда он может взяться и как это протестировать?",
+   "status": "full",
+   "where": [
+    "ask-money#11"
+   ]
+  },
+  {
+   "id": "runtime-1",
+   "sentence": "runtime#2",
+   "question": "Что такое API и процесс API?",
+   "status": "full",
+   "where": [
+    "word-api#1",
+    "word-process#1"
+   ]
+  },
+  {
+   "id": "runtime-2",
+   "sentence": "runtime#2",
+   "question": "Что такое CPU?",
+   "status": "full",
+   "where": [
+    "word-cpu#1"
+   ]
+  },
+  {
+   "id": "runtime-3",
+   "sentence": "runtime#2",
+   "question": "Что такое виртуальное адресное пространство и чем оно отличается от обычной памяти?",
+   "status": "full",
+   "where": [
+    "memory#18",
+    "word-vmem#1"
+   ]
+  },
+  {
+   "id": "runtime-4",
+   "sentence": "runtime#2",
+   "question": "Что значит «долговечное» хранилище? Долговечное — это какое и что там считается хранилищем?",
+   "status": "full",
+   "where": [
+    "word-durable#1"
+   ]
+  },
+  {
+   "id": "runtime-5",
+   "sentence": "runtime#3",
+   "question": "Что такое экземпляр сервиса и зачем их несколько?",
+   "status": "full",
+   "where": [
+    "word-instance#1"
+   ]
+  },
+  {
+   "id": "runtime-6",
+   "sentence": "runtime#3",
+   "question": "Что значит «подтверждённый» результат? Кто и кому его подтверждает?",
+   "status": "full",
+   "where": [
+    "ask-runtime#7"
+   ]
+  },
+  {
+   "id": "runtime-7",
+   "sentence": "runtime#4",
+   "question": "Что такое обработчик?",
+   "status": "full",
+   "where": [
+    "word-handler#1"
+   ]
+  },
+  {
+   "id": "runtime-8",
+   "sentence": "runtime#6",
+   "question": "Что такое ОС и как она «доставляет байты в процесс»?",
+   "status": "full",
+   "where": [
+    "word-os#1",
+    "ask-runtime#2"
+   ]
+  },
+  {
+   "id": "runtime-9",
+   "sentence": "runtime#6",
+   "question": "Какие байты и поля имеются в виду? Откуда они пришли?",
+   "status": "full",
+   "where": [
+    "ask-runtime#2"
+   ]
+  },
+  {
+   "id": "runtime-10",
+   "sentence": "runtime#6",
+   "question": "Чем временные объекты в памяти отличаются от того, что лежит в БД?",
+   "status": "full",
+   "where": [
+    "ask-runtime#3"
+   ]
+  },
+  {
+   "id": "runtime-11",
+   "sentence": "runtime#7",
+   "question": "Что за команда передаётся в БД и чем она отличается от запроса клиента?",
+   "status": "full",
+   "where": [
+    "ask-runtime#5"
+   ]
+  },
+  {
+   "id": "runtime-12",
+   "sentence": "runtime#7",
+   "question": "Что значит «общая» БД и почему она должна быть общей?",
+   "status": "full",
+   "where": [
+    "ask-runtime#4"
+   ]
+  },
+  {
+   "id": "runtime-13",
+   "sentence": "runtime#8",
+   "question": "Как один CPU выполняет другие запросы, пока этот ждёт?",
+   "status": "full",
+   "where": [
+    "ask-runtime#6"
+   ]
+  },
+  {
+   "id": "runtime-14",
+   "sentence": "runtime#8",
+   "question": "Почему экземпляр B не может прочитать объекты из памяти A? И кто такие A и B здесь: серверы, программы?",
+   "status": "full",
+   "where": [
+    "ask-runtime#1",
+    "word-vmem#1"
+   ]
+  },
+  {
+   "id": "runtime-15",
+   "sentence": "runtime#9",
+   "question": "Что такое commit?",
+   "status": "full",
+   "where": [
+    "word-commit#1"
+   ]
+  },
+  {
+   "id": "runtime-16",
+   "sentence": "runtime#9",
+   "question": "Что такое «требуемая гарантия сохранности»? Кем требуемая и какие бывают?",
+   "status": "full",
+   "where": [
+    "ask-runtime#7"
+   ]
+  },
+  {
+   "id": "runtime-17",
+   "sentence": "runtime#10",
+   "question": "Что такое ID перевода, кто и когда его присваивает?",
+   "status": "full",
+   "where": [
+    "word-transfer-id#1"
+   ]
+  },
+  {
+   "id": "runtime-18",
+   "sentence": "runtime#11",
+   "question": "Что такое локальный контекст и что именно в нём было?",
+   "status": "full",
+   "where": [
+    "word-context#1"
+   ]
+  },
+  {
+   "id": "runtime-19",
+   "sentence": "runtime#12",
+   "question": "Что такое отказ и чем отказ только A отличается от других отказов?",
+   "status": "full",
+   "where": [
+    "ask-runtime#10",
+    "word-failure-model#1"
+   ]
+  },
+  {
+   "id": "runtime-20",
+   "sentence": "runtime#13",
+   "question": "Как результат может быть неизвестен и как именно его проверить?",
+   "status": "full",
+   "where": [
+    "ask-runtime#8"
+   ]
+  },
+  {
+   "id": "runtime-21",
+   "sentence": "runtime#13",
+   "question": "Что значит «повторять списание вслепую» и чем это опасно?",
+   "status": "full",
+   "where": [
+    "word-replay#1"
+   ]
+  },
+  {
+   "id": "runtime-22",
+   "sentence": "runtime#15",
+   "question": "Что значит «A подготовил T1, но не сохранил»? Что тогда увидит клиент и куда денется перевод?",
+   "status": "full",
+   "where": [
+    "ask-runtime#9"
+   ]
+  },
+  {
+   "id": "runtime-23",
+   "sentence": "runtime#17",
+   "question": "Что такое локальный словарь A?",
+   "status": "full",
+   "where": [
+    "word-dictionary#1"
+   ]
+  },
+  {
+   "id": "runtime-24",
+   "sentence": "runtime#18",
+   "question": "Чем отказ самой БД отличается от отказа процесса и что будет с деньгами, если откажет БД?",
+   "status": "full",
+   "where": [
+    "ask-runtime#10"
+   ]
+  },
+  {
+   "id": "runtime-25",
+   "sentence": "runtime#19",
+   "question": "Что такое атомарность?",
+   "status": "full",
+   "where": [
+    "word-atomic#1"
+   ]
+  },
+  {
+   "id": "runtime-26",
+   "sentence": "runtime#19",
+   "question": "Что такое проводка и почему их две?",
+   "status": "full",
+   "where": [
+    "word-posting#1",
+    "word-double-entry#1"
+   ]
+  },
+  {
+   "id": "runtime-27",
+   "sentence": "runtime#23",
+   "question": "При чём здесь Python: что такое Python-словарь переводов?",
+   "status": "full",
+   "where": [
+    "ask-runtime#11",
+    "word-dictionary#1"
+   ]
+  },
+  {
+   "id": "runtime-28",
+   "sentence": "runtime#24",
+   "question": "Что такое IPC?",
+   "status": "full",
+   "where": [
+    "word-ipc#1"
+   ]
+  },
+  {
+   "id": "runtime-29",
+   "sentence": "runtime#25",
+   "question": "Что такое поток и чем он отличается от процесса? Что значит «устроены иначе»?",
+   "status": "full",
+   "where": [
+    "word-thread#1"
+   ]
+  },
+  {
+   "id": "runtime-30",
+   "sentence": "runtime#28",
+   "question": "Что значит «авторитетное» состояние?",
+   "status": "full",
+   "where": [
+    "word-authoritative#1"
+   ]
+  },
+  {
+   "id": "runtime-31",
+   "sentence": "runtime#29",
+   "question": "Что такое устойчивый ID и чем он отличается от обычного ID?",
+   "status": "full",
+   "where": [
+    "word-transfer-id#1"
+   ]
+  },
+  {
+   "id": "ledger-1",
+   "sentence": "ledger#2",
+   "question": "Ledger и «денежный журнал»: где он физически лежит и чем отличается от обычного лога программы?",
+   "status": "full",
+   "where": [
+    "ask-ledger#3"
+   ]
+  },
+  {
+   "id": "ledger-2",
+   "sentence": "ledger#3",
+   "question": "Чем операция отличается от проводки и от перевода?",
+   "status": "full",
+   "where": [
+    "ask-ledger#1"
+   ]
+  },
+  {
+   "id": "ledger-3",
+   "sentence": "ledger#3",
+   "question": "Что такое начальное состояние и как из него и проводок получается баланс?",
+   "status": "full",
+   "where": [
+    "ask-ledger#4"
+   ]
+  },
+  {
+   "id": "ledger-4",
+   "sentence": "ledger#4",
+   "question": "Почему ошибку нельзя просто исправить в самой записи?",
+   "status": "full",
+   "where": [
+    "ask-ledger#6"
+   ]
+  },
+  {
+   "id": "ledger-5",
+   "sentence": "ledger#4",
+   "question": "Что значит «сверить историю»? С чем сверять?",
+   "status": "full",
+   "where": [
+    "word-reconciliation#1"
+   ]
+  },
+  {
+   "id": "ledger-6",
+   "sentence": "ledger#5",
+   "question": "Что такое денежный инвариант?",
+   "status": "full",
+   "where": [
+    "word-invariant#1"
+   ]
+  },
+  {
+   "id": "ledger-7",
+   "sentence": "ledger#5",
+   "question": "Что такое обратная операция?",
+   "status": "full",
+   "where": [
+    "word-reversal#1"
+   ]
+  },
+  {
+   "id": "ledger-8",
+   "sentence": "ledger#5",
+   "question": "Что такое сущности?",
+   "status": "full",
+   "where": [
+    "word-entity#1"
+   ]
+  },
+  {
+   "id": "ledger-9",
+   "sentence": "ledger#6",
+   "question": "Что означает delta_minor и почему он может быть отрицательным?",
+   "status": "full",
+   "where": [
+    "word-delta#1"
+   ]
+  },
+  {
+   "id": "ledger-10",
+   "sentence": "ledger#6",
+   "question": "Что такое account, transfer, posting и поля в скобках? Это таблицы, классы или что?",
+   "status": "full",
+   "where": [
+    "ask-ledger#2"
+   ]
+  },
+  {
+   "id": "ledger-11",
+   "sentence": "ledger#6",
+   "question": "Зачем у перевода status, если проводки уже показывают, что произошло?",
+   "status": "full",
+   "where": [
+    "ask-ledger#9"
+   ]
+  },
+  {
+   "id": "ledger-12",
+   "sentence": "ledger#7",
+   "question": "Кто и в какой момент не даёт счёту клиента уйти ниже нуля? А бывают ли счета не клиента, которым можно?",
+   "status": "full",
+   "where": [
+    "ask-ledger#8"
+   ]
+  },
+  {
+   "id": "ledger-13",
+   "sentence": "ledger#8",
+   "question": "Почему сумма знаковых изменений должна быть ноль и что значит «знаковых»?",
+   "status": "full",
+   "where": [
+    "ask-ledger#7"
+   ]
+  },
+  {
+   "id": "ledger-14",
+   "sentence": "ledger#8",
+   "question": "Что изменится в проводках, если есть комиссия или две валюты?",
+   "status": "full",
+   "where": [
+    "ask-ledger#7"
+   ]
+  },
+  {
+   "id": "ledger-15",
+   "sentence": "ledger#9",
+   "question": "Что такое posted и чем он отличается от просто сохранённой записи?",
+   "status": "full",
+   "where": [
+    "word-status#1"
+   ]
+  },
+  {
+   "id": "ledger-16",
+   "sentence": "ledger#10",
+   "question": "Что значат pending и rejected? Когда перевод из pending становится тем или другим?",
+   "status": "full",
+   "where": [
+    "ask-ledger#9"
+   ]
+  },
+  {
+   "id": "ledger-17",
+   "sentence": "ledger#10",
+   "question": "Почему нельзя из rejected или posted перейти обратно?",
+   "status": "full",
+   "where": [
+    "ask-ledger#9"
+   ]
+  },
+  {
+   "id": "ledger-18",
+   "sentence": "ledger#11",
+   "question": "Чем повтор отличается от возврата?",
+   "status": "full",
+   "where": [
+    "ask-ledger#10"
+   ]
+  },
+  {
+   "id": "ledger-19",
+   "sentence": "ledger#11",
+   "question": "Какими правилами разрешается возврат и кто их задаёт?",
+   "status": "full",
+   "where": [
+    "ask-ledger#10"
+   ]
+  },
+  {
+   "id": "ledger-20",
+   "sentence": "ledger#16",
+   "question": "Как именно T2 «ссылается» на T1 и зачем?",
+   "status": "full",
+   "where": [
+    "ask-ledger#11"
+   ]
+  },
+  {
+   "id": "ledger-21",
+   "sentence": "ledger#17",
+   "question": "Что такое debit и credit?",
+   "status": "full",
+   "where": [
+    "word-debit-credit#1",
+    "ask-ledger#12"
+   ]
+  },
+  {
+   "id": "ledger-22",
+   "sentence": "ledger#17",
+   "question": "Чем знаковые изменения отличаются от debit/credit и почему это не одно и то же?",
+   "status": "full",
+   "where": [
+    "word-debit-credit#1"
+   ]
+  },
+  {
+   "id": "ledger-23",
+   "sentence": "ledger#18",
+   "question": "Что такое двойная бухгалтерская запись?",
+   "status": "full",
+   "where": [
+    "word-double-entry#1"
+   ]
+  },
+  {
+   "id": "ledger-24",
+   "sentence": "ledger#18",
+   "question": "Что такое тип счёта и как он меняет влияние дебета и кредита на баланс?",
+   "status": "full",
+   "where": [
+    "ask-ledger#12"
+   ]
+  },
+  {
+   "id": "ledger-25",
+   "sentence": "ledger#19",
+   "question": "Что такое резервы и внешние расчёты?",
+   "status": "full",
+   "where": [
+    "word-reserve#1",
+    "word-clearing#1"
+   ]
+  },
+  {
+   "id": "ledger-26",
+   "sentence": "ledger#20",
+   "question": "Если есть поле balance и есть ledger, что из них главное и что делать, если они расходятся?",
+   "status": "full",
+   "where": [
+    "ask-ledger#5"
+   ]
+  },
+  {
+   "id": "ledger-27",
+   "sentence": "ledger#20",
+   "question": "Зачем вообще хранить balance, если его можно вывести из проводок?",
+   "status": "full",
+   "where": [
+    "ask-ledger#5"
+   ]
+  },
+  {
+   "id": "ledger-28",
+   "sentence": "ledger#27",
+   "question": "Что значит «клиент оспорил» перевод и что после этого происходит?",
+   "status": "full",
+   "where": [
+    "ask-ledger#13"
+   ]
+  },
+  {
+   "id": "ledger-29",
+   "sentence": "ledger#31",
+   "question": "Что значит «причина и права»: чьи права и на что?",
+   "status": "full",
+   "where": [
+    "ask-ledger#13"
+   ]
+  },
+  {
+   "id": "ledger-30",
+   "sentence": "ledger#32",
+   "question": "Как контролировать, чтобы один перевод не вернули дважды или больше его суммы? Бывает ли частичный возврат?",
+   "status": "full",
+   "where": [
+    "ask-ledger#11"
+   ]
+  },
+  {
+   "id": "transaction-1",
+   "sentence": "transaction#2",
+   "question": "Транзакция — это то же самое, что перевод или банковская операция, или что-то другое?",
+   "status": "full",
+   "where": [
+    "ask-transaction#1"
+   ]
+  },
+  {
+   "id": "transaction-2",
+   "sentence": "transaction#2",
+   "question": "Что такое ACID и как расшифровываются буквы?",
+   "status": "full",
+   "where": [
+    "transactions#5",
+    "word-acid#1"
+   ]
+  },
+  {
+   "id": "transaction-3",
+   "sentence": "transaction#2",
+   "question": "Что такое согласованность?",
+   "status": "full",
+   "where": [
+    "word-consistency#1"
+   ]
+  },
+  {
+   "id": "transaction-4",
+   "sentence": "transaction#2",
+   "question": "Что такое изоляция транзакций?",
+   "status": "full",
+   "where": [
+    "word-isolation#1"
+   ]
+  },
+  {
+   "id": "transaction-5",
+   "sentence": "transaction#2",
+   "question": "Что такое долговечность и чем она отличается от простого «записали»?",
+   "status": "full",
+   "where": [
+    "word-acid#1",
+    "ask-transaction#9"
+   ]
+  },
+  {
+   "id": "transaction-6",
+   "sentence": "transaction#3",
+   "question": "Как другой клиент может увидеть половину операции?",
+   "status": "full",
+   "where": [
+    "ask-transaction#2"
+   ]
+  },
+  {
+   "id": "transaction-7",
+   "sentence": "transaction#4",
+   "question": "Что такое rollback и что значит «граница commit/rollback»?",
+   "status": "full",
+   "where": [
+    "word-rollback#1",
+    "ask-transaction#3"
+   ]
+  },
+  {
+   "id": "transaction-8",
+   "sentence": "transaction#5",
+   "question": "Что значит «с учётом конкурентности»? Почему обычной проверки правил недостаточно?",
+   "status": "full",
+   "where": [
+    "ask-transaction#5"
+   ]
+  },
+  {
+   "id": "transaction-9",
+   "sentence": "transaction#5",
+   "question": "Зачем обновлять балансы, если баланс выводится из проводок?",
+   "status": "full",
+   "where": [
+    "ask-transaction#6"
+   ]
+  },
+  {
+   "id": "transaction-10",
+   "sentence": "transaction#6",
+   "question": "При какой ошибке происходит rollback и кто его запускает? А если программа просто упала?",
+   "status": "full",
+   "where": [
+    "ask-transaction#4"
+   ]
+  },
+  {
+   "id": "transaction-11",
+   "sentence": "transaction#7",
+   "question": "Что такое уникальный ключ?",
+   "status": "full",
+   "where": [
+    "word-unique#1"
+   ]
+  },
+  {
+   "id": "transaction-12",
+   "sentence": "transaction#7",
+   "question": "Что такое FK?",
+   "status": "full",
+   "where": [
+    "word-fk#1"
+   ]
+  },
+  {
+   "id": "transaction-13",
+   "sentence": "transaction#7",
+   "question": "Что такое ограничения в БД?",
+   "status": "partly",
+   "where": [
+    "word-check#1"
+   ],
+   "missing": "Нет общего определения ограничений в БД, есть только отдельные виды (уникальный ключ, FK, CHECK)."
+  },
+  {
+   "id": "transaction-14",
+   "sentence": "transaction#8",
+   "question": "Что такое CHECK строки и почему он не может проверить сумму двух проводок?",
+   "status": "full",
+   "where": [
+    "word-check#1"
+   ]
+  },
+  {
+   "id": "transaction-15",
+   "sentence": "transaction#8",
+   "question": "Каким механизмом БД или логикой обеспечить правильную сумму проводок?",
+   "status": "full",
+   "where": [
+    "ask-transaction#7"
+   ]
+  },
+  {
+   "id": "transaction-16",
+   "sentence": "transaction#9",
+   "question": "Что такое PostgreSQL?",
+   "status": "full",
+   "where": [
+    "word-postgres#1"
+   ]
+  },
+  {
+   "id": "transaction-17",
+   "sentence": "transaction#9",
+   "question": "Что такое WAL?",
+   "status": "full",
+   "where": [
+    "word-wal#1"
+   ]
+  },
+  {
+   "id": "transaction-18",
+   "sentence": "transaction#9",
+   "question": "Почему журнал записывается раньше страниц данных и что такое страница данных?",
+   "status": "full",
+   "where": [
+    "ask-transaction#8",
+    "word-page#1"
+   ]
+  },
+  {
+   "id": "transaction-19",
+   "sentence": "transaction#10",
+   "question": "Что такое синхронный commit и чем он отличается от асинхронного?",
+   "status": "full",
+   "where": [
+    "word-sync-commit#1"
+   ]
+  },
+  {
+   "id": "transaction-20",
+   "sentence": "transaction#10",
+   "question": "Какие настройки считаются корректными?",
+   "status": "full",
+   "where": [
+    "ask-transaction#8"
+   ]
+  },
+  {
+   "id": "transaction-21",
+   "sentence": "transaction#11",
+   "question": "Что такое BEGIN и что означает эта цепочка со стрелками?",
+   "status": "full",
+   "where": [
+    "ask-transaction#3"
+   ]
+  },
+  {
+   "id": "transaction-22",
+   "sentence": "transaction#11",
+   "question": "Как устроить искусственную ошибку между двумя изменениями?",
+   "status": "full",
+   "where": [
+    "ask-transaction#12"
+   ]
+  },
+  {
+   "id": "transaction-23",
+   "sentence": "transaction#12",
+   "question": "Кто такой «отдельный читатель»?",
+   "status": "full",
+   "where": [
+    "ask-transaction#12"
+   ]
+  },
+  {
+   "id": "transaction-24",
+   "sentence": "transaction#14",
+   "question": "Почему транзакция не может сделать вызов внешнего банка атомарным и что тогда делать?",
+   "status": "full",
+   "where": [
+    "ask-transaction#10"
+   ]
+  },
+  {
+   "id": "transaction-25",
+   "sentence": "transaction#15",
+   "question": "Что такое бизнес-инвариант и как приложение его «выражает»?",
+   "status": "full",
+   "where": [
+    "ask-transaction#11"
+   ]
+  },
+  {
+   "id": "transaction-26",
+   "sentence": "transaction#17",
+   "question": "Что такое внешние эффекты, которые rollback не откатывает?",
+   "status": "full",
+   "where": [
+    "word-external#1"
+   ]
+  },
+  {
+   "id": "transaction-27",
+   "sentence": "transaction#18",
+   "question": "Как БД может ответить success до устойчивой записи WAL и зачем такое вообще разрешать?",
+   "status": "full",
+   "where": [
+    "ask-transaction#9"
+   ]
+  },
+  {
+   "id": "transaction-28",
+   "sentence": "transaction#19",
+   "question": "Что такое хост и чем сбой хоста отличается от падения процесса?",
+   "status": "full",
+   "where": [
+    "word-host#1"
+   ]
+  },
+  {
+   "id": "transaction-29",
+   "sentence": "transaction#21",
+   "question": "Что такое storage и почему от него зависит долговечность?",
+   "status": "full",
+   "where": [
+    "ask-transaction#9"
+   ]
+  },
+  {
+   "id": "transaction-30",
+   "sentence": "transaction#22",
+   "question": "Что такое интеграционный тест?",
+   "status": "full",
+   "where": [
+    "word-itest#1"
+   ]
+  },
+  {
+   "id": "transaction-31",
+   "sentence": "transaction#23",
+   "question": "Что такое соединение с БД и почему проверять надо через отдельное?",
+   "status": "full",
+   "where": [
+    "ask-transaction#12"
+   ]
+  },
+  {
+   "id": "concurrency-1",
+   "sentence": "concurrency#2",
+   "question": "Что такое гонка двух переводов? Кто с кем гоняется?",
+   "status": "full",
+   "where": [
+    "word-race#1"
+   ]
+  },
+  {
+   "id": "concurrency-2",
+   "sentence": "concurrency#3",
+   "question": "Что значит «конкурентный» и что такое конкурентная аномалия?",
+   "status": "full",
+   "where": [
+    "word-concurrent#1",
+    "word-anomaly#1"
+   ]
+  },
+  {
+   "id": "concurrency-3",
+   "sentence": "concurrency#3",
+   "question": "Почему, если каждая транзакция атомарна, всё равно можно потратить деньги дважды?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#2"
+   ]
+  },
+  {
+   "id": "concurrency-4",
+   "sentence": "concurrency#6",
+   "question": "Что такое X и Y: два клиента, два запроса или два перевода с одного счёта?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#1"
+   ]
+  },
+  {
+   "id": "concurrency-5",
+   "sentence": "concurrency#7",
+   "question": "Что значит «рассчитанный устаревший остаток» и какое число окажется на счёте?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#3"
+   ]
+  },
+  {
+   "id": "concurrency-6",
+   "sentence": "concurrency#8",
+   "question": "Какой именно инвариант нарушается в этом примере?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#3"
+   ]
+  },
+  {
+   "id": "concurrency-7",
+   "sentence": "concurrency#9",
+   "question": "Что такое SELECT FOR UPDATE?",
+   "status": "full",
+   "where": [
+    "word-for-update#1"
+   ]
+  },
+  {
+   "id": "concurrency-8",
+   "sentence": "concurrency#9",
+   "question": "Что значит заблокировать строку и что в это время могут делать другие?",
+   "status": "full",
+   "where": [
+    "word-lock#1"
+   ]
+  },
+  {
+   "id": "concurrency-9",
+   "sentence": "concurrency#9",
+   "question": "Что такое стабильный порядок блокировки и почему он важен?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#4"
+   ]
+  },
+  {
+   "id": "concurrency-10",
+   "sentence": "concurrency#10",
+   "question": "Что такое условное UPDATE?",
+   "status": "full",
+   "where": [
+    "word-cond-update#1"
+   ]
+  },
+  {
+   "id": "concurrency-11",
+   "sentence": "concurrency#10",
+   "question": "Что такое версия строки и как по числу обновлённых строк понять, что произошло?",
+   "status": "full",
+   "where": [
+    "word-version#1"
+   ]
+  },
+  {
+   "id": "concurrency-12",
+   "sentence": "concurrency#10",
+   "question": "Чем блокировка отличается от условного UPDATE и когда что выбирать?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#5"
+   ]
+  },
+  {
+   "id": "concurrency-13",
+   "sentence": "concurrency#11",
+   "question": "Что такое deadlock и что значит конфликт?",
+   "status": "partly",
+   "where": [
+    "word-deadlock#1"
+   ],
+   "missing": "Объяснён только deadlock; что такое конфликт транзакций, не определено."
+  },
+  {
+   "id": "concurrency-14",
+   "sentence": "concurrency#12",
+   "question": "Какую транзакцию считать подходящей для повтора и сколько раз повторять?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#7"
+   ]
+  },
+  {
+   "id": "concurrency-15",
+   "sentence": "concurrency#12",
+   "question": "Почему повторять нужно всю транзакцию, а не только упавший запрос?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#7"
+   ]
+  },
+  {
+   "id": "concurrency-16",
+   "sentence": "concurrency#12",
+   "question": "Что значит «сохранять идентичность бизнес-операции»?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#7"
+   ]
+  },
+  {
+   "id": "concurrency-17",
+   "sentence": "concurrency#15",
+   "question": "Почему Y после ожидания читает уже новый остаток 3000, а не старые 10000?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#6"
+   ]
+  },
+  {
+   "id": "concurrency-18",
+   "sentence": "concurrency#16",
+   "question": "Что значит «Y отклоняется без проводок»: где тогда остаётся след об отказе?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#8"
+   ]
+  },
+  {
+   "id": "concurrency-19",
+   "sentence": "concurrency#17",
+   "question": "Почему блокировка в одном API-процессе не действует на другой?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#9"
+   ]
+  },
+  {
+   "id": "concurrency-20",
+   "sentence": "concurrency#18",
+   "question": "Что такое СУБД и чем отличается от БД?",
+   "status": "full",
+   "where": [
+    "word-db#1"
+   ]
+  },
+  {
+   "id": "concurrency-21",
+   "sentence": "concurrency#18",
+   "question": "Что такое уровни изоляции и какие они бывают?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#10"
+   ]
+  },
+  {
+   "id": "concurrency-22",
+   "sentence": "concurrency#18",
+   "question": "Что такое SERIALIZABLE и почему он может требовать повторов?",
+   "status": "full",
+   "where": [
+    "word-serializable#1"
+   ]
+  },
+  {
+   "id": "concurrency-23",
+   "sentence": "concurrency#18",
+   "question": "Что значит «гарантии зависят от схемы запроса»?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#11"
+   ]
+  },
+  {
+   "id": "concurrency-24",
+   "sentence": "concurrency#21",
+   "question": "Что такое interleaving и что значит «правило должно его выдерживать»?",
+   "status": "full",
+   "where": [
+    "word-interleaving#1"
+   ]
+  },
+  {
+   "id": "concurrency-25",
+   "sentence": "concurrency#27",
+   "question": "Что такое потерянное обновление и почему баланс может стать 3000, хотя прошли оба перевода?",
+   "status": "full",
+   "where": [
+    "word-lost-update#1"
+   ]
+  },
+  {
+   "id": "concurrency-26",
+   "sentence": "concurrency#28",
+   "question": "Если отправителя защитили, нужно ли защищать и счёт получателя?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#12"
+   ]
+  },
+  {
+   "id": "concurrency-27",
+   "sentence": "concurrency#31",
+   "question": "Что такое барьер в тесте?",
+   "status": "full",
+   "where": [
+    "word-barrier#1"
+   ]
+  },
+  {
+   "id": "concurrency-28",
+   "sentence": "concurrency#29",
+   "question": "Доказывает ли один успешный прогон теста отсутствие гонки? Как добиться, чтобы запросы действительно пересеклись?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#13"
+   ]
+  },
+  {
+   "id": "concurrency-29",
+   "sentence": "concurrency#31",
+   "question": "Какие статусы проверять и что должен получить клиент, чей перевод отклонён или попал в конфликт?",
+   "status": "partly",
+   "where": [
+    "ask-concurrency#8",
+    "concurrency#26"
+   ],
+   "missing": "Не сказано явно, какие статусы проверять в тесте и что получает клиент при конфликте (сказано только про отказ и техническую ошибку)."
+  },
+  {
+   "id": "network-1",
+   "sentence": "network#2",
+   "question": "Что здесь называется клиентом, а что сервером: телефон, приложение, человек, компьютер банка?",
+   "status": "full",
+   "where": [
+    "ask-network#1"
+   ]
+  },
+  {
+   "id": "network-2",
+   "sentence": "network#3",
+   "question": "Что такое таймаут? Кто и как задаёт, какой ответ считается «своевременным»?",
+   "status": "full",
+   "where": [
+    "word-timeout#1"
+   ]
+  },
+  {
+   "id": "network-3",
+   "sentence": "network#3",
+   "question": "Почему отсутствие ответа не означает, что операция отменилась?",
+   "status": "full",
+   "where": [
+    "ask-network#2"
+   ]
+  },
+  {
+   "id": "network-4",
+   "sentence": "network#4",
+   "question": "Чем «неизвестный исход» отличается от «неуспеха»?",
+   "status": "full",
+   "where": [
+    "ask-network#3",
+    "network#4"
+   ]
+  },
+  {
+   "id": "network-5",
+   "sentence": "network#5",
+   "question": "Как на практике отличить отказ от неизвестного исхода: что именно приходит в каждом случае?",
+   "status": "full",
+   "where": [
+    "ask-network#3"
+   ]
+  },
+  {
+   "id": "network-6",
+   "sentence": "network#5",
+   "question": "Что значит «безопасная» проверка статуса? Бывает небезопасная, и чем она вредит?",
+   "status": "full",
+   "where": [
+    "ask-network#9"
+   ]
+  },
+  {
+   "id": "network-7",
+   "sentence": "network#6",
+   "question": "Что такое контракт в программировании? Это документ, код или договорённость?",
+   "status": "full",
+   "where": [
+    "word-contract#1"
+   ]
+  },
+  {
+   "id": "network-8",
+   "sentence": "network#6",
+   "question": "Что означает запись POST /transfers: что такое POST и почему transfers пишется с косой чертой?",
+   "status": "full",
+   "where": [
+    "word-post#1"
+   ]
+  },
+  {
+   "id": "network-9",
+   "sentence": "network#6",
+   "question": "Что такое ID операции, кто и когда его создаёт и чем он отличается от номера перевода?",
+   "status": "full",
+   "where": [
+    "word-transfer-id#1",
+    "ask-idempotency#2"
+   ]
+  },
+  {
+   "id": "network-10",
+   "sentence": "network#6",
+   "question": "Чем задаются отправитель и получатель: имя, номер счёта, внутренний идентификатор?",
+   "status": "full",
+   "where": [
+    "ask-network#6"
+   ]
+  },
+  {
+   "id": "network-11",
+   "sentence": "network#7",
+   "question": "Что такое TLS и как расшифровывается? От чего именно он «защищает канал»?",
+   "status": "full",
+   "where": [
+    "word-tls#1"
+   ]
+  },
+  {
+   "id": "network-12",
+   "sentence": "network#7",
+   "question": "Что такое полномочия, и почему TLS не может проверить их вместо приложения?",
+   "status": "full",
+   "where": [
+    "word-permission#1",
+    "ask-network#7"
+   ]
+  },
+  {
+   "id": "network-13",
+   "sentence": "network#8",
+   "question": "Что такое commit? Что происходит с данными до него и после?",
+   "status": "full",
+   "where": [
+    "word-commit#1"
+   ]
+  },
+  {
+   "id": "network-14",
+   "sentence": "network#8",
+   "question": "Что именно может «сбоить» в этих трёх точках: сеть, сервер, приложение клиента?",
+   "status": "full",
+   "where": [
+    "network#8",
+    "ask-network#4"
+   ]
+  },
+  {
+   "id": "network-15",
+   "sentence": "network#9",
+   "question": "Почему клиент не может различить эти три случая?",
+   "status": "full",
+   "where": [
+    "ask-network#4"
+   ]
+  },
+  {
+   "id": "network-16",
+   "sentence": "network#10",
+   "question": "Чем GET отличается от POST?",
+   "status": "full",
+   "where": [
+    "word-post#1"
+   ]
+  },
+  {
+   "id": "network-17",
+   "sentence": "network#10",
+   "question": "Что означают фигурные скобки в /transfers/{id}: это надо писать буквально?",
+   "status": "full",
+   "where": [
+    "word-post#1"
+   ]
+  },
+  {
+   "id": "network-18",
+   "sentence": "network#10",
+   "question": "Что значит «наблюдаемый» статус? Может ли он отличаться от настоящего?",
+   "status": "full",
+   "where": [
+    "ask-network#9"
+   ]
+  },
+  {
+   "id": "network-19",
+   "sentence": "network#10",
+   "question": "Как сервер узнаёт, что клиент авторизован? Чем авторизация отличается от входа в систему?",
+   "status": "full",
+   "where": [
+    "ask-network#8"
+   ]
+  },
+  {
+   "id": "network-20",
+   "sentence": "network#11",
+   "question": "Что делать пользователю, если и проверка статуса не отвечает?",
+   "status": "full",
+   "where": [
+    "ask-network#10"
+   ]
+  },
+  {
+   "id": "network-21",
+   "sentence": "network#13",
+   "question": "Что означает статус posted? Деньги уже переведены?",
+   "status": "full",
+   "where": [
+    "word-status#1"
+   ]
+  },
+  {
+   "id": "network-22",
+   "sentence": "network#13",
+   "question": "Что такое БД, и почему она «хранит» статус отдельно от того, что видит клиент?",
+   "status": "full",
+   "where": [
+    "word-db#1",
+    "word-authoritative#1"
+   ]
+  },
+  {
+   "id": "network-23",
+   "sentence": "network#14",
+   "question": "Откуда клиент знает ID T1, если ответ на создание так и не пришёл?",
+   "status": "full",
+   "where": [
+    "ask-network#5"
+   ]
+  },
+  {
+   "id": "network-24",
+   "sentence": "network#15",
+   "question": "Что такое HTTP и что за число 202? Какие ещё коды бывают у этой операции?",
+   "status": "full",
+   "where": [
+    "word-http#1",
+    "word-202#1",
+    "ask-network#12"
+   ]
+  },
+  {
+   "id": "network-25",
+   "sentence": "network#15",
+   "question": "Чем «принятие к обработке» отличается от «завершения», и как потом узнать о завершении?",
+   "status": "full",
+   "where": [
+    "word-202#1"
+   ]
+  },
+  {
+   "id": "network-26",
+   "sentence": "network#16",
+   "question": "Что такое TCP и какую доставку он гарантирует: до сервера или до программы на сервере?",
+   "status": "full",
+   "where": [
+    "word-tcp#1"
+   ]
+  },
+  {
+   "id": "network-27",
+   "sentence": "network#16",
+   "question": "Что такое «бизнес-действие» в отличие от технического?",
+   "status": "full",
+   "where": [
+    "ask-network#13"
+   ]
+  },
+  {
+   "id": "network-28",
+   "sentence": "network#20",
+   "question": "Какие вообще статусы бывают у перевода и в каком порядке они меняются?",
+   "status": "full",
+   "where": [
+    "word-status#1",
+    "ledger#10"
+   ]
+  },
+  {
+   "id": "network-29",
+   "sentence": "network#21",
+   "question": "Что такое «авторитетная» система и как понять, какая из систем ею является?",
+   "status": "full",
+   "where": [
+    "word-authoritative#1"
+   ]
+  },
+  {
+   "id": "network-30",
+   "sentence": "network#22",
+   "question": "Что такое транспортный статус и бизнес-статус? Приведите по примеру каждого.",
+   "status": "full",
+   "where": [
+    "ask-network#11"
+   ]
+  },
+  {
+   "id": "network-31",
+   "sentence": "network#24",
+   "question": "Что такое ошибки валидации и чем они отличаются от отказа по деньгам или по правам?",
+   "status": "full",
+   "where": [
+    "word-validation#1",
+    "ask-network#12"
+   ]
+  },
+  {
+   "id": "network-32",
+   "sentence": "network#24",
+   "question": "Что значит «устойчивый» ID: при каких событиях он не меняется?",
+   "status": "full",
+   "where": [
+    "word-transfer-id#1"
+   ]
+  },
+  {
+   "id": "network-33",
+   "sentence": "network#25",
+   "question": "Кто такой «разрешённый субъект»: человек, устройство, другая программа? Кто даёт разрешение?",
+   "status": "partly",
+   "where": [
+    "word-subject#1",
+    "ask-reconcile#11"
+   ],
+   "missing": "Не сказано, кто даёт разрешение (кто назначает права)."
+  },
+  {
+   "id": "network-34",
+   "sentence": "network#26",
+   "question": "Почему повторять и проверять нужно по тому же ID, а не по новому?",
+   "status": "full",
+   "where": [
+    "ask-network#5"
+   ]
+  },
+  {
+   "id": "idempotency-1",
+   "sentence": "idempotency#2",
+   "question": "Что значит «идемпотентность» простыми словами?",
+   "status": "full",
+   "where": [
+    "word-idempotency#1"
+   ]
+  },
+  {
+   "id": "idempotency-2",
+   "sentence": "idempotency#2",
+   "question": "Что такое «одно намерение» и где оно записано? Чем оно отличается от запроса?",
+   "status": "full",
+   "where": [
+    "word-intent#1",
+    "idempotency#7"
+   ]
+  },
+  {
+   "id": "idempotency-3",
+   "sentence": "idempotency#3",
+   "question": "Почему фоновые обработчики вообще повторяют запросы? Откуда у них эти задачи?",
+   "status": "full",
+   "where": [
+    "word-worker#1"
+   ]
+  },
+  {
+   "id": "idempotency-4",
+   "sentence": "idempotency#3",
+   "question": "Почему сеть сама может повторить запрос, если клиент его один раз отправил?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#1"
+   ]
+  },
+  {
+   "id": "idempotency-5",
+   "sentence": "idempotency#4",
+   "question": "Что такое «ключ»? Это то же самое, что ID?",
+   "status": "full",
+   "where": [
+    "word-key#1",
+    "ask-idempotency#2"
+   ]
+  },
+  {
+   "id": "idempotency-6",
+   "sentence": "idempotency#4",
+   "question": "Как именно два запроса оба увидят, что ключа нет? По шагам.",
+   "status": "full",
+   "where": [
+    "ask-idempotency#6"
+   ]
+  },
+  {
+   "id": "idempotency-7",
+   "sentence": "idempotency#5",
+   "question": "Что такое уникальное ограничение в базе и что происходит со вторым запросом, когда оно срабатывает?",
+   "status": "full",
+   "where": [
+    "word-unique#1",
+    "idempotency#14"
+   ]
+  },
+  {
+   "id": "idempotency-8",
+   "sentence": "idempotency#7",
+   "question": "Как клиент создаёт ID так, чтобы он не совпал с чужим?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#4"
+   ]
+  },
+  {
+   "id": "idempotency-9",
+   "sentence": "idempotency#7",
+   "question": "Почему параметры нужно сохранять вместе с ID, и где именно: в памяти, на диске телефона?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#3"
+   ]
+  },
+  {
+   "id": "idempotency-10",
+   "sentence": "idempotency#9",
+   "question": "Что такое «тип операций», и почему ID уникален только внутри одного клиента, а не везде?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#4",
+    "word-scope#1"
+   ]
+  },
+  {
+   "id": "idempotency-11",
+   "sentence": "idempotency#10",
+   "question": "Чем transfer ID отличается от ID, который уникален в пределах клиента? Зачем выбирать один из двух вариантов?",
+   "status": "full",
+   "where": [
+    "idempotency#10",
+    "ask-idempotency#2",
+    "ask-idempotency#12"
+   ]
+  },
+  {
+   "id": "idempotency-12",
+   "sentence": "idempotency#11",
+   "question": "Что такое «вход в систему» и как из него сервер узнаёт владельца? Почему полям запроса нельзя верить?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#5",
+    "ask-network#8"
+   ]
+  },
+  {
+   "id": "idempotency-13",
+   "sentence": "idempotency#12",
+   "question": "Что такое транзакция в базе, и что будет, если половина действий в ней не выполнится?",
+   "status": "full",
+   "where": [
+    "word-transaction#1"
+   ]
+  },
+  {
+   "id": "idempotency-14",
+   "sentence": "idempotency#13",
+   "question": "Что такое проводки и почему их две на один перевод?",
+   "status": "full",
+   "where": [
+    "word-posting#1",
+    "ask-ledger#7"
+   ]
+  },
+  {
+   "id": "idempotency-15",
+   "sentence": "idempotency#13",
+   "question": "Какие именно поля сравниваются и что вернуть, если они не совпали?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#3",
+    "ask-idempotency#8"
+   ]
+  },
+  {
+   "id": "idempotency-16",
+   "sentence": "idempotency#14",
+   "question": "Что такое PostgreSQL?",
+   "status": "full",
+   "where": [
+    "word-postgres#1"
+   ]
+  },
+  {
+   "id": "idempotency-17",
+   "sentence": "idempotency#14",
+   "question": "Что такое rollback и чем он отличается от commit?",
+   "status": "full",
+   "where": [
+    "word-rollback#1",
+    "word-commit#1"
+   ]
+  },
+  {
+   "id": "idempotency-18",
+   "sentence": "idempotency#14",
+   "question": "Почему второй запрос ждёт, а не получает конфликт сразу?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#7"
+   ]
+  },
+  {
+   "id": "idempotency-19",
+   "sentence": "idempotency#15",
+   "question": "Зачем сохранять отказ, если деньги не двигались?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#9"
+   ]
+  },
+  {
+   "id": "idempotency-20",
+   "sentence": "idempotency#16",
+   "question": "Что означает rejected и где этот статус хранится?",
+   "status": "full",
+   "where": [
+    "word-status#1",
+    "ask-idempotency#9"
+   ]
+  },
+  {
+   "id": "idempotency-21",
+   "sentence": "idempotency#18",
+   "question": "Как клиент узнает, был ли сбой до фиксации исхода или после?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#10"
+   ]
+  },
+  {
+   "id": "idempotency-22",
+   "sentence": "idempotency#19",
+   "question": "Что такое jitter и зачем добавлять к задержке случайность?",
+   "status": "full",
+   "where": [
+    "word-jitter#1"
+   ]
+  },
+  {
+   "id": "idempotency-23",
+   "sentence": "idempotency#19",
+   "question": "Какие ошибки считаются временными, а какие нет?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#11"
+   ]
+  },
+  {
+   "id": "idempotency-24",
+   "sentence": "idempotency#20",
+   "question": "Что такое replay, и чем слепой replay отличается от повтора?",
+   "status": "full",
+   "where": [
+    "word-replay#1"
+   ]
+  },
+  {
+   "id": "idempotency-25",
+   "sentence": "idempotency#20",
+   "question": "Сколько хранить ключ, и какую «историю» проверять после удаления?",
+   "status": "full",
+   "where": [
+    "idempotency#34",
+    "ask-idempotency#12"
+   ]
+  },
+  {
+   "id": "idempotency-26",
+   "sentence": "idempotency#24",
+   "question": "Почему повтор с другой суммой нельзя просто выполнить как новый перевод или вернуть старый результат?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#8"
+   ]
+  },
+  {
+   "id": "idempotency-27",
+   "sentence": "idempotency#32",
+   "question": "Что такое очередь сообщений и почему сообщение в ней может застрять на сутки и дольше?",
+   "status": "full",
+   "where": [
+    "word-queue#1"
+   ]
+  },
+  {
+   "id": "idempotency-28",
+   "sentence": "idempotency#37",
+   "question": "Почему при отдельном commit ключа перевод зависает навсегда: кто должен был бы его доделать?",
+   "status": "full",
+   "where": [
+    "idempotency#36",
+    "ask-idempotency#13"
+   ]
+  },
+  {
+   "id": "idempotency-29",
+   "sentence": "idempotency#40",
+   "question": "Что такое внешний вызов, и что значит «сохранённый этап»?",
+   "status": "full",
+   "where": [
+    "word-external#1",
+    "ask-idempotency#13"
+   ]
+  },
+  {
+   "id": "idempotency-30",
+   "sentence": "idempotency#40",
+   "question": "Кто и как ищет зависшие операции, и через сколько операция считается зависшей?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#13"
+   ]
+  },
+  {
+   "id": "idempotency-31",
+   "sentence": "idempotency#41",
+   "question": "Чем «один эффект» отличается от «доставки ровно один раз»?",
+   "status": "full",
+   "where": [
+    "idempotency#41"
+   ]
+  },
+  {
+   "id": "idempotency-32",
+   "sentence": "idempotency#48",
+   "question": "Что такое ledger?",
+   "status": "full",
+   "where": [
+    "word-ledger#1"
+   ]
+  },
+  {
+   "id": "idempotency-33",
+   "sentence": "idempotency#48",
+   "question": "Что значит «атомарная» транзакция?",
+   "status": "full",
+   "where": [
+    "word-atomic#1"
+   ]
+  },
+  {
+   "id": "idempotency-34",
+   "sentence": "idempotency#70",
+   "question": "Что такое Redis и чем он отличается от PostgreSQL?",
+   "status": "full",
+   "where": [
+    "word-redis#1"
+   ]
+  },
+  {
+   "id": "idempotency-35",
+   "sentence": "idempotency#75",
+   "question": "Как Redis может быть «ускорителем», не становясь источником правды о ключах?",
+   "status": "full",
+   "where": [
+    "idempotency#98",
+    "idempotency#99"
+   ]
+  },
+  {
+   "id": "idempotency-36",
+   "sentence": "idempotency#84",
+   "question": "Почему лишнее списание возвращают новой операцией, а не удаляют старую запись? Кто её может запустить?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#14",
+    "ask-ledger#6"
+   ]
+  },
+  {
+   "id": "events-1",
+   "sentence": "events#1",
+   "question": "Что такое «внешняя граница»: граница чего с чем?",
+   "status": "full",
+   "where": [
+    "ask-events#1"
+   ]
+  },
+  {
+   "id": "events-2",
+   "sentence": "events#2",
+   "question": "Что такое outbox: таблица, программа или приём? Откуда название?",
+   "status": "full",
+   "where": [
+    "word-outbox#1"
+   ]
+  },
+  {
+   "id": "events-3",
+   "sentence": "events#2",
+   "question": "Что такое событие, кому и зачем его отправляют после перевода?",
+   "status": "full",
+   "where": [
+    "word-event#1"
+   ]
+  },
+  {
+   "id": "events-4",
+   "sentence": "events#3",
+   "question": "В каких именно разных состояниях окажутся системы? Пример.",
+   "status": "full",
+   "where": [
+    "ask-events#2"
+   ]
+  },
+  {
+   "id": "events-5",
+   "sentence": "events#4",
+   "question": "Что значит «опубликовать» событие: куда?",
+   "status": "full",
+   "where": [
+    "word-broker#1"
+   ]
+  },
+  {
+   "id": "events-6",
+   "sentence": "events#4",
+   "question": "Почему нельзя включить действие внешнего банка в нашу транзакцию?",
+   "status": "full",
+   "where": [
+    "ask-transaction#10"
+   ]
+  },
+  {
+   "id": "events-7",
+   "sentence": "events#5",
+   "question": "Чем event ID E1 отличается от ID перевода T1?",
+   "status": "full",
+   "where": [
+    "word-event-id#1"
+   ]
+  },
+  {
+   "id": "events-8",
+   "sentence": "events#6",
+   "question": "Что такое relay: отдельная программа? Как она узнаёт о новых записях?",
+   "status": "full",
+   "where": [
+    "word-relay#1"
+   ]
+  },
+  {
+   "id": "events-9",
+   "sentence": "events#7",
+   "question": "Что за «отметка», и почему нельзя поставить её до публикации?",
+   "status": "full",
+   "where": [
+    "ask-events#4"
+   ]
+  },
+  {
+   "id": "events-10",
+   "sentence": "events#8",
+   "question": "Кто такой consumer?",
+   "status": "full",
+   "where": [
+    "word-consumer#1"
+   ]
+  },
+  {
+   "id": "events-11",
+   "sentence": "events#8",
+   "question": "Что значит «дедуплицировать», и что значит делать это «устойчиво»?",
+   "status": "full",
+   "where": [
+    "word-dedup#1"
+   ]
+  },
+  {
+   "id": "events-12",
+   "sentence": "events#8",
+   "question": "Что такое «граница собственного эффекта»? Как consumer это делает на деле?",
+   "status": "full",
+   "where": [
+    "ask-events#5"
+   ]
+  },
+  {
+   "id": "events-13",
+   "sentence": "events#9",
+   "question": "Что означают pending и reserved и чем они отличаются друг от друга?",
+   "status": "full",
+   "where": [
+    "ask-events#8",
+    "word-reserve#1"
+   ]
+  },
+  {
+   "id": "events-14",
+   "sentence": "events#9",
+   "question": "Кто такой провайдер в банковском переводе и что он подтверждает?",
+   "status": "full",
+   "where": [
+    "word-provider#1"
+   ]
+  },
+  {
+   "id": "events-15",
+   "sentence": "events#9",
+   "question": "Что такое компенсация и чем она отличается от отмены? Кто её разрешает?",
+   "status": "full",
+   "where": [
+    "word-compensation#1"
+   ]
+  },
+  {
+   "id": "events-16",
+   "sentence": "events#10",
+   "question": "Почему при timeout нельзя отменить внешний перевод для надёжности?",
+   "status": "full",
+   "where": [
+    "ask-events#9"
+   ]
+  },
+  {
+   "id": "events-17",
+   "sentence": "events#10",
+   "question": "Что здесь значит «сверка»: что с чем сравнивают?",
+   "status": "full",
+   "where": [
+    "word-reconciliation#1"
+   ]
+  },
+  {
+   "id": "events-18",
+   "sentence": "events#11",
+   "question": "Что такое брокер? Это не тот брокер, что на бирже?",
+   "status": "full",
+   "where": [
+    "word-broker#1"
+   ]
+  },
+  {
+   "id": "events-19",
+   "sentence": "events#12",
+   "question": "Когда и кто отправит E1 позже? Что, если брокер не поднимется долго?",
+   "status": "full",
+   "where": [
+    "word-relay#1",
+    "ask-events#6"
+   ]
+  },
+  {
+   "id": "events-20",
+   "sentence": "events#13",
+   "question": "Что мешает повторному E1 создать T1 заново?",
+   "status": "full",
+   "where": [
+    "ask-events#7"
+   ]
+  },
+  {
+   "id": "events-21",
+   "sentence": "events#14",
+   "question": "Почему outbox не даёт атомарности между двумя банками?",
+   "status": "full",
+   "where": [
+    "ask-transaction#10",
+    "events#27"
+   ]
+  },
+  {
+   "id": "events-22",
+   "sentence": "events#15",
+   "question": "Что должно быть написано в контракте провайдера, чтобы что-то можно было обещать?",
+   "status": "full",
+   "where": [
+    "ask-events#12"
+   ]
+  },
+  {
+   "id": "events-23",
+   "sentence": "events#16",
+   "question": "Как получатель может увидеть то, что БД потом откатила? Почему событие не откатывается вместе с транзакцией?",
+   "status": "full",
+   "where": [
+    "ask-events#3"
+   ]
+  },
+  {
+   "id": "events-24",
+   "sentence": "events#17",
+   "question": "Что здесь названо «фактом», и кто такой «получатель»: получатель денег или события?",
+   "status": "full",
+   "where": [
+    "ask-events#3",
+    "word-event#1"
+   ]
+  },
+  {
+   "id": "events-25",
+   "sentence": "events#21",
+   "question": "Сколько раз может прийти E1 и есть ли гарантия, что он вообще придёт?",
+   "status": "full",
+   "where": [
+    "ask-events#6"
+   ]
+  },
+  {
+   "id": "events-26",
+   "sentence": "events#22",
+   "question": "Что такое «атомарная защита эффекта» у consumer: уникальный ключ, транзакция?",
+   "status": "full",
+   "where": [
+    "ask-events#5"
+   ]
+  },
+  {
+   "id": "events-27",
+   "sentence": "events#25",
+   "question": "Какой этап и какой ключ нужно сохранить, и где?",
+   "status": "full",
+   "where": [
+    "ask-events#11"
+   ]
+  },
+  {
+   "id": "events-28",
+   "sentence": "events#26",
+   "question": "Чем компенсирующее действие отличается от повторной отправки или возврата, и когда что применять?",
+   "status": "full",
+   "where": [
+    "ask-events#10"
+   ]
+  },
+  {
+   "id": "reconcile-1",
+   "sentence": "reconcile#1",
+   "question": "Что такое аудит здесь: проверка людьми или журнал записей?",
+   "status": "full",
+   "where": [
+    "word-audit#1"
+   ]
+  },
+  {
+   "id": "reconcile-2",
+   "sentence": "reconcile#2",
+   "question": "Что значит «независимая» проверка: кто или что её делает, и независимая от чего?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#2"
+   ]
+  },
+  {
+   "id": "reconcile-3",
+   "sentence": "reconcile#2",
+   "question": "Откуда берутся «ожидаемые» записи и откуда «фактические»?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#1"
+   ]
+  },
+  {
+   "id": "reconcile-4",
+   "sentence": "reconcile#3",
+   "question": "Что такое API-ответ?",
+   "status": "full",
+   "where": [
+    "word-api#1",
+    "word-contract#1"
+   ]
+  },
+  {
+   "id": "reconcile-5",
+   "sentence": "reconcile#3",
+   "question": "Что такое журнал, и каких журналов два?",
+   "status": "full",
+   "where": [
+    "word-ledger#1",
+    "ask-reconcile#1"
+   ]
+  },
+  {
+   "id": "reconcile-6",
+   "sentence": "reconcile#4",
+   "question": "Чем потеря отличается от задержки, если в обоих случаях записи пока нет?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#4"
+   ]
+  },
+  {
+   "id": "reconcile-7",
+   "sentence": "reconcile#6",
+   "question": "С кем согласуют период, и почему нельзя сверять всё за «сейчас»?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#3"
+   ]
+  },
+  {
+   "id": "reconcile-8",
+   "sentence": "reconcile#6",
+   "question": "Какая задержка считается допустимой и кто её устанавливает?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#4"
+   ]
+  },
+  {
+   "id": "reconcile-9",
+   "sentence": "reconcile#7",
+   "question": "Что такое currency и почему итоги считают отдельно по каждой валюте?",
+   "status": "full",
+   "where": [
+    "word-currency#1",
+    "ask-reconcile#5"
+   ]
+  },
+  {
+   "id": "reconcile-10",
+   "sentence": "reconcile#7",
+   "question": "Зачем сравнивать количество и итоговые суммы, если уже сопоставили каждую запись по ID?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#5"
+   ]
+  },
+  {
+   "id": "reconcile-11",
+   "sentence": "reconcile#9",
+   "question": "Почему нельзя просто переписать наш ledger по данным другой системы? Кто из двух прав?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#9"
+   ]
+  },
+  {
+   "id": "reconcile-12",
+   "sentence": "reconcile#9",
+   "question": "Кто разрешает исправляющую операцию и как она выглядит в записях?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#9"
+   ]
+  },
+  {
+   "id": "reconcile-13",
+   "sentence": "reconcile#10",
+   "question": "Чем право на действие отличается от права на счёт? Где эти права хранятся?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#11"
+   ]
+  },
+  {
+   "id": "reconcile-14",
+   "sentence": "reconcile#11",
+   "question": "Что такое actor: человек, программа, логин?",
+   "status": "full",
+   "where": [
+    "word-subject#1"
+   ]
+  },
+  {
+   "id": "reconcile-15",
+   "sentence": "reconcile#11",
+   "question": "Что такое токены и почему их нельзя писать в журнал?",
+   "status": "full",
+   "where": [
+    "word-token#1"
+   ]
+  },
+  {
+   "id": "reconcile-16",
+   "sentence": "reconcile#11",
+   "question": "Кому можно читать аудит и можно ли его изменить или удалить?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#13"
+   ]
+  },
+  {
+   "id": "reconcile-17",
+   "sentence": "reconcile#12",
+   "question": "Почему суммы записаны в центах, а не в евро?",
+   "status": "full",
+   "where": [
+    "word-minor#1",
+    "ask-money#1"
+   ]
+  },
+  {
+   "id": "reconcile-18",
+   "sentence": "reconcile#14",
+   "question": "Откуда во втором журнале мог взяться T1 дважды, если повторы защищены по ID?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#7"
+   ]
+  },
+  {
+   "id": "reconcile-19",
+   "sentence": "reconcile#15",
+   "question": "Расхождение 100 — это 100 чего, и в какую сторону?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#7"
+   ]
+  },
+  {
+   "id": "reconcile-20",
+   "sentence": "reconcile#16",
+   "question": "Как именно искать причину пропуска T2: где смотреть?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#8"
+   ]
+  },
+  {
+   "id": "reconcile-21",
+   "sentence": "reconcile#17",
+   "question": "Что такое агрегат?",
+   "status": "full",
+   "where": [
+    "word-aggregate#1"
+   ]
+  },
+  {
+   "id": "reconcile-22",
+   "sentence": "reconcile#17",
+   "question": "Чем сверка отличается от транзакций и дедупликации: она предотвращает ошибку или только находит?",
+   "status": "full",
+   "where": [
+    "word-reconciliation#1"
+   ]
+  },
+  {
+   "id": "reconcile-23",
+   "sentence": "reconcile#19",
+   "question": "Как ошибки могут взаимно компенсироваться? Пример с числами.",
+   "status": "full",
+   "where": [
+    "ask-reconcile#6"
+   ]
+  },
+  {
+   "id": "reconcile-24",
+   "sentence": "reconcile#20",
+   "question": "Как проверяется уникальность и чего именно: ID в одном журнале?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#6"
+   ]
+  },
+  {
+   "id": "reconcile-25",
+   "sentence": "reconcile#24",
+   "question": "Почему для Y и Z не сказано, кто из журналов прав?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#9"
+   ]
+  },
+  {
+   "id": "reconcile-26",
+   "sentence": "reconcile#25",
+   "question": "Почему одинаковой суммы мало, чтобы считать Y и Z одной операцией с разными ID?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#10"
+   ]
+  },
+  {
+   "id": "reconcile-27",
+   "sentence": "reconcile#26",
+   "question": "Что такое коррекция и может ли сотрудник провести её один?",
+   "status": "full",
+   "where": [
+    "word-reversal#1",
+    "ask-reconcile#12"
+   ]
+  },
+  {
+   "id": "reconcile-28",
+   "sentence": "reconcile#28",
+   "question": "Что такое роль и чем она отличается от конкретных полномочий?",
+   "status": "full",
+   "where": [
+    "word-role#1"
+   ]
+  },
+  {
+   "id": "reconcile-29",
+   "sentence": "reconcile#28",
+   "question": "Что такое независимое подтверждение и в каких случаях оно необходимо?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#12"
+   ]
+  },
+  {
+   "id": "reconcile-30",
+   "sentence": "reconcile#29",
+   "question": "Что такое «оригинал» и как выглядит ссылка на него?",
+   "status": "full",
+   "where": [
+    "ask-ledger#11"
+   ]
+  },
+  {
+   "id": "recovery-1",
+   "sentence": "recovery#2",
+   "question": "Что такое «отказ» здесь: это поломка или отклонённый перевод?",
+   "status": "full",
+   "where": [
+    "ask-recovery#1"
+   ]
+  },
+  {
+   "id": "recovery-2",
+   "sentence": "recovery#2",
+   "question": "Что значит «проверенное» состояние: кто и чем его проверяет?",
+   "status": "full",
+   "where": [
+    "ask-recovery#2"
+   ]
+  },
+  {
+   "id": "recovery-3",
+   "sentence": "recovery#3",
+   "question": "Как расшифровывается RPO и как измерить «потерю данных во времени»?",
+   "status": "full",
+   "where": [
+    "word-rpo#1"
+   ]
+  },
+  {
+   "id": "recovery-4",
+   "sentence": "recovery#3",
+   "question": "Как расшифровывается RTO, чем он отличается от RPO и с какого момента его отсчитывают?",
+   "status": "full",
+   "where": [
+    "word-rto#1"
+   ]
+  },
+  {
+   "id": "recovery-5",
+   "sentence": "recovery#4",
+   "question": "Что такое реплика и чем она отличается от резервной копии?",
+   "status": "full",
+   "where": [
+    "word-replica#1",
+    "word-backup#1"
+   ]
+  },
+  {
+   "id": "recovery-6",
+   "sentence": "recovery#4",
+   "question": "Почему копия может не восстановиться?",
+   "status": "full",
+   "where": [
+    "ask-recovery#3"
+   ]
+  },
+  {
+   "id": "recovery-7",
+   "sentence": "recovery#5",
+   "question": "Что такое денежные инварианты? Какие именно?",
+   "status": "full",
+   "where": [
+    "word-invariant#1",
+    "ask-recovery#2"
+   ]
+  },
+  {
+   "id": "recovery-8",
+   "sentence": "recovery#7",
+   "question": "Что такое узел, и чем потеря узла отличается от разрушения БД или региона?",
+   "status": "full",
+   "where": [
+    "word-host#1",
+    "ask-recovery#4"
+   ]
+  },
+  {
+   "id": "recovery-9",
+   "sentence": "recovery#7",
+   "question": "Что такое модель отказа?",
+   "status": "full",
+   "where": [
+    "word-failure-model#1"
+   ]
+  },
+  {
+   "id": "recovery-10",
+   "sentence": "recovery#8",
+   "question": "Что такое «независимая область отказа»: другой диск, сервер, город?",
+   "status": "full",
+   "where": [
+    "word-region#1"
+   ]
+  },
+  {
+   "id": "recovery-11",
+   "sentence": "recovery#9",
+   "question": "Что такое PITR и как расшифровывается?",
+   "status": "full",
+   "where": [
+    "word-pitr#1"
+   ]
+  },
+  {
+   "id": "recovery-12",
+   "sentence": "recovery#9",
+   "question": "Что такое WAL и почему из копии плюс WAL можно получить состояние на нужный момент?",
+   "status": "full",
+   "where": [
+    "word-wal#1",
+    "ask-recovery#5"
+   ]
+  },
+  {
+   "id": "recovery-13",
+   "sentence": "recovery#9",
+   "question": "Как выбрать «нужную точку», до которой восстанавливать?",
+   "status": "full",
+   "where": [
+    "ask-recovery#5"
+   ]
+  },
+  {
+   "id": "recovery-14",
+   "sentence": "recovery#10",
+   "question": "Как проверить, что в цепочке WAL ничего не пропущено?",
+   "status": "full",
+   "where": [
+    "ask-recovery#6"
+   ]
+  },
+  {
+   "id": "recovery-15",
+   "sentence": "recovery#11",
+   "question": "Что значит «открыть запись», и что клиенты могут делать, пока она закрыта?",
+   "status": "full",
+   "where": [
+    "ask-recovery#7"
+   ]
+  },
+  {
+   "id": "recovery-16",
+   "sentence": "recovery#11",
+   "question": "Как «разобрать» неопределённые внешние операции, и почему обязательно до открытия записи?",
+   "status": "full",
+   "where": [
+    "ask-recovery#10"
+   ]
+  },
+  {
+   "id": "recovery-17",
+   "sentence": "recovery#11",
+   "question": "Как узнать, что потерялось, если потерянных операций в восстановленной БД нет?",
+   "status": "full",
+   "where": [
+    "ask-recovery#8"
+   ]
+  },
+  {
+   "id": "recovery-18",
+   "sentence": "recovery#13",
+   "question": "Что такое restore drill и как часто его проводят?",
+   "status": "full",
+   "where": [
+    "word-drill#1"
+   ]
+  },
+  {
+   "id": "recovery-19",
+   "sentence": "recovery#14",
+   "question": "Что происходит с переводами за потерянные 2 минуты, если клиенты уже видели posted?",
+   "status": "full",
+   "where": [
+    "ask-recovery#9"
+   ]
+  },
+  {
+   "id": "recovery-20",
+   "sentence": "recovery#15",
+   "question": "Что такое клиринг?",
+   "status": "full",
+   "where": [
+    "word-clearing#1"
+   ]
+  },
+  {
+   "id": "recovery-21",
+   "sentence": "recovery#15",
+   "question": "Что такое гарантии долговечности и регуляторные требования?",
+   "status": "full",
+   "where": [
+    "ask-recovery#16",
+    "ask-runtime#7"
+   ]
+  },
+  {
+   "id": "recovery-22",
+   "sentence": "recovery#16",
+   "question": "Что такое пилот и production-банк, и в чём разница?",
+   "status": "full",
+   "where": [
+    "word-production#1"
+   ]
+  },
+  {
+   "id": "recovery-23",
+   "sentence": "recovery#18",
+   "question": "Что такое failover и что такое основной узел?",
+   "status": "full",
+   "where": [
+    "word-failover#1"
+   ]
+  },
+  {
+   "id": "recovery-24",
+   "sentence": "recovery#18",
+   "question": "Почему реплика повторяет ошибки основного узла? Может ли она отставать намеренно?",
+   "status": "full",
+   "where": [
+    "word-replica#1",
+    "ask-recovery#11"
+   ]
+  },
+  {
+   "id": "recovery-25",
+   "sentence": "recovery#20",
+   "question": "Какие это «обе гарантии»?",
+   "status": "full",
+   "where": [
+    "ask-recovery#11"
+   ]
+  },
+  {
+   "id": "recovery-26",
+   "sentence": "recovery#24",
+   "question": "Что значит «отставание WAL/копии» и как оно приводит к потере 7 минут?",
+   "status": "full",
+   "where": [
+    "ask-recovery#12"
+   ]
+  },
+  {
+   "id": "recovery-27",
+   "sentence": "recovery#25",
+   "question": "Откуда взялись A=8000 и B=1000? Это начальные балансы, а не результат задачи?",
+   "status": "full",
+   "where": [
+    "ask-recovery#13"
+   ]
+  },
+  {
+   "id": "recovery-28",
+   "sentence": "recovery#26",
+   "question": "Кто решает, какой из одновременных переводов зафиксируется первым?",
+   "status": "full",
+   "where": [
+    "ask-recovery#13"
+   ]
+  },
+  {
+   "id": "recovery-29",
+   "sentence": "recovery#28",
+   "question": "Почему суммы хранят целыми центами, а не дробными евро?",
+   "status": "full",
+   "where": [
+    "word-minor#1",
+    "ask-money#1"
+   ]
+  },
+  {
+   "id": "recovery-30",
+   "sentence": "recovery#29",
+   "question": "Что такое конкурентная защита: блокировка, уникальный ключ, что-то ещё?",
+   "status": "full",
+   "where": [
+    "ask-recovery#15"
+   ]
+  },
+  {
+   "id": "recovery-31",
+   "sentence": "recovery#29",
+   "question": "Почему Y отклонён, и что было бы, если бы Y зафиксировался первым?",
+   "status": "full",
+   "where": [
+    "ask-recovery#13"
+   ]
+  },
+  {
+   "id": "recovery-32",
+   "sentence": "recovery#31",
+   "question": "Откуда сумма 9000, и что делать, если после restore она не сошлась или X пропал?",
+   "status": "full",
+   "where": [
+    "ask-recovery#13",
+    "ask-recovery#14"
+   ]
+  },
+  {
+   "id": "recovery-33",
+   "sentence": "recovery#32",
+   "question": "Что значит «обозначить границы гарантии»: что писать в ответе?",
+   "status": "full",
+   "where": [
+    "ask-recovery#15"
+   ]
+  }
+ ],
+ "fresh": [
+  {
+   "id": "n-money-1",
+   "sentence": "money#2",
+   "question": "Что означает слово «овердрафт»?",
+   "status": "full",
+   "where": [
+    "word-overdraft#1"
+   ]
+  },
+  {
+   "id": "n-money-2",
+   "sentence": "money#5",
+   "question": "Что такое «масштаб» денежной суммы?",
+   "status": "full",
+   "where": [
+    "word-scale#1"
+   ]
+  },
+  {
+   "id": "n-money-3",
+   "sentence": "money#6",
+   "question": "Что такое минимальная денежная единица?",
+   "status": "full",
+   "where": [
+    "word-minor#1"
+   ]
+  },
+  {
+   "id": "n-money-4",
+   "sentence": "money#8",
+   "question": "Какие суммы считаются недопустимыми?",
+   "status": "full",
+   "where": [
+    "ask-money#5",
+    "ask-money#6"
+   ]
+  },
+  {
+   "id": "n-money-5",
+   "sentence": "money#10",
+   "question": "Что значит «дробь хранится приближённо, а не как десятичная строка»?",
+   "status": "full",
+   "where": [
+    "ask-money#4",
+    "word-float#1"
+   ]
+  },
+  {
+   "id": "n-money-6",
+   "sentence": "money#13",
+   "question": "Что значит «масштаб равен нулю» для JPY?",
+   "status": "full",
+   "where": [
+    "word-scale#1"
+   ]
+  },
+  {
+   "id": "n-money-7",
+   "sentence": "money#14",
+   "question": "Что такое «точное десятичное представление»?",
+   "status": "full",
+   "where": [
+    "word-decimal#1"
+   ]
+  },
+  {
+   "id": "n-money-8",
+   "sentence": "money#16",
+   "question": "Почему при ROUND_HALF_UP получается 0.27, а при ROUND_HALF_EVEN получается 0.26?",
+   "status": "full",
+   "where": [
+    "word-halfup#1",
+    "word-halfeven#1"
+   ]
+  },
+  {
+   "id": "n-money-9",
+   "sentence": "money#18",
+   "question": "Почему Decimal не убирает необходимость правил округления?",
+   "status": "full",
+   "where": [
+    "word-rounding#1",
+    "ask-money#1"
+   ]
+  },
+  {
+   "id": "n-money-10",
+   "sentence": "money#19",
+   "question": "Что значит «правила банка зависят от продукта»?",
+   "status": "full",
+   "where": [
+    "ask-money#5"
+   ]
+  },
+  {
+   "id": "n-money-11",
+   "sentence": "money#21",
+   "question": "Почему двоичное приближение числа 0.1 даёт остаточную погрешность?",
+   "status": "full",
+   "where": [
+    "word-binary#1",
+    "word-residue#1"
+   ]
+  },
+  {
+   "id": "n-money-12",
+   "sentence": "money#28",
+   "question": "Что значит «согласованная граница» округления?",
+   "status": "full",
+   "where": [
+    "ask-money#10"
+   ]
+  },
+  {
+   "id": "n-runtime-1",
+   "sentence": "runtime#2",
+   "question": "Что такое «виртуальное адресное пространство» процесса?",
+   "status": "full",
+   "where": [
+    "word-vmem#1"
+   ]
+  },
+  {
+   "id": "n-runtime-2",
+   "sentence": "runtime#3",
+   "question": "Что значит «привязывать деньги к памяти одного процесса»?",
+   "status": "full",
+   "where": [
+    "ask-runtime#3",
+    "ask-runtime#11"
+   ]
+  },
+  {
+   "id": "n-runtime-3",
+   "sentence": "runtime#6",
+   "question": "Что значит «ОС доставляет байты в процесс»?",
+   "status": "full",
+   "where": [
+    "ask-runtime#2",
+    "word-os#1"
+   ]
+  },
+  {
+   "id": "n-runtime-4",
+   "sentence": "runtime#8",
+   "question": "Почему B не может читать обычные объекты из памяти A?",
+   "status": "full",
+   "where": [
+    "word-vmem#1"
+   ]
+  },
+  {
+   "id": "n-runtime-5",
+   "sentence": "runtime#9",
+   "question": "Какая именно «требуемая гарантия сохранности» имеется в виду?",
+   "status": "full",
+   "where": [
+    "ask-runtime#7"
+   ]
+  },
+  {
+   "id": "n-runtime-6",
+   "sentence": "runtime#10",
+   "question": "Почему подтверждённый результат, хранящийся вне API, позволяет B проверить T1 по ID?",
+   "status": "full",
+   "where": [
+    "ask-runtime#4",
+    "runtime#10"
+   ]
+  },
+  {
+   "id": "n-runtime-7",
+   "sentence": "runtime#11",
+   "question": "Что такое «локальный контекст» процесса?",
+   "status": "full",
+   "where": [
+    "word-context#1"
+   ]
+  },
+  {
+   "id": "n-runtime-8",
+   "sentence": "runtime#12",
+   "question": "Что значит «отказ затронул только A»?",
+   "status": "full",
+   "where": [
+    "ask-runtime#10",
+    "runtime#12"
+   ]
+  },
+  {
+   "id": "n-runtime-9",
+   "sentence": "runtime#13",
+   "question": "Что значит «повторять списание вслепую»?",
+   "status": "full",
+   "where": [
+    "word-replay#1",
+    "ask-runtime#8"
+   ]
+  },
+  {
+   "id": "n-runtime-10",
+   "sentence": "runtime#16",
+   "question": "Что такое «долговечный commit»?",
+   "status": "full",
+   "where": [
+    "word-commit#1",
+    "word-durable#1"
+   ]
+  },
+  {
+   "id": "n-runtime-11",
+   "sentence": "runtime#18",
+   "question": "Чем отказ процесса отличается от отказа самой БД?",
+   "status": "full",
+   "where": [
+    "ask-runtime#10"
+   ]
+  },
+  {
+   "id": "n-runtime-12",
+   "sentence": "runtime#19",
+   "question": "Что такое «атомарность двух проводок»?",
+   "status": "full",
+   "where": [
+    "word-atomic#1"
+   ]
+  },
+  {
+   "id": "n-ledger-1",
+   "sentence": "ledger#2",
+   "question": "Что такое «проводка»?",
+   "status": "full",
+   "where": [
+    "word-posting#1"
+   ]
+  },
+  {
+   "id": "n-ledger-2",
+   "sentence": "ledger#3",
+   "question": "Что значит «баланс выводится из начального состояния и проводок»?",
+   "status": "full",
+   "where": [
+    "ask-ledger#4"
+   ]
+  },
+  {
+   "id": "n-ledger-3",
+   "sentence": "ledger#6",
+   "question": "Зачем у счёта есть поле currency?",
+   "status": "full",
+   "where": [
+    "word-currency#1"
+   ]
+  },
+  {
+   "id": "n-ledger-4",
+   "sentence": "ledger#7",
+   "question": "Кто и как не даёт счёту клиента уйти ниже нуля?",
+   "status": "full",
+   "where": [
+    "ask-ledger#8"
+   ]
+  },
+  {
+   "id": "n-ledger-5",
+   "sentence": "ledger#8",
+   "question": "Почему сумма знаковых изменений двух счетов равна нулю?",
+   "status": "full",
+   "where": [
+    "ask-ledger#7"
+   ]
+  },
+  {
+   "id": "n-ledger-6",
+   "sentence": "ledger#9",
+   "question": "Почему запись posted нельзя переписать?",
+   "status": "full",
+   "where": [
+    "ask-ledger#6"
+   ]
+  },
+  {
+   "id": "n-ledger-7",
+   "sentence": "ledger#10",
+   "question": "Кто выполняет переход из pending в posted?",
+   "status": "partly",
+   "where": [
+    "ask-ledger#9",
+    "failure-model#87"
+   ],
+   "missing": "Сказано, когда происходит переход, и что зависшие pending завершает фоновый обработчик; кто меняет статус при обычном внутреннем переводе, прямо не сказано"
+  },
+  {
+   "id": "n-ledger-8",
+   "sentence": "ledger#11",
+   "question": "Почему повтор не превращает posted в pending?",
+   "status": "full",
+   "where": [
+    "ask-ledger#9",
+    "ask-ledger#10"
+   ]
+  },
+  {
+   "id": "n-ledger-9",
+   "sentence": "ledger#15",
+   "question": "Что означает «сумма сохранена» в этом примере?",
+   "status": "full",
+   "where": [
+    "word-invariant#1",
+    "ledger#15"
+   ]
+  },
+  {
+   "id": "n-ledger-10",
+   "sentence": "ledger#17",
+   "question": "Чем знаковые изменения отличаются от debit и credit?",
+   "status": "full",
+   "where": [
+    "word-debit-credit#1",
+    "word-delta#1"
+   ]
+  },
+  {
+   "id": "n-ledger-11",
+   "sentence": "ledger#18",
+   "question": "Почему влияние на баланс зависит от типа счёта?",
+   "status": "full",
+   "where": [
+    "ask-ledger#12"
+   ]
+  },
+  {
+   "id": "n-ledger-12",
+   "sentence": "ledger#19",
+   "question": "Что такое «резерв» в этом контексте?",
+   "status": "full",
+   "where": [
+    "word-reserve#1"
+   ]
+  },
+  {
+   "id": "n-transaction-1",
+   "sentence": "transaction#2",
+   "question": "Что означает аббревиатура ACID?",
+   "status": "full",
+   "where": [
+    "word-acid#1",
+    "transactions#5"
+   ]
+  },
+  {
+   "id": "n-transaction-2",
+   "sentence": "transaction#3",
+   "question": "Что такое «зафиксированная половина операции»?",
+   "status": "full",
+   "where": [
+    "ask-transaction#2"
+   ]
+  },
+  {
+   "id": "n-transaction-3",
+   "sentence": "transaction#5",
+   "question": "Что значит «проверяем правила с учётом конкурентности»?",
+   "status": "full",
+   "where": [
+    "ask-transaction#5"
+   ]
+  },
+  {
+   "id": "n-transaction-4",
+   "sentence": "transaction#6",
+   "question": "Что делает rollback и что он отменяет?",
+   "status": "full",
+   "where": [
+    "word-rollback#1"
+   ]
+  },
+  {
+   "id": "n-transaction-5",
+   "sentence": "transaction#7",
+   "question": "Что такое FK, то есть внешний ключ?",
+   "status": "full",
+   "where": [
+    "word-fk#1"
+   ]
+  },
+  {
+   "id": "n-transaction-6",
+   "sentence": "transaction#8",
+   "question": "Почему одиночный CHECK строки не доказывает равенство сумм проводок?",
+   "status": "full",
+   "where": [
+    "word-check#1"
+   ]
+  },
+  {
+   "id": "n-transaction-7",
+   "sentence": "transaction#9",
+   "question": "Что такое WAL?",
+   "status": "full",
+   "where": [
+    "word-wal#1"
+   ]
+  },
+  {
+   "id": "n-transaction-8",
+   "sentence": "transaction#10",
+   "question": "Что значит «синхронный commit с корректными настройками»?",
+   "status": "full",
+   "where": [
+    "word-sync-commit#1",
+    "ask-transaction#8"
+   ]
+  },
+  {
+   "id": "n-transaction-9",
+   "sentence": "transaction#12",
+   "question": "Почему отдельный читатель вообще может увидеть половину T1?",
+   "status": "full",
+   "where": [
+    "ask-transaction#2"
+   ]
+  },
+  {
+   "id": "n-transaction-10",
+   "sentence": "transaction#14",
+   "question": "Почему транзакция одной БД не делает вызов внешнего банка атомарным?",
+   "status": "full",
+   "where": [
+    "ask-transaction#10"
+   ]
+  },
+  {
+   "id": "n-transaction-11",
+   "sentence": "transaction#15",
+   "question": "Что такое бизнес-инвариант?",
+   "status": "full",
+   "where": [
+    "word-invariant#1",
+    "ask-transaction#11"
+   ]
+  },
+  {
+   "id": "n-transaction-12",
+   "sentence": "transaction#23",
+   "question": "Что значит «внедрить отказ между проводками»?",
+   "status": "full",
+   "where": [
+    "ask-transaction#12"
+   ]
+  },
+  {
+   "id": "n-concurrency-1",
+   "sentence": "concurrency#2",
+   "question": "Что значит «результат зависит от порядка операций»?",
+   "status": "full",
+   "where": [
+    "word-race#1"
+   ]
+  },
+  {
+   "id": "n-concurrency-2",
+   "sentence": "concurrency#3",
+   "question": "Почему атомарность каждой транзакции не исключает все конкурентные аномалии?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#2"
+   ]
+  },
+  {
+   "id": "n-concurrency-3",
+   "sentence": "concurrency#6",
+   "question": "Что значит «оба читают 10000» в контексте конкуренции?",
+   "status": "full",
+   "where": [
+    "word-race#1",
+    "ask-concurrency#1"
+   ]
+  },
+  {
+   "id": "n-concurrency-4",
+   "sentence": "concurrency#7",
+   "question": "Что значит «пишут рассчитанный устаревший остаток»?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#3"
+   ]
+  },
+  {
+   "id": "n-concurrency-5",
+   "sentence": "concurrency#9",
+   "question": "Что значит «заблокировать строки счетов в стабильном порядке»?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#4",
+    "word-lock#1"
+   ]
+  },
+  {
+   "id": "n-concurrency-6",
+   "sentence": "concurrency#10",
+   "question": "Как по количеству обновлённых строк понять, что проверка остатка прошла?",
+   "status": "full",
+   "where": [
+    "word-cond-update#1"
+   ]
+  },
+  {
+   "id": "n-concurrency-7",
+   "sentence": "concurrency#11",
+   "question": "Что такое deadlock?",
+   "status": "full",
+   "where": [
+    "word-deadlock#1"
+   ]
+  },
+  {
+   "id": "n-concurrency-8",
+   "sentence": "concurrency#12",
+   "question": "Что значит «ограниченно» в повторе транзакции?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#7"
+   ]
+  },
+  {
+   "id": "n-concurrency-9",
+   "sentence": "concurrency#14",
+   "question": "Что значит «X блокирует A»?",
+   "status": "full",
+   "where": [
+    "word-lock#1"
+   ]
+  },
+  {
+   "id": "n-concurrency-10",
+   "sentence": "concurrency#17",
+   "question": "Почему блокировка в одном API-процессе не защищает другой процесс?",
+   "status": "full",
+   "where": [
+    "ask-concurrency#9"
+   ]
+  },
+  {
+   "id": "n-concurrency-11",
+   "sentence": "concurrency#18",
+   "question": "Почему SERIALIZABLE может требовать повторов?",
+   "status": "full",
+   "where": [
+    "word-serializable#1"
+   ]
+  },
+  {
+   "id": "n-concurrency-12",
+   "sentence": "concurrency#27",
+   "question": "Что такое «потерянное обновление»?",
+   "status": "full",
+   "where": [
+    "word-lost-update#1"
+   ]
+  },
+  {
+   "id": "n-network-1",
+   "sentence": "network#2",
+   "question": "Что такое сообщение в этом контексте?",
+   "status": "partly",
+   "where": [
+    "word-http#1",
+    "ask-runtime#2"
+   ],
+   "missing": "Не сказано прямо, что «сообщение» в этом предложении — это запрос клиента или ответ сервера; слово не объяснено"
+  },
+  {
+   "id": "n-network-2",
+   "sentence": "network#3",
+   "question": "Почему таймаут не доказывает отмены операции?",
+   "status": "full",
+   "where": [
+    "ask-network#2"
+   ]
+  },
+  {
+   "id": "n-network-3",
+   "sentence": "network#4",
+   "question": "Что такое неизвестный исход?",
+   "status": "full",
+   "where": [
+    "ask-network#3"
+   ]
+  },
+  {
+   "id": "n-network-4",
+   "sentence": "network#5",
+   "question": "Чем отказ отличается от неизвестного исхода?",
+   "status": "full",
+   "where": [
+    "ask-network#3"
+   ]
+  },
+  {
+   "id": "n-network-5",
+   "sentence": "network#7",
+   "question": "Что значит «приложение отдельно проверяет полномочия»?",
+   "status": "full",
+   "where": [
+    "word-permission#1",
+    "ask-network#7"
+   ]
+  },
+  {
+   "id": "n-network-6",
+   "sentence": "network#8",
+   "question": "Что значит «сбой после commit до получения ответа клиентом»?",
+   "status": "full",
+   "where": [
+    "ask-network#2",
+    "word-commit#1"
+   ]
+  },
+  {
+   "id": "n-network-7",
+   "sentence": "network#10",
+   "question": "Что значит «наблюдаемый статус»?",
+   "status": "full",
+   "where": [
+    "ask-network#9"
+   ]
+  },
+  {
+   "id": "n-network-8",
+   "sentence": "network#11",
+   "question": "Что значит «показываем проверку статуса, а не обещание отказа»?",
+   "status": "full",
+   "where": [
+    "ask-network#10",
+    "ask-network#3"
+   ]
+  },
+  {
+   "id": "n-network-9",
+   "sentence": "network#12",
+   "question": "Как сервер может зафиксировать T1, если клиент видит таймаут?",
+   "status": "full",
+   "where": [
+    "ask-network#2"
+   ]
+  },
+  {
+   "id": "n-network-10",
+   "sentence": "network#13",
+   "question": "Что значит «БД хранит posted»?",
+   "status": "full",
+   "where": [
+    "word-status#1"
+   ]
+  },
+  {
+   "id": "n-network-11",
+   "sentence": "network#15",
+   "question": "Что такое HTTP 202?",
+   "status": "full",
+   "where": [
+    "word-202#1"
+   ]
+  },
+  {
+   "id": "n-network-12",
+   "sentence": "network#16",
+   "question": "Почему доставка TCP не доказывает успешное бизнес-действие?",
+   "status": "full",
+   "where": [
+    "ask-network#13"
+   ]
+  },
+  {
+   "id": "n-idempotency-1",
+   "sentence": "idempotency#2",
+   "question": "Что значит «повтор одного намерения не меняет результат второй раз»?",
+   "status": "full",
+   "where": [
+    "word-idempotency#1",
+    "word-intent#1"
+   ]
+  },
+  {
+   "id": "n-idempotency-2",
+   "sentence": "idempotency#4",
+   "question": "Почему проверка наличия ключа не спасает при двух одновременных запросах?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#6"
+   ]
+  },
+  {
+   "id": "n-idempotency-3",
+   "sentence": "idempotency#7",
+   "question": "Зачем клиент сохраняет параметры вместе с ID?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#3",
+    "idempotency#8"
+   ]
+  },
+  {
+   "id": "n-idempotency-4",
+   "sentence": "idempotency#10",
+   "question": "Что такое transfer ID?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#2",
+    "word-transfer-id#1"
+   ]
+  },
+  {
+   "id": "n-idempotency-5",
+   "sentence": "idempotency#12",
+   "question": "Почему уникальность ID и денежные изменения должны быть в одной транзакции?",
+   "status": "full",
+   "where": [
+    "idempotency#37",
+    "idempotency#38",
+    "idempotency#73"
+   ]
+  },
+  {
+   "id": "n-idempotency-6",
+   "sentence": "idempotency#14",
+   "question": "Что значит «получит конфликт» при параллельном повторе?",
+   "status": "full",
+   "where": [
+    "word-unique#1",
+    "ask-idempotency#7",
+    "idempotency#49"
+   ]
+  },
+  {
+   "id": "n-idempotency-7",
+   "sentence": "idempotency#20",
+   "question": "Что значит «срок удержания ключа»?",
+   "status": "full",
+   "where": [
+    "idempotency#34",
+    "idempotency#89"
+   ]
+  },
+  {
+   "id": "n-idempotency-8",
+   "sentence": "idempotency#29",
+   "question": "Почему ID нужно сохранить на устройстве до первой отправки?",
+   "status": "full",
+   "where": [
+    "ask-idempotency#3",
+    "idempotency#63"
+   ]
+  },
+  {
+   "id": "n-idempotency-9",
+   "sentence": "idempotency#36",
+   "question": "Почему повторы получают статус «в обработке», если проводок нет?",
+   "status": "full",
+   "where": [
+    "idempotency#37",
+    "idempotency#73"
+   ]
+  },
+  {
+   "id": "n-idempotency-10",
+   "sentence": "idempotency#41",
+   "question": "Что значит «один эффект» в этом предложении?",
+   "status": "full",
+   "where": [
+    "idempotency#41"
+   ]
+  },
+  {
+   "id": "n-idempotency-11",
+   "sentence": "idempotency#58",
+   "question": "Почему одинаковая сумма не делает T2 повтором?",
+   "status": "full",
+   "where": [
+    "idempotency#57",
+    "idempotency#83"
+   ]
+  },
+  {
+   "id": "n-idempotency-12",
+   "sentence": "idempotency#75",
+   "question": "Что значит «Redis может быть только ускорителем»?",
+   "status": "full",
+   "where": [
+    "idempotency#97",
+    "idempotency#98",
+    "idempotency#99"
+   ]
+  },
+  {
+   "id": "n-events-1",
+   "sentence": "events#2",
+   "question": "Что значит «запись намерения отправить событие»?",
+   "status": "full",
+   "where": [
+    "word-outbox#1"
+   ]
+  },
+  {
+   "id": "n-events-2",
+   "sentence": "events#3",
+   "question": "Что значит «системы окажутся в разных состояниях»?",
+   "status": "full",
+   "where": [
+    "ask-events#2"
+   ]
+  },
+  {
+   "id": "n-events-3",
+   "sentence": "events#5",
+   "question": "Что такое outbox event E1 и где он хранится?",
+   "status": "full",
+   "where": [
+    "word-event-id#1",
+    "word-outbox#1"
+   ]
+  },
+  {
+   "id": "n-events-4",
+   "sentence": "events#6",
+   "question": "Почему relay читает только зафиксированные записи?",
+   "status": "full",
+   "where": [
+    "events#17",
+    "ask-events#3"
+   ]
+  },
+  {
+   "id": "n-events-5",
+   "sentence": "events#7",
+   "question": "Что значит «отметка» в «relay упал после публикации до отметки»?",
+   "status": "full",
+   "where": [
+    "ask-events#4"
+   ]
+  },
+  {
+   "id": "n-events-6",
+   "sentence": "events#8",
+   "question": "Что значит «дедуплицирует E1»?",
+   "status": "full",
+   "where": [
+    "word-dedup#1",
+    "ask-events#5"
+   ]
+  },
+  {
+   "id": "n-events-7",
+   "sentence": "events#9",
+   "question": "Что такое reserved в этом предложении?",
+   "status": "full",
+   "where": [
+    "ask-events#8",
+    "word-reserve#1"
+   ]
+  },
+  {
+   "id": "n-events-8",
+   "sentence": "events#10",
+   "question": "Что значит «слепая отмена»?",
+   "status": "full",
+   "where": [
+    "ask-events#9"
+   ]
+  },
+  {
+   "id": "n-events-9",
+   "sentence": "events#11",
+   "question": "Что значит «брокер недоступен»?",
+   "status": "full",
+   "where": [
+    "word-broker#1",
+    "ask-events#6"
+   ]
+  },
+  {
+   "id": "n-events-10",
+   "sentence": "events#13",
+   "question": "Почему повтор E1 не создаёт T1 заново?",
+   "status": "full",
+   "where": [
+    "ask-events#7"
+   ]
+  },
+  {
+   "id": "n-events-11",
+   "sentence": "events#14",
+   "question": "Что значит «единая атомарность двух банков»?",
+   "status": "partly",
+   "where": [
+    "word-atomic#1",
+    "ask-events#1"
+   ],
+   "missing": "Не сказано прямо, что это значит «изменения сохранились в обоих банках или ни в одном»; читатель сам соединяет общее определение с двумя банками"
+  },
+  {
+   "id": "n-events-12",
+   "sentence": "events#15",
+   "question": "Почему без контрактов провайдера нельзя обещать мгновенный возврат?",
+   "status": "full",
+   "where": [
+    "ask-events#12"
+   ]
+  },
+  {
+   "id": "n-reconcile-1",
+   "sentence": "reconcile#2",
+   "question": "Что значит «устойчивый идентификатор»?",
+   "status": "full",
+   "where": [
+    "word-transfer-id#1"
+   ]
+  },
+  {
+   "id": "n-reconcile-2",
+   "sentence": "reconcile#3",
+   "question": "Почему успешный API-ответ не доказывает совпадение журналов?",
+   "status": "partly",
+   "where": [
+    "reconcile#4",
+    "ask-reconcile#3"
+   ],
+   "missing": "Не объяснено, что ответ говорит только о записи в нашей базе, а у другой стороны свой журнал, который мог разойтись; названы лишь виды расхождений"
+  },
+  {
+   "id": "n-reconcile-3",
+   "sentence": "reconcile#4",
+   "question": "Что такое дубль записи?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#7",
+    "ask-reconcile#6"
+   ]
+  },
+  {
+   "id": "n-reconcile-4",
+   "sentence": "reconcile#6",
+   "question": "Что значит «допустимая задержка» в правилах сверки?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#4"
+   ]
+  },
+  {
+   "id": "n-reconcile-5",
+   "sentence": "reconcile#7",
+   "question": "Зачем сравнивать итоговые суммы по валютам отдельно?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#5"
+   ]
+  },
+  {
+   "id": "n-reconcile-6",
+   "sentence": "reconcile#8",
+   "question": "Чем пропуск отличается от несовпадения?",
+   "status": "partly",
+   "where": [
+    "reconcile#15",
+    "reconcile#24"
+   ],
+   "missing": "Только примеры; нет правила: пропуск — записи с этим ID нет в одном журнале, несовпадение — запись есть в обоих, но отличаются сумма, валюта или статус"
+  },
+  {
+   "id": "n-reconcile-7",
+   "sentence": "reconcile#9",
+   "question": "Что значит «не приказ переписать ledger»?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#9"
+   ]
+  },
+  {
+   "id": "n-reconcile-8",
+   "sentence": "reconcile#10",
+   "question": "Что значит «права на конкретное действие или счёт»?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#11"
+   ]
+  },
+  {
+   "id": "n-reconcile-9",
+   "sentence": "reconcile#11",
+   "question": "Почему в аудит не записываются пароли и токены?",
+   "status": "partly",
+   "where": [
+    "word-token#1"
+   ],
+   "missing": "Объяснено только про токен; почему нельзя записывать пароль, не сказано"
+  },
+  {
+   "id": "n-reconcile-10",
+   "sentence": "reconcile#12",
+   "question": "Почему суммы записаны в центах?",
+   "status": "full",
+   "where": [
+    "word-minor#1",
+    "ask-money#1"
+   ]
+  },
+  {
+   "id": "n-reconcile-11",
+   "sentence": "reconcile#14",
+   "question": "Что значит «T1=3000 получено дважды»?",
+   "status": "full",
+   "where": [
+    "ask-reconcile#7"
+   ]
+  },
+  {
+   "id": "n-reconcile-12",
+   "sentence": "reconcile#17",
+   "question": "Что значит «совпадение агрегата не доказывает совпадение всех строк»?",
+   "status": "full",
+   "where": [
+    "word-aggregate#1",
+    "ask-reconcile#6"
+   ]
+  },
+  {
+   "id": "n-recovery-1",
+   "sentence": "recovery#2",
+   "question": "Что значит «возвращение проверенного состояния»?",
+   "status": "full",
+   "where": [
+    "ask-recovery#2",
+    "word-backup#1"
+   ]
+  },
+  {
+   "id": "n-recovery-2",
+   "sentence": "recovery#3",
+   "question": "Что такое RPO?",
+   "status": "full",
+   "where": [
+    "word-rpo#1"
+   ]
+  },
+  {
+   "id": "n-recovery-3",
+   "sentence": "recovery#4",
+   "question": "Почему копия без проверки может не восстановиться?",
+   "status": "full",
+   "where": [
+    "ask-recovery#3"
+   ]
+  },
+  {
+   "id": "n-recovery-4",
+   "sentence": "recovery#5",
+   "question": "Что такое денежный инвариант?",
+   "status": "full",
+   "where": [
+    "word-invariant#1"
+   ]
+  },
+  {
+   "id": "n-recovery-5",
+   "sentence": "recovery#7",
+   "question": "Что такое модель отказа?",
+   "status": "full",
+   "where": [
+    "word-failure-model#1"
+   ]
+  },
+  {
+   "id": "n-recovery-6",
+   "sentence": "recovery#8",
+   "question": "Что значит «независимая область отказа»?",
+   "status": "full",
+   "where": [
+    "word-region#1"
+   ]
+  },
+  {
+   "id": "n-recovery-7",
+   "sentence": "recovery#9",
+   "question": "Что такое PITR?",
+   "status": "full",
+   "where": [
+    "word-pitr#1"
+   ]
+  },
+  {
+   "id": "n-recovery-8",
+   "sentence": "recovery#10",
+   "question": "Что значит «полнота цепочки» архивированных WAL?",
+   "status": "full",
+   "where": [
+    "ask-recovery#6"
+   ]
+  },
+  {
+   "id": "n-recovery-9",
+   "sentence": "recovery#11",
+   "question": "Что значит «открытие записи»?",
+   "status": "full",
+   "where": [
+    "ask-recovery#7"
+   ]
+  },
+  {
+   "id": "n-recovery-10",
+   "sentence": "recovery#13",
+   "question": "Что такое restore drill?",
+   "status": "full",
+   "where": [
+    "word-drill#1"
+   ]
+  },
+  {
+   "id": "n-recovery-11",
+   "sentence": "recovery#15",
+   "question": "Что такое клиринг в этом предложении?",
+   "status": "full",
+   "where": [
+    "word-clearing#1"
+   ]
+  },
+  {
+   "id": "n-recovery-12",
+   "sentence": "recovery#16",
+   "question": "Чем пилот отличается от production-банка?",
+   "status": "full",
+   "where": [
+    "word-production#1",
+    "ask-recovery#16"
+   ]
+  }
+ ]
+}

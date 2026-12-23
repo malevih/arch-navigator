@@ -1,5 +1,6 @@
 /* ---------- bank transfer: canonical topic applications and written self-review ---------- */
 const bankPilot=/*@json bank-pilot*/null;
+const bankWords=/*@json bank-words*/null;
 {
 const P=bankPilot, lessons=P.lessons, byId=new Map(lessons.map(l=>[l.id,l])),
  sources=new Map(P.sources.map(s=>[s.id,s])), root=el("bp-root"), audio=el("lp-root"), nav=el("learning-pilots"), audioOpen=learningOpen, E=esc;
@@ -49,14 +50,40 @@ nav.addEventListener("click",e=>{
  if(b.dataset.pilot==="bank")activate(active);else{history.replaceState(null,"","#learning");setPilot(false)}
 });
 const topicLink=t=>`<a href="#catalog" data-go-tab="catalog" data-go-id="kg-${t.id}">${E(knowledgeModel.topics.get(t.id).title)}</a>`;
+/* forms: "проводк*|проводок"; the star allows any ending. An all-caps form (CHECK, POST) must match its case, others allow a capital first letter. */
+const wordForm=f=>{
+ const safe=t=>t.replace(/[.+?^${}()[\]\\]/g,"\\$&").replace(/\*/g,"[\\p{L}’']*"), first=f[0];
+ return f===f.toUpperCase()||first===first.toUpperCase()?safe(f):"["+first+first.toUpperCase()+"]"+safe(f.slice(1));
+};
+const words=bankWords.words.map(w=>({...w,re:new RegExp("(?<![\\p{L}\\p{N}_])(?:"+w.forms.split("|").map(wordForm).join("|")+")(?![\\p{L}\\p{N}_])","u")})), wordById=new Map(words.map(w=>[w.id,w]));
+function linked(s){
+ const hits=words.map(w=>[w.re.exec(s),w.id]).filter(h=>h[0]).sort((a,b)=>a[0].index-b[0].index||b[0][0].length-a[0][0].length);
+ let html="",at=0;
+ for(const [m,id] of hits){
+  if(m.index<at)continue;
+  html+=E(s.slice(at,m.index))+`<button type="button" class="bp-word" data-bp-word="${id}">${E(m[0])}</button>`;at=m.index+m[0].length;
+ }
+ return html+E(s.slice(at));
+}
+function openWord(id){
+ const w=wordById.get(id),dlg=el("dlg");
+ el("dlg-body").innerHTML=`<p class="cdn">Слово из урока</p><h2 id="dlg-h" tabindex="-1">${E(w.term)}</h2><p>${linked(w.meaning)}</p>${questionRelations(w)}${w.dict?`<p><button type="button" class="dlink" data-dopen="${w.dict}">Подробнее в словаре</button></p>`:""}`;
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;el("dlg-h").focus();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bp-word]");if(b)openWord(b.dataset.bpWord)});
+function asksHTML(l){
+ const asks=bankWords.asks[l.id];
+ return `<section class="bp-asks"><h4>Вопросы к тексту · ${asks.length}</h4><p class="mut">Подчёркнутое слово открывает своё значение. Здесь ответы на вопросы «почему», «как именно» и «в чём разница», включая самые простые.</p>${asks.map(a=>`<details class="tl-question"><summary>${E(a.question)}</summary><div class="tl-answer"><p>${linked(a.answer)}</p>${questionRelations(a)}</div></details>`).join("")}</section>`;
+}
 function questionHTML(l,i){
  const q=l.questions[i],id=qid(l,i),a=state.answers[id]||{},shown=a.revealed&&a.draft?.trim(),rating=a.rating;
  return `<section class="bp-question" id="bp-q-${id}">
  <div class="bp-qheader"><span class="lbl">${questionTypes[level(q,i)]}</span>${rating?`<span class="bp-rating-text">${E(ratings[rating])}</span>`:""}</div>
- <h4><label for="bp-answer-${id}">${E(q.prompt)}</label></h4>
- <textarea id="bp-answer-${id}" data-bp-answer="${id}" maxlength="2500" rows="3" placeholder="Ответь своими словами, не подглядывая.">${E(a.draft||"")}</textarea>
+ <h4 id="bp-prompt-${id}">${linked(q.prompt)}</h4>
+ <textarea id="bp-answer-${id}" aria-labelledby="bp-prompt-${id}" data-bp-answer="${id}" maxlength="2500" rows="3" placeholder="Ответь своими словами, не подглядывая.">${E(a.draft||"")}</textarea>
  <button type="button" data-bp-reveal="${id}" ${a.draft?.trim()?"":"disabled"}>${shown?"Эталон открыт":"Сверить ответ"}</button>
- ${shown?`<div class="bp-answer"><b>Критерии ответа</b><p>${E(q.answer)}</p>
+ ${shown?`<div class="bp-answer"><b>Критерии ответа</b><p>${linked(q.answer)}</p>
  <p class="mut">Отметь своё понимание, а не совпадение формулировок.</p>
  <div class="bp-ratings" role="group" aria-label="Самооценка">${Object.entries(ratings).map(([k,v])=>`<button type="button" data-bp-rate="${id}" data-rating="${k}" aria-pressed="${rating===k}">${E(v)}</button>`).join("")}</div></div>`:""}
  </section>`;
@@ -77,16 +104,17 @@ function linksHTML(l){
 }
 function render(){
  const l=byId.get(active),idx=lessons.indexOf(l),f=state.feedback[l.id]||{};
- root.innerHTML=`<section class="bp-overview"><h3>${E(P.title)}</h3><p>${E(P.scenario)}</p><p class="mut">Ответы и самооценки остаются в браузере. Не вводи реальные банковские данные. Экспорт можно отправить на ревью.</p><a href="#catalog" data-go-tab="catalog" data-go-id="bc-bank">Проект и граф знаний</a></section>
+ root.innerHTML=`<section class="bp-overview"><h3>${E(P.title)}</h3><p>${linked(P.scenario)}</p><p class="mut">Ответы и самооценки остаются в браузере. Не вводи реальные банковские данные. Экспорт можно отправить на ревью.</p><a href="#catalog" data-go-tab="catalog" data-go-id="bc-bank">Проект и граф знаний</a></section>
  <div id="bp-summary">${summaryHTML()}</div><div class="bp-layout"><nav id="bp-map" class="bp-map" aria-label="Последовательность банковского маршрута">${mapHTML()}</nav>
- <article class="bp-lesson" id="bp-lesson" tabindex="-1"><span class="lbl">${E(stages[l.stage])} · ${idx+1}/${lessons.length}</span><h3>${E(l.title)}</h3>
+ <article class="bp-lesson" id="bp-lesson" tabindex="-1"><span class="lbl">${E(stages[l.stage])} · ${idx+1}/${lessons.length}</span><h3>${linked(l.title)}</h3>
  <section class="tl-route-topics"><h4>Сначала изучи основы этого шага</h4><ul>${l.topics.map(t=>`<li>${topicLessonLink(t.id)} <small>${E(t.reason)} · ${topicLessons.has(t.id)?"Разбор с ответами":"Карта темы; разбор не готов"}</small></li>`).join("")}</ul></section>
- <div class="bp-model"><p><b>Что это</b> — ${E(l.what)}</p><p><b>Зачем</b> — ${E(l.why)}</p><p><b>Что нужно уметь после шага</b> — ${E(l.outcome)}</p></div>
- <h4>Как работает</h4><ol class="bp-mechanism">${l.mechanism.map(m=>`<li>${E(m)}</li>`).join("")}</ol>
- <div class="bp-example"><h4>Разобранный пример</h4><p>${E(l.example)}</p></div>
+ <div class="bp-model"><p><b>Что это</b> — ${linked(l.what)}</p><p><b>Зачем</b> — ${linked(l.why)}</p><p><b>Что нужно уметь после шага</b> — ${linked(l.outcome)}</p></div>
+ <h4>Как работает</h4><ol class="bp-mechanism">${l.mechanism.map(m=>`<li>${linked(m)}</li>`).join("")}</ol>
+ <div class="bp-example"><h4>Разобранный пример</h4><p>${linked(l.example)}</p></div>
  ${l.id==="money"?moneyLabHTML():l.id==="runtime"?runtimeLabHTML():l.id==="ledger"?ledgerLabHTML():l.id==="transaction"?transactionPracticeHTML():""}
- ${l.failures?`<section class="bp-failures"><h4>Что всплывает поздно</h4><ul>${l.failures.map(f=>`<li><p><b>${E(f.symptom)}</b></p><p><b>Причина</b> — ${E(f.cause)}</p><p><b>Как не допустить</b> — ${E(f.guard)}</p></li>`).join("")}</ul></section>`:""}
- <p class="bp-boundary"><b>Граница применимости</b> — ${E(l.boundary)}</p>
+ ${l.failures?`<section class="bp-failures"><h4>Что всплывает поздно</h4><ul>${l.failures.map(f=>`<li><p><b>${linked(f.symptom)}</b></p><p><b>Причина</b> — ${linked(f.cause)}</p><p><b>Как не допустить</b> — ${linked(f.guard)}</p></li>`).join("")}</ul></section>`:""}
+ <p class="bp-boundary"><b>Граница применимости</b> — ${linked(l.boundary)}</p>
+ ${asksHTML(l)}
  ${linksHTML(l)}
  <h4>Проверь понимание</h4><div class="bp-questions">${l.questions.map((q,i)=>[level(q,i),i]).sort((a,b)=>a[0]-b[0]).map(([,i])=>questionHTML(l,i)).join("")}</div>
  <section class="bp-feedback"><h4>Что мешает пониманию?</h4><label for="bp-feedback-type" class="lbl">Причина</label><select id="bp-feedback-type"><option value="">Нет замечаний</option>${Object.entries(feedbackTypes).map(([id,name])=>`<option value="${id}" ${f.kind===id?"selected":""}>${E(name)}</option>`).join("")}</select><label for="bp-feedback-note" class="lbl">Комментарий</label><textarea id="bp-feedback-note" maxlength="1500" rows="2" placeholder="Какое объяснение, связь или вопрос нужно исправить?">${E(f.note||"")}</textarea></section>
@@ -116,7 +144,7 @@ root.addEventListener("input",e=>{
  }else if(x.id==="bp-feedback-note"){const f=state.feedback[active]||{kind:"",note:""};f.note=text(x.value,1500);state.feedback[active]=f;persist()}
 });
 root.addEventListener("change",e=>{if(e.target.id==="bp-feedback-type"){const f=state.feedback[active]||{kind:"",note:""};f.kind=Object.hasOwn(feedbackTypes,e.target.value)?e.target.value:"";state.feedback[active]=f;persist()}});
-for(const l of lessons){const x=P.title+" "+l.title+" "+l.what+" "+l.questions.map(q=>q.prompt).join(" ");IX.push({t:"learning",id:"bp-"+l.id,n:P.title+": "+l.title,x,lx:x.toLowerCase()})}
+for(const l of lessons){const x=P.title+" "+l.title+" "+l.what+" "+l.questions.map(q=>q.prompt).join(" ")+" "+bankWords.asks[l.id].map(a=>a.question+" "+a.answer).join(" ");IX.push({t:"learning",id:"bp-"+l.id,n:P.title+": "+l.title,x,lx:x.toLowerCase()})}
 render();
 if(tabOf()==="learning")learningRouteSync();
 }
