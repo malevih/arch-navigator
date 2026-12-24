@@ -185,11 +185,13 @@
   },
   {
    "termId": "d-sec-12",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "not-hide"
   },
   {
    "termId": "d-sec-12",
-   "topicId": "encryption"
+   "topicId": "encryption",
+   "questionId": "encoding"
   },
   {
    "termId": "d-sec-12",
@@ -215,11 +217,13 @@
   },
   {
    "termId": "d-base-3",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "what"
   },
   {
    "termId": "d-base-4",
-   "topicId": "parallelism"
+   "topicId": "parallelism",
+   "questionId": "thread-process"
   },
   {
    "termId": "d-base-6",
@@ -435,11 +439,13 @@
   },
   {
    "termId": "d-net-29",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "where"
   },
   {
    "termId": "d-net-29",
-   "topicId": "pubsub"
+   "topicId": "pubsub",
+   "questionId": "why"
   },
   {
    "termId": "d-net-30",
@@ -495,7 +501,8 @@
   },
   {
    "termId": "d-db-13",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "database"
   },
   {
    "termId": "d-db-16",
@@ -599,23 +606,28 @@
   },
   {
    "termId": "d-queue-8",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "what"
   },
   {
    "termId": "d-queue-9",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "where"
   },
   {
    "termId": "d-queue-10",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "worker"
   },
   {
    "termId": "d-queue-10",
-   "topicId": "pubsub"
+   "topicId": "pubsub",
+   "questionId": "subscription"
   },
   {
    "termId": "d-queue-11",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "worker"
   },
   {
    "termId": "d-queue-15",
@@ -628,19 +640,23 @@
   },
   {
    "termId": "d-queue-17",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "errors-queue"
   },
   {
    "termId": "d-queue-18",
-   "topicId": "pubsub"
+   "topicId": "pubsub",
+   "questionId": "what"
   },
   {
    "termId": "d-queue-20",
-   "topicId": "backpressure"
+   "topicId": "backpressure",
+   "questionId": "words"
   },
   {
    "termId": "d-queue-21",
-   "topicId": "backpressure"
+   "topicId": "backpressure",
+   "questionId": "bucket"
   },
   {
    "termId": "d-patterns-0",
@@ -692,11 +708,13 @@
   },
   {
    "termId": "d-patterns-11",
-   "topicId": "functions"
+   "topicId": "functions",
+   "questionId": "decorator"
   },
   {
    "termId": "d-patterns-12",
-   "topicId": "functions"
+   "topicId": "functions",
+   "questionId": "cleanup"
   },
   {
    "termId": "d-patterns-13",
@@ -716,11 +734,13 @@
   },
   {
    "termId": "d-py-0",
-   "topicId": "types-state"
+   "topicId": "types-state",
+   "questionId": "hints"
   },
   {
    "termId": "d-py-1",
-   "topicId": "types-state"
+   "topicId": "types-state",
+   "questionId": "boundary"
   },
   {
    "termId": "d-py-1",
@@ -728,23 +748,28 @@
   },
   {
    "termId": "d-py-2",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "syntax"
   },
   {
    "termId": "d-py-3",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "loop"
   },
   {
    "termId": "d-py-4",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "block"
   },
   {
    "termId": "d-py-4",
-   "topicId": "io"
+   "topicId": "io",
+   "questionId": "block"
   },
   {
    "termId": "d-py-5",
-   "topicId": "functions"
+   "topicId": "functions",
+   "questionId": "generator"
   },
   {
    "termId": "d-py-6",
@@ -852,7 +877,8 @@
   },
   {
    "termId": "d-sec-7",
-   "topicId": "key-management"
+   "topicId": "key-management",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-8",
@@ -864,7 +890,8 @@
   },
   {
    "termId": "d-sec-9",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "password"
   },
   {
    "termId": "d-sec-9",
@@ -872,19 +899,23 @@
   },
   {
    "termId": "d-sec-10",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-11",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "salt"
   },
   {
    "termId": "d-sec-13",
-   "topicId": "encryption"
+   "topicId": "encryption",
+   "questionId": "symmetric"
   },
   {
    "termId": "d-sec-14",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "choose"
   },
   {
    "termId": "d-sec-15",
@@ -901,7 +932,8 @@
   },
   {
    "termId": "d-sec-18",
-   "topicId": "threat-model"
+   "topicId": "threat-model",
+   "questionId": "injection"
   },
   {
    "termId": "d-sec-19",
@@ -909,7 +941,8 @@
   },
   {
    "termId": "d-sec-20",
-   "topicId": "key-management"
+   "topicId": "key-management",
+   "questionId": "where"
   },
   {
    "termId": "d-sec-21",
@@ -1133,7 +1166,8 @@
   },
   {
    "termId": "d-agent-3",
-   "topicId": "threat-model"
+   "topicId": "threat-model",
+   "questionId": "prompt"
   },
   {
    "termId": "d-agent-3",
