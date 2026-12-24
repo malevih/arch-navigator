@@ -177,7 +177,8 @@
   },
   {
    "termId": "d-sec-0",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-0",
@@ -841,39 +842,48 @@
   },
   {
    "termId": "d-sec-1",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "cookie"
   },
   {
    "termId": "d-sec-1",
-   "topicId": "browser-security"
+   "topicId": "browser-security",
+   "questionId": "csrf"
   },
   {
    "termId": "d-sec-2",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "basic"
   },
   {
    "termId": "d-sec-3",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "session"
   },
   {
    "termId": "d-sec-3",
-   "topicId": "browser-security"
+   "topicId": "browser-security",
+   "questionId": "samesite"
   },
   {
    "termId": "d-sec-4",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "jwt"
   },
   {
    "termId": "d-sec-5",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "access-refresh"
   },
   {
    "termId": "d-sec-6",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "second"
   },
   {
    "termId": "d-sec-7",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "api-key"
   },
   {
    "termId": "d-sec-7",
@@ -882,7 +892,8 @@
   },
   {
    "termId": "d-sec-8",
-   "topicId": "oidc"
+   "topicId": "oidc",
+   "questionId": "oauth-vs-oidc"
   },
   {
    "termId": "d-sec-8",
@@ -895,7 +906,8 @@
   },
   {
    "termId": "d-sec-9",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "password-how"
   },
   {
    "termId": "d-sec-10",
@@ -937,7 +949,8 @@
   },
   {
    "termId": "d-sec-19",
-   "topicId": "browser-security"
+   "topicId": "browser-security",
+   "questionId": "cors"
   },
   {
    "termId": "d-sec-20",
@@ -946,11 +959,13 @@
   },
   {
    "termId": "d-sec-21",
-   "topicId": "tenant-isolation"
+   "topicId": "tenant-isolation",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-22",
-   "topicId": "tenant-isolation"
+   "topicId": "tenant-isolation",
+   "questionId": "rls"
   },
   {
    "termId": "d-sec-22",
