@@ -69,7 +69,11 @@
   {
    "topicId": "parallelism",
    "termIds": [
-    "d-base-4"
+    "d-base-4",
+    "d-conc-5",
+    "d-conc-7",
+    "d-conc-8",
+    "d-conc-9"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -86,7 +90,9 @@
     "d-base-3",
     "d-py-2",
     "d-py-3",
-    "d-py-4"
+    "d-py-4",
+    "d-conc-4",
+    "d-conc-6"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -133,7 +139,11 @@
    "termIds": [
     "d-net-2",
     "d-net-4",
-    "d-net-7"
+    "d-net-7",
+    "d-net-32",
+    "d-net-33",
+    "d-net-34",
+    "d-net-40"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -143,7 +153,8 @@
    "topicId": "dns",
    "termIds": [
     "d-net-1",
-    "d-net-3"
+    "d-net-3",
+    "d-net-36"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -156,7 +167,8 @@
   {
    "topicId": "tcp-udp",
    "termIds": [
-    "d-net-5"
+    "d-net-5",
+    "d-net-37"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -170,7 +182,8 @@
    "termIds": [
     "d-net-13",
     "d-net-14",
-    "d-sec-15"
+    "d-sec-15",
+    "d-net-41"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -434,7 +447,8 @@
   {
    "topicId": "timeouts",
    "termIds": [
-    "d-queue-15"
+    "d-queue-15",
+    "d-net-38"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -448,7 +462,8 @@
   {
    "topicId": "retry",
    "termIds": [
-    "d-queue-13"
+    "d-queue-13",
+    "d-queue-38"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -466,7 +481,9 @@
     "d-queue-11",
     "d-queue-17",
     "d-queue-8",
-    "d-queue-9"
+    "d-queue-9",
+    "d-queue-22",
+    "d-queue-23"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -478,7 +495,8 @@
    "topicId": "delivery",
    "termIds": [
     "d-net-26",
-    "d-queue-17"
+    "d-queue-17",
+    "d-queue-29"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -496,7 +514,10 @@
    "termIds": [
     "d-net-29",
     "d-queue-10",
-    "d-queue-18"
+    "d-queue-18",
+    "d-queue-25",
+    "d-queue-26",
+    "d-queue-27"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -504,13 +525,19 @@
   },
   {
    "topicId": "event-log",
-   "termIds": [],
+   "termIds": [
+    "d-queue-28",
+    "d-queue-30",
+    "d-queue-31",
+    "d-queue-32",
+    "d-queue-33"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-migr-5",
     "d-queue-9"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "outbox",
@@ -586,7 +613,11 @@
    "topicId": "backpressure",
    "termIds": [
     "d-queue-20",
-    "d-queue-21"
+    "d-queue-21",
+    "d-queue-34",
+    "d-queue-35",
+    "d-queue-36",
+    "d-queue-37"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -648,12 +679,19 @@
   },
   {
    "topicId": "file-integrity",
-   "termIds": [],
+   "termIds": [
+    "d-data-15",
+    "d-data-16",
+    "d-data-17",
+    "d-data-18",
+    "d-data-19",
+    "d-data-20"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-net-30"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "cdn",
@@ -884,7 +922,10 @@
    "topicId": "threat-model",
    "termIds": [
     "d-agent-3",
-    "d-sec-18"
+    "d-sec-18",
+    "d-data-8",
+    "d-data-9",
+    "d-data-10"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -898,7 +939,11 @@
    "topicId": "encryption",
    "termIds": [
     "d-sec-12",
-    "d-sec-13"
+    "d-sec-13",
+    "d-data-0",
+    "d-data-1",
+    "d-data-2",
+    "d-data-3"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -908,7 +953,11 @@
    "topicId": "key-management",
    "termIds": [
     "d-sec-20",
-    "d-sec-7"
+    "d-sec-7",
+    "d-data-4",
+    "d-data-5",
+    "d-data-6",
+    "d-data-7"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -921,7 +970,12 @@
   },
   {
    "topicId": "data-minimization",
-   "termIds": [],
+   "termIds": [
+    "d-data-11",
+    "d-data-12",
+    "d-data-13",
+    "d-data-14"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-agent-7",
@@ -929,7 +983,7 @@
     "d-py-9",
     "d-sec-23"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "audit",
@@ -1211,7 +1265,10 @@
    "topicId": "types-state",
    "termIds": [
     "d-py-0",
-    "d-py-1"
+    "d-py-1",
+    "d-algo-0",
+    "d-algo-1",
+    "d-algo-2"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1222,7 +1279,8 @@
    "termIds": [
     "d-patterns-11",
     "d-patterns-12",
-    "d-py-5"
+    "d-py-5",
+    "d-algo-3"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1233,26 +1291,42 @@
   },
   {
    "topicId": "data-structures",
-   "termIds": [],
+   "termIds": [
+    "d-algo-4",
+    "d-algo-5",
+    "d-algo-6",
+    "d-algo-7",
+    "d-algo-8",
+    "d-algo-10",
+    "d-queue-24"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "complexity",
-   "termIds": [],
+   "termIds": [
+    "d-algo-9",
+    "d-algo-14"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "hash-tables",
-   "termIds": [],
+   "termIds": [
+    "d-algo-11",
+    "d-algo-12",
+    "d-algo-13",
+    "d-algo-15"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-sec-10"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "trees-graphs",
@@ -1274,7 +1348,11 @@
   {
    "topicId": "io",
    "termIds": [
-    "d-py-4"
+    "d-py-4",
+    "d-conc-0",
+    "d-conc-1",
+    "d-conc-2",
+    "d-conc-3"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1293,14 +1371,17 @@
   },
   {
    "topicId": "network-layers",
-   "termIds": [],
+   "termIds": [
+    "d-net-35",
+    "d-net-39"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-net-5",
     "d-net-6",
     "d-net-8"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "sockets",
