@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-TOPICS = {"control-flow", "types-state", "functions", "data-structures", "complexity", "hash-tables"}
+TOPICS = {"control-flow", "types-state", "functions", "data-structures", "complexity", "hash-tables",
+          "crypto-hashes", "encryption", "key-management", "threat-model", "file-integrity"}
 EXAMPLES = [
     pytest.param(q["example"], id=f"{lesson['topicId']}/{q['id']}")
     for lesson in json.loads((ROOT / "src/data/topic-lessons.json").read_text())["lessons"]
