@@ -622,8 +622,8 @@ def test_dictionary_canonical_links_and_return(page, url):
     assert page.locator("#d-db-4").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical a[data-go-id='kg-isolation']").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical small").count() == 0
-    # у DNS пока только карта, без разбора
-    assert page.locator("#d-net-1 .tl-dict-canonical small").count() == 1
+    # у балансировки пока только карта, без разбора
+    assert page.locator("#d-base-11 .tl-dict-canonical small").count() == 1
     page.goto(f"{url}#learning/bank/transaction")
     practice = page.locator("#bp-lesson a[href$='examples/bank_transaction.py']")
     assert practice.is_visible()
@@ -635,11 +635,11 @@ def test_dictionary_canonical_links_and_return(page, url):
 def test_expanded_dictionary_topic_link(page, url):
     page.goto(f"{url}#dict")
     item = page.locator("#d-net-3")
-    link = item.locator(".tl-dict-canonical a[data-go-id='kg-dns']")
+    link = item.locator(".tl-dict-canonical a[data-go-id='kg-dns--what']")
     assert link.is_visible()
-    assert item.locator(".tl-dict-canonical small").count() == 1
+    assert item.locator(".tl-dict-canonical small").count() == 0
     link.click()
-    assert page.url.endswith("#catalog/dns")
+    assert page.url.endswith("#catalog/dns/what")
     page.locator("#kg-detail .tl-dict-backref a[data-go-id='d-net-3']").click()
     assert page.locator("#d-net-3").is_visible()
     assert page.errors == []
