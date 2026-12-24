@@ -1,0 +1,27 @@
+"""Code examples in security lessons print exactly what their trailing `  # …` comments promise."""
+import contextlib
+import io
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+TOPICS = {"crypto-hashes", "encryption", "key-management", "threat-model", "file-integrity"}
+EXAMPLES = [
+    pytest.param(q["example"], id=f"{lesson['topicId']}/{q['id']}")
+    for lesson in json.loads((ROOT / "src/data/topic-lessons.json").read_text())["lessons"]
+    if lesson["topicId"] in TOPICS
+    for q in [q for g in lesson["groups"] for q in g["questions"]] + lesson["checks"]
+    if q.get("example")
+]
+
+
+@pytest.mark.parametrize("code", EXAMPLES)
+def test_example_output_matches_comments(code):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        exec(code, {"__name__": "example"})
+    promised = " ".join(re.findall(r"  # (.*)$", code, re.M))
+    assert promised and out.getvalue().split() == promised.split()
