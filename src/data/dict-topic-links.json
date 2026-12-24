@@ -215,11 +215,13 @@
   },
   {
    "termId": "d-base-3",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "what"
   },
   {
    "termId": "d-base-4",
-   "topicId": "parallelism"
+   "topicId": "parallelism",
+   "questionId": "thread-process"
   },
   {
    "termId": "d-base-6",
@@ -427,11 +429,13 @@
   },
   {
    "termId": "d-net-29",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "where"
   },
   {
    "termId": "d-net-29",
-   "topicId": "pubsub"
+   "topicId": "pubsub",
+   "questionId": "why"
   },
   {
    "termId": "d-net-30",
@@ -487,7 +491,8 @@
   },
   {
    "termId": "d-db-13",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "database"
   },
   {
    "termId": "d-db-16",
@@ -591,23 +596,28 @@
   },
   {
    "termId": "d-queue-8",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "what"
   },
   {
    "termId": "d-queue-9",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "where"
   },
   {
    "termId": "d-queue-10",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "worker"
   },
   {
    "termId": "d-queue-10",
-   "topicId": "pubsub"
+   "topicId": "pubsub",
+   "questionId": "subscription"
   },
   {
    "termId": "d-queue-11",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "worker"
   },
   {
    "termId": "d-queue-15",
@@ -619,19 +629,23 @@
   },
   {
    "termId": "d-queue-17",
-   "topicId": "queue"
+   "topicId": "queue",
+   "questionId": "errors-queue"
   },
   {
    "termId": "d-queue-18",
-   "topicId": "pubsub"
+   "topicId": "pubsub",
+   "questionId": "what"
   },
   {
    "termId": "d-queue-20",
-   "topicId": "backpressure"
+   "topicId": "backpressure",
+   "questionId": "words"
   },
   {
    "termId": "d-queue-21",
-   "topicId": "backpressure"
+   "topicId": "backpressure",
+   "questionId": "bucket"
   },
   {
    "termId": "d-patterns-0",
@@ -719,19 +733,23 @@
   },
   {
    "termId": "d-py-2",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "syntax"
   },
   {
    "termId": "d-py-3",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "loop"
   },
   {
    "termId": "d-py-4",
-   "topicId": "async-io"
+   "topicId": "async-io",
+   "questionId": "block"
   },
   {
    "termId": "d-py-4",
-   "topicId": "io"
+   "topicId": "io",
+   "questionId": "block"
   },
   {
    "termId": "d-py-5",
