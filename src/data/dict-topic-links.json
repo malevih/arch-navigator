@@ -1248,6 +1248,375 @@
   {
    "termId": "d-migr-8",
    "topicId": "reconciliation"
+  },
+  {
+   "termId": "d-net-32",
+   "topicId": "network",
+   "questionId": "router"
+  },
+  {
+   "termId": "d-net-33",
+   "topicId": "network",
+   "questionId": "gateway"
+  },
+  {
+   "termId": "d-net-34",
+   "topicId": "network",
+   "questionId": "nat"
+  },
+  {
+   "termId": "d-net-35",
+   "topicId": "network-layers",
+   "questionId": "mtu"
+  },
+  {
+   "termId": "d-net-36",
+   "topicId": "dns",
+   "questionId": "who-answers"
+  },
+  {
+   "termId": "d-net-37",
+   "topicId": "tcp-udp",
+   "questionId": "quic"
+  },
+  {
+   "termId": "d-net-38",
+   "topicId": "timeouts",
+   "questionId": "deadline"
+  },
+  {
+   "termId": "d-net-39",
+   "topicId": "network-layers",
+   "questionId": "middle"
+  },
+  {
+   "termId": "d-net-40",
+   "topicId": "network"
+  },
+  {
+   "termId": "d-net-41",
+   "topicId": "tls",
+   "questionId": "mutual"
+  },
+  {
+   "termId": "d-algo-0",
+   "topicId": "types-state",
+   "questionId": "variable"
+  },
+  {
+   "termId": "d-algo-1",
+   "topicId": "types-state",
+   "questionId": "mutable"
+  },
+  {
+   "termId": "d-algo-2",
+   "topicId": "types-state",
+   "questionId": "enum"
+  },
+  {
+   "termId": "d-algo-3",
+   "topicId": "functions",
+   "questionId": "pure"
+  },
+  {
+   "termId": "d-algo-4",
+   "topicId": "data-structures",
+   "questionId": "recursion"
+  },
+  {
+   "termId": "d-algo-5",
+   "topicId": "data-structures",
+   "questionId": "array"
+  },
+  {
+   "termId": "d-algo-6",
+   "topicId": "data-structures",
+   "questionId": "stack"
+  },
+  {
+   "termId": "d-algo-7",
+   "topicId": "data-structures",
+   "questionId": "queue"
+  },
+  {
+   "termId": "d-algo-8",
+   "topicId": "data-structures",
+   "questionId": "priority"
+  },
+  {
+   "termId": "d-algo-9",
+   "topicId": "complexity",
+   "questionId": "binary"
+  },
+  {
+   "termId": "d-algo-10",
+   "topicId": "data-structures",
+   "questionId": "tree"
+  },
+  {
+   "termId": "d-algo-11",
+   "topicId": "hash-tables",
+   "questionId": "set"
+  },
+  {
+   "termId": "d-algo-12",
+   "topicId": "hash-tables",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-algo-13",
+   "topicId": "hash-tables",
+   "questionId": "collision"
+  },
+  {
+   "termId": "d-algo-14",
+   "topicId": "complexity",
+   "questionId": "big-o"
+  },
+  {
+   "termId": "d-algo-15",
+   "topicId": "hash-tables",
+   "questionId": "bloom"
+  },
+  {
+   "termId": "d-conc-0",
+   "topicId": "io",
+   "questionId": "descriptor"
+  },
+  {
+   "termId": "d-conc-1",
+   "topicId": "io",
+   "questionId": "write-buffer"
+  },
+  {
+   "termId": "d-conc-2",
+   "topicId": "io",
+   "questionId": "results"
+  },
+  {
+   "termId": "d-conc-3",
+   "topicId": "io",
+   "questionId": "everything-file"
+  },
+  {
+   "termId": "d-conc-4",
+   "topicId": "async-io",
+   "questionId": "os-side"
+  },
+  {
+   "termId": "d-conc-5",
+   "topicId": "parallelism",
+   "questionId": "lock"
+  },
+  {
+   "termId": "d-conc-6",
+   "topicId": "async-io",
+   "questionId": "limit"
+  },
+  {
+   "termId": "d-conc-7",
+   "topicId": "parallelism",
+   "questionId": "python-gil"
+  },
+  {
+   "termId": "d-conc-8",
+   "topicId": "parallelism",
+   "questionId": "limit"
+  },
+  {
+   "termId": "d-conc-9",
+   "topicId": "parallelism",
+   "questionId": "pool"
+  },
+  {
+   "termId": "d-queue-22",
+   "topicId": "queue",
+   "questionId": "visible-time"
+  },
+  {
+   "termId": "d-queue-23",
+   "topicId": "queue",
+   "questionId": "prefetch"
+  },
+  {
+   "termId": "d-queue-24",
+   "topicId": "data-structures",
+   "questionId": "starvation"
+  },
+  {
+   "termId": "d-queue-25",
+   "topicId": "pubsub",
+   "questionId": "subscription"
+  },
+  {
+   "termId": "d-queue-26",
+   "topicId": "pubsub",
+   "questionId": "durable"
+  },
+  {
+   "termId": "d-queue-27",
+   "topicId": "pubsub",
+   "questionId": "copies"
+  },
+  {
+   "termId": "d-queue-28",
+   "topicId": "event-log",
+   "questionId": "order"
+  },
+  {
+   "termId": "d-queue-29",
+   "topicId": "delivery",
+   "questionId": "partitions"
+  },
+  {
+   "termId": "d-queue-30",
+   "topicId": "event-log",
+   "questionId": "replay"
+  },
+  {
+   "termId": "d-queue-31",
+   "topicId": "event-log",
+   "questionId": "compaction"
+  },
+  {
+   "termId": "d-queue-32",
+   "topicId": "event-log",
+   "questionId": "retention"
+  },
+  {
+   "termId": "d-queue-33",
+   "topicId": "event-log",
+   "questionId": "as-truth"
+  },
+  {
+   "termId": "d-queue-34",
+   "topicId": "backpressure",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-queue-35",
+   "topicId": "backpressure",
+   "questionId": "quota"
+  },
+  {
+   "termId": "d-queue-36",
+   "topicId": "backpressure",
+   "questionId": "choice"
+  },
+  {
+   "termId": "d-queue-37",
+   "topicId": "backpressure",
+   "questionId": "inflight"
+  },
+  {
+   "termId": "d-queue-38",
+   "topicId": "retry",
+   "questionId": "retry-after"
+  },
+  {
+   "termId": "d-data-0",
+   "topicId": "encryption",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-data-1",
+   "topicId": "encryption",
+   "questionId": "nonce"
+  },
+  {
+   "termId": "d-data-2",
+   "topicId": "encryption",
+   "questionId": "aead"
+  },
+  {
+   "termId": "d-data-3",
+   "topicId": "encryption",
+   "questionId": "places"
+  },
+  {
+   "termId": "d-data-4",
+   "topicId": "key-management",
+   "questionId": "envelope"
+  },
+  {
+   "termId": "d-data-5",
+   "topicId": "key-management",
+   "questionId": "kms"
+  },
+  {
+   "termId": "d-data-6",
+   "topicId": "key-management",
+   "questionId": "rotate"
+  },
+  {
+   "termId": "d-data-7",
+   "topicId": "key-management",
+   "questionId": "shred"
+  },
+  {
+   "termId": "d-data-8",
+   "topicId": "threat-model",
+   "questionId": "words"
+  },
+  {
+   "termId": "d-data-9",
+   "topicId": "threat-model",
+   "questionId": "boundary"
+  },
+  {
+   "termId": "d-data-10",
+   "topicId": "threat-model",
+   "questionId": "stride"
+  },
+  {
+   "termId": "d-data-11",
+   "topicId": "data-minimization",
+   "questionId": "personal"
+  },
+  {
+   "termId": "d-data-12",
+   "topicId": "data-minimization",
+   "questionId": "pseudonym"
+  },
+  {
+   "termId": "d-data-13",
+   "topicId": "data-minimization",
+   "questionId": "consent"
+  },
+  {
+   "termId": "d-data-14",
+   "topicId": "data-minimization",
+   "questionId": "retention"
+  },
+  {
+   "termId": "d-data-15",
+   "topicId": "file-integrity",
+   "questionId": "chunk"
+  },
+  {
+   "termId": "d-data-16",
+   "topicId": "file-integrity",
+   "questionId": "checksum"
+  },
+  {
+   "termId": "d-data-17",
+   "topicId": "file-integrity",
+   "questionId": "manifest"
+  },
+  {
+   "termId": "d-data-18",
+   "topicId": "file-integrity",
+   "questionId": "version"
+  },
+  {
+   "termId": "d-data-19",
+   "topicId": "file-integrity",
+   "questionId": "tree"
+  },
+  {
+   "termId": "d-data-20",
+   "topicId": "file-integrity",
+   "questionId": "dedupe"
   }
  ]
 }
