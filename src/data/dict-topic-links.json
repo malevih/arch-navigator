@@ -279,19 +279,23 @@
   },
   {
    "termId": "d-net-1",
-   "topicId": "dns"
+   "topicId": "dns",
+   "questionId": "domain"
   },
   {
    "termId": "d-net-2",
-   "topicId": "network"
+   "topicId": "network",
+   "questionId": "ip"
   },
   {
    "termId": "d-net-3",
-   "topicId": "dns"
+   "topicId": "dns",
+   "questionId": "what"
   },
   {
    "termId": "d-net-4",
-   "topicId": "network"
+   "topicId": "network",
+   "questionId": "port"
   },
   {
    "termId": "d-net-4",
@@ -299,7 +303,8 @@
   },
   {
    "termId": "d-net-5",
-   "topicId": "tcp-udp"
+   "topicId": "tcp-udp",
+   "questionId": "what"
   },
   {
    "termId": "d-net-6",
@@ -307,7 +312,8 @@
   },
   {
    "termId": "d-net-7",
-   "topicId": "network"
+   "topicId": "network",
+   "questionId": "firewall"
   },
   {
    "termId": "d-net-8",
@@ -335,7 +341,8 @@
   },
   {
    "termId": "d-net-13",
-   "topicId": "tls"
+   "topicId": "tls",
+   "questionId": "what"
   },
   {
    "termId": "d-net-13",
@@ -343,7 +350,8 @@
   },
   {
    "termId": "d-net-14",
-   "topicId": "tls"
+   "topicId": "tls",
+   "questionId": "cert"
   },
   {
    "termId": "d-net-15",
@@ -611,7 +619,8 @@
   },
   {
    "termId": "d-queue-15",
-   "topicId": "timeouts"
+   "topicId": "timeouts",
+   "questionId": "known"
   },
   {
    "termId": "d-queue-17",
@@ -879,7 +888,8 @@
   },
   {
    "termId": "d-sec-15",
-   "topicId": "tls"
+   "topicId": "tls",
+   "questionId": "chain"
   },
   {
    "termId": "d-sec-16",
