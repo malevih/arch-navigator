@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -24,7 +25,8 @@ EXAMPLES = [
 @pytest.mark.parametrize("code", EXAMPLES)
 def test_example_output_matches_comments(code):
     out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        exec(code, {"__name__": "example"})
+    # Playwright держит цикл asyncio в основном потоке, там asyncio.run() из примера падает
+    with contextlib.redirect_stdout(out), ThreadPoolExecutor(1) as pool:
+        pool.submit(exec, code, {"__name__": "example"}).result()
     promised = " ".join(re.findall(r"  # (.*)$", code, re.M))
     assert out.getvalue().split() == promised.split()
