@@ -109,7 +109,8 @@
   },
   {
    "termId": "d-db-17",
-   "topicId": "replication"
+   "topicId": "replication",
+   "questionId": "what"
   },
   {
    "termId": "d-db-28",
@@ -457,11 +458,13 @@
   },
   {
    "termId": "d-db-0",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "what"
   },
   {
    "termId": "d-db-2",
-   "topicId": "index"
+   "topicId": "index",
+   "questionId": "what"
   },
   {
    "termId": "d-db-4",
@@ -469,11 +472,13 @@
   },
   {
    "termId": "d-db-6",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "join"
   },
   {
    "termId": "d-db-7",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "n-plus-one"
   },
   {
    "termId": "d-db-8",
@@ -485,7 +490,8 @@
   },
   {
    "termId": "d-db-9",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "n-plus-one"
   },
   {
    "termId": "d-db-9",
@@ -510,7 +516,8 @@
   },
   {
    "termId": "d-db-18",
-   "topicId": "partitioning"
+   "topicId": "partitioning",
+   "questionId": "what"
   },
   {
    "termId": "d-db-19",
@@ -518,7 +525,8 @@
   },
   {
    "termId": "d-db-19",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "planner"
   },
   {
    "termId": "d-db-20",
@@ -526,7 +534,8 @@
   },
   {
    "termId": "d-db-21",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "nosql"
   },
   {
    "termId": "d-db-21",
@@ -542,23 +551,28 @@
   },
   {
    "termId": "d-db-24",
-   "topicId": "partitioning"
+   "topicId": "partitioning",
+   "questionId": "range"
   },
   {
    "termId": "d-db-25",
-   "topicId": "replication"
+   "topicId": "replication",
+   "questionId": "sync-wait"
   },
   {
    "termId": "d-db-26",
-   "topicId": "distributed-consistency"
+   "topicId": "distributed-consistency",
+   "questionId": "cap"
   },
   {
    "termId": "d-db-27",
-   "topicId": "distributed-consistency"
+   "topicId": "distributed-consistency",
+   "questionId": "eventual"
   },
   {
    "termId": "d-db-29",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "pages"
   },
   {
    "termId": "d-db-30",
@@ -570,7 +584,8 @@
   },
   {
    "termId": "d-db-32",
-   "topicId": "sql"
+   "topicId": "sql",
+   "questionId": "view"
   },
   {
    "termId": "d-queue-0",
@@ -722,7 +737,8 @@
   },
   {
    "termId": "d-patterns-14",
-   "topicId": "distributed-consistency"
+   "topicId": "distributed-consistency",
+   "questionId": "views"
   },
   {
    "termId": "d-patterns-15",
@@ -1014,7 +1030,8 @@
   },
   {
    "termId": "d-ops-11",
-   "topicId": "object-storage"
+   "topicId": "object-storage",
+   "questionId": "what"
   },
   {
    "termId": "d-ops-12",
@@ -1231,7 +1248,8 @@
   },
   {
    "termId": "d-migr-4",
-   "topicId": "distributed-consistency"
+   "topicId": "distributed-consistency",
+   "questionId": "dual"
   },
   {
    "termId": "d-migr-5",
