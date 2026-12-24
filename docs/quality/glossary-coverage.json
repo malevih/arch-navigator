@@ -882,7 +882,12 @@
     "d-sec-2",
     "d-sec-6",
     "d-sec-7",
-    "d-sec-9"
+    "d-sec-9",
+    "d-sec-24",
+    "d-sec-25",
+    "d-sec-26",
+    "d-sec-27",
+    "d-sec-28"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -920,7 +925,12 @@
     "d-sec-1",
     "d-sec-3",
     "d-sec-4",
-    "d-sec-5"
+    "d-sec-5",
+    "d-sec-30",
+    "d-sec-31",
+    "d-sec-32",
+    "d-sec-33",
+    "d-sec-34"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -931,7 +941,13 @@
   {
    "topicId": "oidc",
    "termIds": [
-    "d-sec-8"
+    "d-sec-8",
+    "d-sec-29",
+    "d-sec-35",
+    "d-sec-36",
+    "d-sec-37",
+    "d-sec-38",
+    "d-sec-39"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -943,7 +959,8 @@
    "topicId": "tenant-isolation",
    "termIds": [
     "d-sec-21",
-    "d-sec-22"
+    "d-sec-22",
+    "d-sec-40"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1653,7 +1670,18 @@
    "termIds": [
     "d-sec-1",
     "d-sec-19",
-    "d-sec-3"
+    "d-sec-3",
+    "d-web-0",
+    "d-web-1",
+    "d-web-2",
+    "d-web-3",
+    "d-web-4",
+    "d-web-5",
+    "d-web-6",
+    "d-web-7",
+    "d-web-8",
+    "d-web-9",
+    "d-web-10"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [

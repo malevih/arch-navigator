@@ -98,7 +98,8 @@ def build(lang: str):
     template = re.sub(r'<html lang="[a-z]+"', f'<html lang="{LANGS[lang]["html"]}"', template, count=1)
 
     def json_data(m):
-        return json.dumps(data_json[m.group(1)], ensure_ascii=False, separators=(",", ":"))
+        # </script> внутри данных закрыл бы весь блок скрипта на странице
+        return json.dumps(data_json[m.group(1)], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     js = re.sub(r"/\*@json ([a-z0-9-]+)\*/null", json_data, js)
     js = re.sub(r"/\*@js ([a-z0-9-]+)\*/null", lambda m: data_js[m.group(1)], js)
     if re.search(r"/\*@(?:json|js) ", js):

@@ -178,7 +178,8 @@
   },
   {
    "termId": "d-sec-0",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-0",
@@ -857,39 +858,48 @@
   },
   {
    "termId": "d-sec-1",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "cookie"
   },
   {
    "termId": "d-sec-1",
-   "topicId": "browser-security"
+   "topicId": "browser-security",
+   "questionId": "csrf"
   },
   {
    "termId": "d-sec-2",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "basic"
   },
   {
    "termId": "d-sec-3",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "session"
   },
   {
    "termId": "d-sec-3",
-   "topicId": "browser-security"
+   "topicId": "browser-security",
+   "questionId": "samesite"
   },
   {
    "termId": "d-sec-4",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "jwt"
   },
   {
    "termId": "d-sec-5",
-   "topicId": "tokens"
+   "topicId": "tokens",
+   "questionId": "access-refresh"
   },
   {
    "termId": "d-sec-6",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "second"
   },
   {
    "termId": "d-sec-7",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "api-key"
   },
   {
    "termId": "d-sec-7",
@@ -898,7 +908,8 @@
   },
   {
    "termId": "d-sec-8",
-   "topicId": "oidc"
+   "topicId": "oidc",
+   "questionId": "oauth-vs-oidc"
   },
   {
    "termId": "d-sec-8",
@@ -911,7 +922,8 @@
   },
   {
    "termId": "d-sec-9",
-   "topicId": "authn"
+   "topicId": "authn",
+   "questionId": "password-how"
   },
   {
    "termId": "d-sec-10",
@@ -953,7 +965,8 @@
   },
   {
    "termId": "d-sec-19",
-   "topicId": "browser-security"
+   "topicId": "browser-security",
+   "questionId": "cors"
   },
   {
    "termId": "d-sec-20",
@@ -962,11 +975,13 @@
   },
   {
    "termId": "d-sec-21",
-   "topicId": "tenant-isolation"
+   "topicId": "tenant-isolation",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-22",
-   "topicId": "tenant-isolation"
+   "topicId": "tenant-isolation",
+   "questionId": "rls"
   },
   {
    "termId": "d-sec-22",
@@ -1835,6 +1850,146 @@
    "termId": "d-store-9",
    "topicId": "filesystem",
    "questionId": "lock"
+  },
+  {
+   "termId": "d-sec-24",
+   "topicId": "authn",
+   "questionId": "factors"
+  },
+  {
+   "termId": "d-sec-25",
+   "topicId": "authn",
+   "questionId": "phishing"
+  },
+  {
+   "termId": "d-sec-26",
+   "topicId": "authn",
+   "questionId": "totp"
+  },
+  {
+   "termId": "d-sec-27",
+   "topicId": "authn",
+   "questionId": "passkey"
+  },
+  {
+   "termId": "d-sec-28",
+   "topicId": "authn",
+   "questionId": "central"
+  },
+  {
+   "termId": "d-sec-29",
+   "topicId": "oidc",
+   "questionId": "names"
+  },
+  {
+   "termId": "d-sec-30",
+   "topicId": "tokens",
+   "questionId": "bearer"
+  },
+  {
+   "termId": "d-sec-31",
+   "topicId": "tokens",
+   "questionId": "rotation"
+  },
+  {
+   "termId": "d-sec-32",
+   "topicId": "tokens",
+   "questionId": "introspect"
+  },
+  {
+   "termId": "d-sec-33",
+   "topicId": "tokens",
+   "questionId": "fixation"
+  },
+  {
+   "termId": "d-sec-34",
+   "topicId": "tokens",
+   "questionId": "bff-path"
+  },
+  {
+   "termId": "d-sec-35",
+   "topicId": "oidc",
+   "questionId": "scope"
+  },
+  {
+   "termId": "d-sec-36",
+   "topicId": "oidc",
+   "questionId": "which-string"
+  },
+  {
+   "termId": "d-sec-37",
+   "topicId": "oidc",
+   "questionId": "id-vs-access"
+  },
+  {
+   "termId": "d-sec-38",
+   "topicId": "oidc",
+   "questionId": "provision"
+  },
+  {
+   "termId": "d-sec-39",
+   "topicId": "oidc",
+   "questionId": "saml"
+  },
+  {
+   "termId": "d-sec-40",
+   "topicId": "tenant-isolation",
+   "questionId": "quota"
+  },
+  {
+   "termId": "d-web-0",
+   "topicId": "browser-security",
+   "questionId": "origin"
+  },
+  {
+   "termId": "d-web-1",
+   "topicId": "browser-security",
+   "questionId": "sop"
+  },
+  {
+   "termId": "d-web-2",
+   "topicId": "browser-security",
+   "questionId": "site"
+  },
+  {
+   "termId": "d-web-3",
+   "topicId": "browser-security",
+   "questionId": "preflight"
+  },
+  {
+   "termId": "d-web-4",
+   "topicId": "browser-security",
+   "questionId": "csrf"
+  },
+  {
+   "termId": "d-web-5",
+   "topicId": "browser-security",
+   "questionId": "samesite"
+  },
+  {
+   "termId": "d-web-6",
+   "topicId": "browser-security",
+   "questionId": "xss"
+  },
+  {
+   "termId": "d-web-7",
+   "topicId": "browser-security",
+   "questionId": "csp"
+  },
+  {
+   "termId": "d-web-8",
+   "topicId": "browser-security",
+   "questionId": "iframe"
+  },
+  {
+   "termId": "d-web-9",
+   "topicId": "browser-security",
+   "questionId": "curl-works"
+  },
+  {
+   "termId": "d-web-10",
+   "topicId": "browser-security",
+   "questionId": "check-headers"
   }
  ]
 }

@@ -39,6 +39,12 @@ def test_topic_lessons_and_question_links():
                 assert (r["topic"], r["question"]) != key
 
 
+def test_lesson_text_cannot_close_page_script():
+    closings = (ROOT / "src/template.html").read_text().count("</script")
+    for page in ("index.html", "en/index.html", "uk/index.html"):
+        assert (ROOT / page).read_text().count("</script") == closings, page
+
+
 def test_money_contract_exact_integer_conversion_and_errors():
     js = (ROOT / "src/js/08bb-topic-lessons.js").read_text()
     # Run the production parser (not a separately reimplemented test parser).
