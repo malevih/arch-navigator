@@ -683,11 +683,13 @@
   },
   {
    "termId": "d-patterns-11",
-   "topicId": "functions"
+   "topicId": "functions",
+   "questionId": "decorator"
   },
   {
    "termId": "d-patterns-12",
-   "topicId": "functions"
+   "topicId": "functions",
+   "questionId": "cleanup"
   },
   {
    "termId": "d-patterns-13",
@@ -707,11 +709,13 @@
   },
   {
    "termId": "d-py-0",
-   "topicId": "types-state"
+   "topicId": "types-state",
+   "questionId": "hints"
   },
   {
    "termId": "d-py-1",
-   "topicId": "types-state"
+   "topicId": "types-state",
+   "questionId": "boundary"
   },
   {
    "termId": "d-py-1",
@@ -735,7 +739,8 @@
   },
   {
    "termId": "d-py-5",
-   "topicId": "functions"
+   "topicId": "functions",
+   "questionId": "generator"
   },
   {
    "termId": "d-py-6",
