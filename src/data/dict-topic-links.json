@@ -185,11 +185,13 @@
   },
   {
    "termId": "d-sec-12",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "not-hide"
   },
   {
    "termId": "d-sec-12",
-   "topicId": "encryption"
+   "topicId": "encryption",
+   "questionId": "encoding"
   },
   {
    "termId": "d-sec-12",
@@ -843,7 +845,8 @@
   },
   {
    "termId": "d-sec-7",
-   "topicId": "key-management"
+   "topicId": "key-management",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-8",
@@ -855,7 +858,8 @@
   },
   {
    "termId": "d-sec-9",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "password"
   },
   {
    "termId": "d-sec-9",
@@ -863,19 +867,23 @@
   },
   {
    "termId": "d-sec-10",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "what"
   },
   {
    "termId": "d-sec-11",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "salt"
   },
   {
    "termId": "d-sec-13",
-   "topicId": "encryption"
+   "topicId": "encryption",
+   "questionId": "symmetric"
   },
   {
    "termId": "d-sec-14",
-   "topicId": "crypto-hashes"
+   "topicId": "crypto-hashes",
+   "questionId": "choose"
   },
   {
    "termId": "d-sec-15",
@@ -891,7 +899,8 @@
   },
   {
    "termId": "d-sec-18",
-   "topicId": "threat-model"
+   "topicId": "threat-model",
+   "questionId": "injection"
   },
   {
    "termId": "d-sec-19",
@@ -899,7 +908,8 @@
   },
   {
    "termId": "d-sec-20",
-   "topicId": "key-management"
+   "topicId": "key-management",
+   "questionId": "where"
   },
   {
    "termId": "d-sec-21",
@@ -1123,7 +1133,8 @@
   },
   {
    "termId": "d-agent-3",
-   "topicId": "threat-model"
+   "topicId": "threat-model",
+   "questionId": "prompt"
   },
   {
    "termId": "d-agent-3",
