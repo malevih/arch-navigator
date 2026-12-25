@@ -626,8 +626,8 @@ def test_dictionary_canonical_links_and_return(page, url):
     assert page.locator("#d-db-4").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical a[data-go-id='kg-isolation']").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical small").count() == 0
-    # у балансировки пока только карта, без разбора
-    assert page.locator("#d-base-11 .tl-dict-canonical small").count() == 1
+    # у агентов пока только карта, без разбора
+    assert page.locator("#d-agent-0 .tl-dict-canonical small").count() == 1
     page.goto(f"{url}#learning/bank/transaction")
     practice = page.locator("#bp-lesson a[href$='examples/bank_transaction.py']")
     assert practice.is_visible()
