@@ -731,3 +731,22 @@ def test_search_covers_lesson_answers(page, url):
     page.locator("#tl-authn--passkey").wait_for()
     assert page.locator("#tl-authn--passkey").get_attribute("open") is not None
     assert page.errors == []
+
+
+def test_product_answer_opens_and_links_to_topics(page, url):
+    page.goto(f"{url}#catalog")
+    page.locator("#bc-payments [data-go-id='pa-payments']").click()
+    assert page.url.endswith("#catalog/product-payments")
+    page.reload()
+    answer = page.locator("#pa-payments")
+    answer.wait_for(state="visible")
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    answer.locator(".pa-steps a[data-go-id='kg-timeouts--provider']").click()
+    page.locator("#tl-timeouts--provider").wait_for(state="visible")
+    assert answer.is_hidden()
+    page.locator("#kg-detail [data-kg-project='payments']").click()
+    assert page.locator("#bc-payments").is_visible()
+    page.locator("#bc-payments [data-go-id='pa-payments']").click()
+    answer.locator("[data-kg-project='payments']").click()
+    assert page.locator("#bc-payments").is_visible() and answer.is_hidden()
+    assert page.errors == []

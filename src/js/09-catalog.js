@@ -7,7 +7,7 @@ const M=knowledgeModel, productDomains=new Map(products.map(p=>[p.id,M.directDom
 const key="archnav-catalog-v1", E=esc;
 let raw={};try{raw=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){}
 const selected=new Set(raw.version===BC.version&&Array.isArray(raw.selected)?raw.selected.filter(x=>byId.has(x)):[]);
-let category="all", domain="", query="", failed=false;
+let category="all", domain="", query="", failed=false, answerId="";
 let kgScope="all", kgDomain="", kgLevel="", kgQuery="", kgDirect=false, kgActive="";
 function persist(){try{localStorage.setItem(key,JSON.stringify({version:BC.version,selected:[...selected]}));failed=false}catch(e){failed=true}}
 const labels={all:"Все продукты",selected:"Мой набор",knowledge:"Все темы"};
@@ -53,6 +53,7 @@ function renderCards(){
  <h3>${E(p.title)}</h3><p>${E(p.problem)}</p>
  <div class="bc-question"><span class="lbl">Инженерный вопрос</span><p>${E(p.question)}</p></div>
  <div class="bc-tags" aria-label="Области знаний">${productDomains.get(p.id).map(id=>`<button type="button" data-bc-domain="${id}" aria-pressed="${domain===id}">${E(byDomain.get(id).name)}</button>`).join("")}</div>
+ ${productAnswers.has(p.id)?`<p class="bc-ref"><a href="#catalog/product-${p.id}" data-go-tab="catalog" data-go-id="pa-${p.id}">Ответ на этот вопрос по шагам</a></p>`:""}
  <button type="button" class="bc-topic-open" data-kg-scope="${p.id}">Темы проекта · ${M.scope([p.id]).all.size}</button>
  ${p.id==="inference"?`<p class="bc-ref"><a href="#learning">Открыть существующий пилот по транскрипции</a></p>`:""}
  ${p.id==="bank"?`<p class="bc-ref"><a href="#learning/bank" data-go-tab="learning" data-go-id="bp-start">Пройти учебный банковский перевод</a></p>`:""}
@@ -60,7 +61,8 @@ function renderCards(){
 }
 function render(){
  renderTabs();renderSummary();renderCoverage();
- el("bc-product-view").hidden=category==="knowledge";el("kg-view").hidden=category!=="knowledge";
+ el("bc-product-view").hidden=category==="knowledge"||category==="answer";el("kg-view").hidden=category!=="knowledge";el("pa-view").hidden=category!=="answer";
+ if(category==="answer"){el("pa-view").innerHTML=productAnswerHTML(byId.get(answerId));return}
  if(category==="knowledge")renderKnowledge(true);else{renderCards();el("bc-domain").value=domain}
 }
 function open(cat){
@@ -74,7 +76,7 @@ root.innerHTML=`<div id="bc-summary" class="bc-summary" aria-live="polite"></div
  <div id="bc-product-view"><div class="bc-filters"><label><span class="lbl">Поиск по каталогу</span><input id="bc-search" type="search" placeholder="Название или инженерная проблема"></label>
  <label><span class="lbl">Область знаний</span><select id="bc-domain"><option value="">Все области</option>${domains.map(d=>`<option value="${d.id}">${E(d.name)}</option>`).join("")}</select></label>
  <span class="lbl" id="bc-count" aria-live="polite"></span></div>
- <div class="bc-grid" id="bc-list"></div></div><section id="kg-view" hidden></section>`;
+ <div class="bc-grid" id="bc-list"></div></div><section id="kg-view" hidden></section><section id="pa-view" hidden></section>`;
 const kgIds=()=>kgScope==="all"?products.map(p=>p.id):kgScope==="selected"?[...selected]:[kgScope];
 const kgScopeLabel=()=>kgScope==="all"?labels.knowledge:kgScope==="selected"?labels.selected:byId.get(kgScope)?.title||"";
 function kgVisible(){
@@ -192,6 +194,8 @@ root.addEventListener("click",e=>{
 el("bc-search").addEventListener("input",e=>{query=e.target.value;renderCards()});
 el("bc-domain").addEventListener("change",e=>{domain=e.target.value;renderCoverage();renderCards()});
 catalogOpen=id=>{
+ const product=String(id).match(/^pa-(.+)$/)?.[1];
+ if(product){if(!productAnswers.has(product))return;history.replaceState(null,"","#catalog/product-"+product);answerId=product;category="answer";render();el("pa-"+product).focus({preventScroll:true});el("pa-"+product).scrollIntoView({block:"start"});return}
  if(String(id).startsWith("kg-")){const [topic,q]=String(id).slice(3).split("--");if(!M.topics.has(topic))return;history.replaceState(null,"","#catalog/"+topic+(q?"/"+q:""));openKnowledge("all",topic);if(q)focusTopicQuestion(topic,q);return}
  openProject(String(id).replace(/^bc-/,""));
 };
@@ -199,8 +203,12 @@ for(const p of products){
  const x=p.title+" "+p.problem+" "+p.question+" "+productDomains.get(p.id).map(d=>byDomain.get(d).name).join(" ");
  IX.push({t:"catalog",id:"bc-"+p.id,n:p.title,x,lx:x.toLowerCase()});
 }
+for(const [id,a] of productAnswers){
+ const p=byId.get(id),x=[p.title,p.question,a.scenario,...a.answer,...a.steps.flatMap(s=>[s.title,s.text,s.breaks,s.guard]),...a.failures.flatMap(f=>[f.symptom,f.cause,f.guard]),...a.asks.flatMap(q=>[q.question,q.answer])].join(" ");
+ IX.push({t:"catalog",id:"pa-"+id,n:p.title+": "+p.question,x,lx:x.toLowerCase()});
+}
 for(const t of M.order){const x=t.title+" "+t.summary+" "+byDomain.get(t.domain).name;IX.push({t:"catalog",id:"kg-"+t.id,n:t.title,x,lx:x.toLowerCase()})}
 render();
-catalogRouteSync=()=>{const match=location.hash.match(/^#catalog\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);if(!match||!M.topics.has(match[1]))return false;catalogOpen("kg-"+match[1]+(match[2]?"--"+match[2]:""));return true};
+catalogRouteSync=()=>{const match=location.hash.match(/^#catalog\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);if(match?.[1].startsWith("product-")&&productAnswers.has(match[1].slice(8))){catalogOpen("pa-"+match[1].slice(8));return true}if(!match||!M.topics.has(match[1]))return false;catalogOpen("kg-"+match[1]+(match[2]?"--"+match[2]:""));return true};
 if(tabOf()==="catalog")catalogRouteSync();
 }
