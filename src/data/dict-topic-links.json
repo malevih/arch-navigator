@@ -2973,6 +2973,56 @@
    "termId": "d-ui-17",
    "topicId": "accessibility",
    "questionId": "contrast"
+  },
+  {
+   "termId": "d-db-53",
+   "topicId": "saga",
+   "questionId": "why-not-tx"
+  },
+  {
+   "termId": "d-db-5",
+   "topicId": "saga",
+   "questionId": "rollback"
+  },
+  {
+   "termId": "d-queue-15",
+   "topicId": "saga",
+   "questionId": "timeout"
+  },
+  {
+   "termId": "d-db-57",
+   "topicId": "fault-domains",
+   "questionId": "quorum"
+  },
+  {
+   "termId": "d-db-48",
+   "topicId": "fault-domains",
+   "questionId": "failover"
+  },
+  {
+   "termId": "d-ops-13",
+   "topicId": "fault-domains",
+   "questionId": "health"
+  },
+  {
+   "termId": "d-load-12",
+   "topicId": "fault-domains",
+   "questionId": "spare"
+  },
+  {
+   "termId": "d-queue-13",
+   "topicId": "control-flow",
+   "questionId": "retry-loop"
+  },
+  {
+   "termId": "d-base-14",
+   "topicId": "cpu",
+   "questionId": "bottleneck"
+  },
+  {
+   "termId": "d-net-12",
+   "topicId": "numeric-representation",
+   "questionId": "interop"
   }
  ]
 }
