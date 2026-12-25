@@ -87,7 +87,8 @@
   },
   {
    "termId": "d-db-12",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "db-row"
   },
   {
    "termId": "d-db-14",
@@ -249,35 +250,43 @@
   },
   {
    "termId": "d-base-10",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "why"
   },
   {
    "termId": "d-base-10",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "scale-up-out"
   },
   {
    "termId": "d-base-11",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "what"
   },
   {
    "termId": "d-base-12",
-   "topicId": "latency-throughput"
+   "topicId": "latency-throughput",
+   "questionId": "difference"
   },
   {
    "termId": "d-base-13",
-   "topicId": "latency-throughput"
+   "topicId": "latency-throughput",
+   "questionId": "p-names"
   },
   {
    "termId": "d-base-14",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "bottleneck"
   },
   {
    "termId": "d-base-14",
-   "topicId": "profiling"
+   "topicId": "profiling",
+   "questionId": "steps"
   },
   {
    "termId": "d-base-15",
-   "topicId": "slo"
+   "topicId": "slo",
+   "questionId": "sla"
   },
   {
    "termId": "d-net-0",
@@ -305,7 +314,8 @@
   },
   {
    "termId": "d-net-4",
-   "topicId": "sockets"
+   "topicId": "sockets",
+   "questionId": "vs"
   },
   {
    "termId": "d-net-5",
@@ -361,7 +371,8 @@
   },
   {
    "termId": "d-net-15",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "l4-l7"
   },
   {
    "termId": "d-net-16",
@@ -433,7 +444,8 @@
   },
   {
    "termId": "d-net-27",
-   "topicId": "websocket"
+   "topicId": "websocket",
+   "questionId": "what"
   },
   {
    "termId": "d-net-28",
@@ -455,7 +467,8 @@
   },
   {
    "termId": "d-net-31",
-   "topicId": "cdn"
+   "topicId": "cdn",
+   "questionId": "what"
   },
   {
    "termId": "d-db-0",
@@ -496,11 +509,13 @@
   },
   {
    "termId": "d-db-9",
-   "topicId": "profiling"
+   "topicId": "profiling",
+   "questionId": "n-plus-one"
   },
   {
    "termId": "d-db-10",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "next-link"
   },
   {
    "termId": "d-db-13",
@@ -522,7 +537,8 @@
   },
   {
    "termId": "d-db-19",
-   "topicId": "profiling"
+   "topicId": "profiling",
+   "questionId": "explain"
   },
   {
    "termId": "d-db-19",
@@ -590,35 +606,43 @@
   },
   {
    "termId": "d-queue-0",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "what"
   },
   {
    "termId": "d-queue-1",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "hit-miss"
   },
   {
    "termId": "d-queue-2",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "ttl"
   },
   {
    "termId": "d-queue-3",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "evict"
   },
   {
    "termId": "d-queue-4",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "levels"
   },
   {
    "termId": "d-queue-5",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "after-write"
   },
   {
    "termId": "d-queue-6",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "aside"
   },
   {
    "termId": "d-queue-7",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "one-goes"
   },
   {
    "termId": "d-queue-8",
@@ -1033,11 +1057,13 @@
   },
   {
    "termId": "d-ops-9",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "autoscale"
   },
   {
    "termId": "d-ops-9",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "autoscale"
   },
   {
    "termId": "d-ops-10",
@@ -1990,6 +2016,236 @@
    "termId": "d-web-10",
    "topicId": "browser-security",
    "questionId": "check-headers"
+  },
+  {
+   "termId": "d-load-0",
+   "topicId": "estimation",
+   "questionId": "magnitude"
+  },
+  {
+   "termId": "d-load-1",
+   "topicId": "estimation",
+   "questionId": "bits"
+  },
+  {
+   "termId": "d-load-2",
+   "topicId": "estimation",
+   "questionId": "kib"
+  },
+  {
+   "termId": "d-load-3",
+   "topicId": "probability",
+   "questionId": "median"
+  },
+  {
+   "termId": "d-load-4",
+   "topicId": "probability",
+   "questionId": "distribution"
+  },
+  {
+   "termId": "d-load-5",
+   "topicId": "probability",
+   "questionId": "bias"
+  },
+  {
+   "termId": "d-load-6",
+   "topicId": "probability",
+   "questionId": "interval"
+  },
+  {
+   "termId": "d-load-7",
+   "topicId": "latency-throughput",
+   "questionId": "what-throughput"
+  },
+  {
+   "termId": "d-load-8",
+   "topicId": "latency-throughput",
+   "questionId": "little"
+  },
+  {
+   "termId": "d-load-9",
+   "topicId": "capacity",
+   "questionId": "measure-one"
+  },
+  {
+   "termId": "d-load-10",
+   "topicId": "latency-throughput",
+   "questionId": "first-byte"
+  },
+  {
+   "termId": "d-load-11",
+   "topicId": "capacity",
+   "questionId": "utilization"
+  },
+  {
+   "termId": "d-load-12",
+   "topicId": "capacity",
+   "questionId": "failure-reserve"
+  },
+  {
+   "termId": "d-load-13",
+   "topicId": "capacity",
+   "questionId": "cardinality"
+  },
+  {
+   "termId": "d-load-14",
+   "topicId": "profiling",
+   "questionId": "profiler"
+  },
+  {
+   "termId": "d-load-15",
+   "topicId": "profiling",
+   "questionId": "flame"
+  },
+  {
+   "termId": "d-load-16",
+   "topicId": "profiling",
+   "questionId": "wall-cpu"
+  },
+  {
+   "termId": "d-load-17",
+   "topicId": "slo",
+   "questionId": "sli"
+  },
+  {
+   "termId": "d-load-18",
+   "topicId": "slo",
+   "questionId": "budget"
+  },
+  {
+   "termId": "d-load-19",
+   "topicId": "slo",
+   "questionId": "burn"
+  },
+  {
+   "termId": "d-store-10",
+   "topicId": "cache",
+   "questionId": "source"
+  },
+  {
+   "termId": "d-store-11",
+   "topicId": "cache",
+   "questionId": "key"
+  },
+  {
+   "termId": "d-store-12",
+   "topicId": "cache",
+   "questionId": "http-cache"
+  },
+  {
+   "termId": "d-store-13",
+   "topicId": "cache",
+   "questionId": "stampede"
+  },
+  {
+   "termId": "d-store-14",
+   "topicId": "cache",
+   "questionId": "cold"
+  },
+  {
+   "termId": "d-store-15",
+   "topicId": "cache",
+   "questionId": "stale-ok"
+  },
+  {
+   "termId": "d-net-42",
+   "topicId": "load-balancing",
+   "questionId": "algorithms"
+  },
+  {
+   "termId": "d-net-43",
+   "topicId": "load-balancing",
+   "questionId": "drain"
+  },
+  {
+   "termId": "d-net-44",
+   "topicId": "load-balancing",
+   "questionId": "sticky"
+  },
+  {
+   "termId": "d-net-45",
+   "topicId": "load-balancing",
+   "questionId": "client-ip"
+  },
+  {
+   "termId": "d-net-46",
+   "topicId": "cdn",
+   "questionId": "words"
+  },
+  {
+   "termId": "d-net-47",
+   "topicId": "cdn",
+   "questionId": "purge"
+  },
+  {
+   "termId": "d-net-48",
+   "topicId": "cdn",
+   "questionId": "vary"
+  },
+  {
+   "termId": "d-net-49",
+   "topicId": "cdn",
+   "questionId": "range"
+  },
+  {
+   "termId": "d-net-50",
+   "topicId": "cdn",
+   "questionId": "poison"
+  },
+  {
+   "termId": "d-net-51",
+   "topicId": "cdn",
+   "questionId": "near"
+  },
+  {
+   "termId": "d-net-52",
+   "topicId": "sockets",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-net-53",
+   "topicId": "sockets",
+   "questionId": "backlog"
+  },
+  {
+   "termId": "d-net-54",
+   "topicId": "sockets",
+   "questionId": "time-wait"
+  },
+  {
+   "termId": "d-net-55",
+   "topicId": "sockets",
+   "questionId": "close"
+  },
+  {
+   "termId": "d-net-56",
+   "topicId": "sockets",
+   "questionId": "out-ports"
+  },
+  {
+   "termId": "d-net-57",
+   "topicId": "sockets",
+   "questionId": "unix"
+  },
+  {
+   "termId": "d-net-58",
+   "topicId": "sockets",
+   "questionId": "slow-attack"
+  },
+  {
+   "termId": "d-net-59",
+   "topicId": "websocket",
+   "questionId": "heartbeat"
+  },
+  {
+   "termId": "d-net-60",
+   "topicId": "websocket",
+   "questionId": "close-codes"
+  },
+  {
+   "termId": "d-net-61",
+   "topicId": "websocket",
+   "questionId": "cursor"
   }
  ]
 }

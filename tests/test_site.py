@@ -6,7 +6,10 @@
 CHROME=/usr/bin/google-chrome — взять установленный Chrome вместо скачанного Chromium.
 """
 import os
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 
 import pytest
 from playwright.sync_api import sync_playwright
@@ -126,7 +129,8 @@ def test_translations_have_no_russian_left(lang):
     if lang == "ru":
         return
     import re
-    text = PAGES[lang].read_text(encoding="utf-8")
+    files = [PAGES[lang], *sorted((PAGES[lang].parent / "lessons").glob("*.js"))]
+    text = "\n".join(p.read_text(encoding="utf-8") for p in files)
     left = re.findall(r".{0,30}[ыэъЫЭЪёЁ].{0,30}", text)
     if lang == "en":
         left += re.findall(r".{0,30}[А-Яа-яІіЇїЄєҐґ].{0,30}", text)
@@ -512,7 +516,7 @@ def test_money_lab_request_response(page, url):
     for fragment, selector in [("#learning/bank/money", "#bp-lesson"), ("#catalog/money", "#kg-detail")]:
         page.goto(f"{url}{fragment}")
         f = page.locator(f"{selector} [data-money-lab]")
-        assert f.is_visible()
+        f.wait_for(state="visible")
         for amount, currency, expected in [
             ("30.00", "EUR", {"ok": True, "amount_minor": 3000, "currency": "EUR"}),
             ("10.005", "EUR", {"ok": False, "error": "invalid_scale"}),
@@ -622,8 +626,8 @@ def test_dictionary_canonical_links_and_return(page, url):
     assert page.locator("#d-db-4").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical a[data-go-id='kg-isolation']").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical small").count() == 0
-    # у балансировки пока только карта, без разбора
-    assert page.locator("#d-base-11 .tl-dict-canonical small").count() == 1
+    # у агентов пока только карта, без разбора
+    assert page.locator("#d-agent-0 .tl-dict-canonical small").count() == 1
     page.goto(f"{url}#learning/bank/transaction")
     practice = page.locator("#bp-lesson a[href$='examples/bank_transaction.py']")
     assert practice.is_visible()
@@ -680,4 +684,50 @@ def test_dictionary_practice_reveals_solution_separately(page, url):
             assert solution.is_visible() and answer in solution.inner_text()
             if selector == "#dlg-body":
                 page.keyboard.press("Escape")
+    assert page.errors == []
+
+
+@pytest.fixture(scope="session")
+def site():
+    # file:// Playwright перехватить не может, для обрыва связи нужен сервер
+    handler = partial(SimpleHTTPRequestHandler, directory=ROOT)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        yield f"http://127.0.0.1:{server.server_port}/"
+        server.shutdown()
+
+
+def test_lesson_texts_load_on_demand(page, site, lang):
+    url = site + PAGES[lang].relative_to(ROOT).as_posix()
+    lesson = page.locator("#kg-detail .tl-lesson")
+    loaded = []
+    page.on("request", lambda r: loaded.append(r.url) if "/lessons/" in r.url else None)
+    page.goto(f"{url}#dict")
+    page.wait_for_timeout(300)
+    assert loaded == [], "до открытия темы тексты не нужны"
+    # связь пропала: видно, что случилось, и повтор работает
+    page.route("**/lessons/*.js*", lambda r: r.abort())
+    page.goto(f"{url}#catalog/dns/what")
+    lesson.locator("[role=alert]").wait_for()
+    page.unroute("**/lessons/*.js*")
+    lesson.locator("[data-tl-retry]").click()
+    page.locator("#tl-dns--what").wait_for()
+    assert {u.split("/")[-1].split("?")[0] for u in loaded} == {"dns.js"}
+    assert page.errors == []
+
+
+def test_search_covers_lesson_answers(page, url):
+    import json
+    title = {}
+    for lesson in json.loads((ROOT / "src/data/topic-lessons.json").read_text())["lessons"]:
+        for q in (q for g in lesson["groups"] for q in g["questions"]):
+            title[f"kg-{lesson['topicId']}--{q['id']}"] = q
+    # слово есть только в ответе, в вопросе его нет
+    target = "kg-authn--passkey"
+    word = "WebAuthn"
+    assert word in title[target]["answer"] and word not in title[target]["question"]
+    page.fill("#q", word)
+    page.locator(f"#qres button[data-go-id='{target}']").click()
+    page.locator("#tl-authn--passkey").wait_for()
+    assert page.locator("#tl-authn--passkey").get_attribute("open") is not None
     assert page.errors == []

@@ -1,11 +1,24 @@
 /* Canonical explanatory lessons; a topic can exist in the graph before its lesson is authored. */
-const topicLessonData=/*@json topic-lessons*/null;
-const topicLessons=new Map(topicLessonData.lessons.map(l=>[l.topicId,l]));
+/* На странице лежит только список вопросов. Тексты — в lessons/<тема>.js, их грузит loadLesson. */
+const topicLessons=new Map(/*@json topic-lesson-index*/null.map(([id,v,questions])=>[id,{v,questions:new Map(questions)}]));
+const lessonTexts=new Map(),lessonLoads=new Map();
+// Тег script, а не fetch: страница работает и из файла на диске, без сервера.
+window.topicLesson=l=>lessonTexts.set(l.topicId,l);
+function loadLesson(id){
+ if(!lessonLoads.has(id))lessonLoads.set(id,new Promise((ok,fail)=>{
+  const s=document.createElement("script");
+  s.src=`lessons/${id}.js?v=${topicLessons.get(id).v}`;
+  s.onload=()=>{s.remove();ok()};
+  s.onerror=()=>{s.remove();lessonLoads.delete(id);fail(new Error(s.src))};
+  document.head.append(s);
+ }));
+ return lessonLoads.get(id);
+}
 function questionRelations(q){
  if(!q.related?.length)return "";
  return `<div class="tl-related">${q.related.map(r=>{
- const lesson=topicLessons.get(r.topic),target=lesson?.groups.flatMap(g=>g.questions).find(x=>x.id===r.question);
- return target?topicQuestionLink(r.topic,r.question,target.question):topicLessonLink(r.topic);
+ const title=topicLessons.get(r.topic)?.questions.get(r.question);
+ return title?topicQuestionLink(r.topic,r.question,title):topicLessonLink(r.topic);
  }).join(" · ")}</div>`;
 }
 const topicQuestionId=(topic,q)=>"tl-"+topic+"--"+q;
@@ -54,8 +67,9 @@ document.addEventListener("submit",e=>{
  f.querySelector("[data-money-feedback]").textContent=result.ok?`${"Принято:"} ${result.amount_minor} ${"минимальных единиц"} ${result.currency}.`:messages[result.error];
 });
 function renderTopicLesson(t){
- const l=topicLessons.get(t.id);
- if(!l)return `<p class="tl-unavailable">Пока есть только карта темы: полноценный разбор с вопросами ещё не написан.</p>`;
+ if(!topicLessons.has(t.id))return `<p class="tl-unavailable">Пока есть только карта темы: полноценный разбор с вопросами ещё не написан.</p>`;
+ const l=lessonTexts.get(t.id);
+ if(!l){fillLesson(t);return `<section class="tl-lesson" data-tl-wait="${t.id}"><p class="mut" role="status">Загружаю разбор…</p></section>`}
  const count=l.groups.reduce((n,g)=>n+g.questions.length,0);
  return `<section class="tl-lesson"><div class="tl-heading"><h4>Разбор темы · ${count} вопросов</h4><button type="button" data-tl-toggle aria-expanded="false">Раскрыть все ответы</button></div>
  <p class="mut">Читай по порядку или открой нужный вопрос. Затем реши задачи без подсказки.</p>
@@ -71,19 +85,43 @@ document.addEventListener("click",e=>{
  b.closest(".tl-lesson").querySelectorAll(".tl-question").forEach(d=>d.open=open);
  b.setAttribute("aria-expanded",String(open));b.textContent=open?"Свернуть ответы":"Раскрыть все ответы";
 });
+function fillLesson(t){
+ const place=()=>document.querySelector(`[data-tl-wait="${t.id}"]`);
+ loadLesson(t.id).then(()=>{const p=place();if(p)p.outerHTML=renderTopicLesson(t)},
+  ()=>{const p=place();if(p)p.innerHTML=`<p role="alert">Разбор не загрузился. Проверь связь.</p><p><button type="button" data-tl-retry="${t.id}">Попробовать ещё раз</button></p>`});
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-tl-retry]");if(!b)return;
+ b.closest("[data-tl-wait]").outerHTML=renderTopicLesson(knowledgeModel.topics.get(b.dataset.tlRetry));
+});
 function focusTopicQuestion(topic,q){
+ if(topicLessons.has(topic)&&!lessonTexts.has(topic)){
+  const hash=location.hash;
+  loadLesson(topic).then(()=>{if(location.hash===hash)focusTopicQuestion(topic,q)},()=>{});return;
+ }
  const node=el(topicQuestionId(topic,q));if(!node)return;
  if(node.tagName==="DETAILS")node.open=true;else if(node.querySelector("details"))node.querySelector("details").open=true;
  node.querySelector("summary")?.focus({preventScroll:true});node.scrollIntoView({block:"start"});
 }
 // Search actual answers, not merely titles, using the canonical topic/question address.
-for(const l of topicLessons.values()){
- const t=knowledgeModel.topics.get(l.topicId);
- for(const q of l.groups.flatMap(g=>g.questions)){
-  const x=q.question+" "+q.answer+" "+t.title;
-  IX.push({t:"catalog",id:"kg-"+t.id+"--"+q.id,n:q.question,x,lx:x.toLowerCase()});
- }
+// Before the texts arrive only the questions are searchable; the first typed letter loads the answers.
+const lessonIndex=new Map();
+for(const [topic,l] of topicLessons)for(const [q,n] of l.questions){
+ const x=n+" "+knowledgeModel.topics.get(topic).title,id="kg-"+topic+"--"+q,entry={t:"catalog",id,n,x,lx:x.toLowerCase()};
+ lessonIndex.set(id,entry);IX.push(entry);
 }
+el("q").addEventListener("input",()=>{
+ if(lessonSearch!=="idle")return;
+ lessonSearch="loading";
+ Promise.allSettled([...topicLessons.keys()].map(loadLesson)).then(rs=>{
+  for(const l of lessonTexts.values())for(const q of l.groups.flatMap(g=>g.questions)){
+   const entry=lessonIndex.get("kg-"+l.topicId+"--"+q.id);
+   entry.x=q.question+" "+q.answer+" "+knowledgeModel.topics.get(l.topicId).title;entry.lx=entry.x.toLowerCase();
+  }
+  lessonSearch=rs.every(r=>r.status==="fulfilled")?"ready":"idle";
+  if(!el("qres").hidden)qRun();
+ });
+},{capture:true});
 // In the dictionary, expose the concepts that were previously missing as direct links.
 el("dict-lesson-links").innerHTML=`<h3>Базовые понятия: прямые ответы</h3><div class="tl-links">${[
  ["data-representation","bit","Бит"],["data-representation","byte","Байт"],["data-representation","meaning","Кодирование"],["data-representation","unicode","Unicode / UTF-8"],["numeric-representation","float","Float"],["numeric-representation","decimal","Decimal"],["money","minor","Минимальные единицы"],["money","round-boundary","Округление"],["cpu","isa","ISA / машинный код"],["cpu","cores","Ядро CPU / SMT"],["memory","ram","RAM"],["memory","cpu-cache","Кеш CPU"],["memory","virtual","Виртуальная память"],["memory","pages","MMU / TLB"],["process","thread","Поток / Thread"],["process","program","Процесс / Process"],["process","syscall","Системный вызов / Syscall"],["persistent-storage","fsync","fsync"],["persistent-storage","wal","WAL"],["domain-model","what","Доменная модель"],["domain-model","invariant","Инвариант"],["domain-model","entity","Entity / Value object"],["state-machine","what","Конечный автомат"],["ledger","what","Ledger / денежный журнал"],["ledger","posting","Проводка"],["ledger","debit-credit","Debit / Credit"],["transactions","autocommit","Autocommit"],["transactions","savepoint","Savepoint"],["schema","constraints","CHECK / UNIQUE / NOT NULL"]
@@ -102,8 +140,8 @@ function dictionaryTermCanonicalHTML(id){
  const links=dictionaryLinksByTerm.get(id)||[];
  if(!links.length)return "";
  return `<div class="tl-dict-canonical"><b>Связанные темы и ответы</b><ul>${links.map(l=>{
-  const lesson=topicLessons.get(l.topicId),target=lesson?.groups.flatMap(g=>g.questions).find(q=>q.id===l.questionId);
-  return `<li>${target?topicQuestionLink(l.topicId,l.questionId,target.question):topicLessonLink(l.topicId)}${!lesson?` <small class="mut"> · Пока только карта темы</small>`:""}</li>`;
+  const lesson=topicLessons.get(l.topicId),title=lesson?.questions.get(l.questionId);
+  return `<li>${title?topicQuestionLink(l.topicId,l.questionId,title):topicLessonLink(l.topicId)}${!lesson?` <small class="mut"> · Пока только карта темы</small>`:""}</li>`;
  }).join("")}</ul></div>`;
 }
 function dictionaryTopicTermsHTML(topic){

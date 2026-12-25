@@ -604,7 +604,10 @@
    "topicId": "latency-throughput",
    "termIds": [
     "d-base-12",
-    "d-base-13"
+    "d-base-13",
+    "d-load-7",
+    "d-load-8",
+    "d-load-10"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -624,7 +627,11 @@
     "d-base-14",
     "d-db-10",
     "d-db-12",
-    "d-ops-9"
+    "d-ops-9",
+    "d-load-9",
+    "d-load-11",
+    "d-load-12",
+    "d-load-13"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -668,7 +675,13 @@
     "d-queue-4",
     "d-queue-5",
     "d-queue-6",
-    "d-queue-7"
+    "d-queue-7",
+    "d-store-10",
+    "d-store-11",
+    "d-store-12",
+    "d-store-13",
+    "d-store-14",
+    "d-store-15"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -686,7 +699,11 @@
     "d-base-10",
     "d-base-11",
     "d-net-15",
-    "d-ops-9"
+    "d-ops-9",
+    "d-net-42",
+    "d-net-43",
+    "d-net-44",
+    "d-net-45"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -731,7 +748,13 @@
   {
    "topicId": "cdn",
    "termIds": [
-    "d-net-31"
+    "d-net-31",
+    "d-net-46",
+    "d-net-47",
+    "d-net-48",
+    "d-net-49",
+    "d-net-50",
+    "d-net-51"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -740,7 +763,10 @@
   {
    "topicId": "websocket",
    "termIds": [
-    "d-net-27"
+    "d-net-27",
+    "d-net-59",
+    "d-net-60",
+    "d-net-61"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1075,7 +1101,10 @@
   {
    "topicId": "slo",
    "termIds": [
-    "d-base-15"
+    "d-base-15",
+    "d-load-17",
+    "d-load-18",
+    "d-load-19"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1444,7 +1473,14 @@
   {
    "topicId": "sockets",
    "termIds": [
-    "d-net-4"
+    "d-net-4",
+    "d-net-52",
+    "d-net-53",
+    "d-net-54",
+    "d-net-55",
+    "d-net-56",
+    "d-net-57",
+    "d-net-58"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1479,19 +1515,28 @@
   },
   {
    "topicId": "probability",
-   "termIds": [],
+   "termIds": [
+    "d-load-3",
+    "d-load-4",
+    "d-load-5",
+    "d-load-6"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-base-13"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "estimation",
-   "termIds": [],
+   "termIds": [
+    "d-load-0",
+    "d-load-1",
+    "d-load-2"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "requirements",
@@ -1604,7 +1649,10 @@
    "termIds": [
     "d-base-14",
     "d-db-19",
-    "d-db-9"
+    "d-db-9",
+    "d-load-14",
+    "d-load-15",
+    "d-load-16"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
