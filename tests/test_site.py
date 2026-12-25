@@ -506,7 +506,7 @@ def test_question_first_lessons_and_direct_links(page, url):
     page.reload()
     q = page.locator("#tl-data-representation--byte")
     assert q.get_attribute("open") is not None and q.is_visible()
-    page.goto(f"{url}#catalog/crdt-ot")
+    page.goto(f"{url}#catalog/agents")
     assert page.locator("#kg-detail .tl-unavailable").is_visible()
     assert page.errors == []
 
