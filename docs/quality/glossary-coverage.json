@@ -295,7 +295,12 @@
     "d-db-32",
     "d-db-6",
     "d-db-7",
-    "d-db-9"
+    "d-db-9",
+    "d-db-33",
+    "d-db-34",
+    "d-db-35",
+    "d-db-36",
+    "d-db-37"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -310,7 +315,12 @@
   {
    "topicId": "index",
    "termIds": [
-    "d-db-2"
+    "d-db-2",
+    "d-db-38",
+    "d-db-39",
+    "d-db-40",
+    "d-db-41",
+    "d-db-42"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -406,7 +416,13 @@
    "topicId": "replication",
    "termIds": [
     "d-db-17",
-    "d-db-25"
+    "d-db-25",
+    "d-db-43",
+    "d-db-44",
+    "d-db-45",
+    "d-db-46",
+    "d-db-47",
+    "d-db-48"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -418,7 +434,12 @@
    "topicId": "partitioning",
    "termIds": [
     "d-db-18",
-    "d-db-24"
+    "d-db-24",
+    "d-db-49",
+    "d-db-50",
+    "d-db-51",
+    "d-db-52",
+    "d-db-53"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -432,7 +453,16 @@
     "d-db-26",
     "d-db-27",
     "d-migr-4",
-    "d-patterns-14"
+    "d-patterns-14",
+    "d-db-54",
+    "d-db-55",
+    "d-db-56",
+    "d-db-57",
+    "d-db-58",
+    "d-db-59",
+    "d-db-60",
+    "d-db-61",
+    "d-db-62"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -669,7 +699,12 @@
   {
    "topicId": "object-storage",
    "termIds": [
-    "d-ops-11"
+    "d-ops-11",
+    "d-store-0",
+    "d-store-1",
+    "d-store-2",
+    "d-store-3",
+    "d-store-4"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -847,7 +882,12 @@
     "d-sec-2",
     "d-sec-6",
     "d-sec-7",
-    "d-sec-9"
+    "d-sec-9",
+    "d-sec-24",
+    "d-sec-25",
+    "d-sec-26",
+    "d-sec-27",
+    "d-sec-28"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -885,7 +925,12 @@
     "d-sec-1",
     "d-sec-3",
     "d-sec-4",
-    "d-sec-5"
+    "d-sec-5",
+    "d-sec-30",
+    "d-sec-31",
+    "d-sec-32",
+    "d-sec-33",
+    "d-sec-34"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -896,7 +941,13 @@
   {
    "topicId": "oidc",
    "termIds": [
-    "d-sec-8"
+    "d-sec-8",
+    "d-sec-29",
+    "d-sec-35",
+    "d-sec-36",
+    "d-sec-37",
+    "d-sec-38",
+    "d-sec-39"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -908,7 +959,8 @@
    "topicId": "tenant-isolation",
    "termIds": [
     "d-sec-21",
-    "d-sec-22"
+    "d-sec-22",
+    "d-sec-40"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1364,10 +1416,16 @@
   },
   {
    "topicId": "filesystem",
-   "termIds": [],
+   "termIds": [
+    "d-store-5",
+    "d-store-6",
+    "d-store-7",
+    "d-store-8",
+    "d-store-9"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "network-layers",
@@ -1612,7 +1670,18 @@
    "termIds": [
     "d-sec-1",
     "d-sec-19",
-    "d-sec-3"
+    "d-sec-3",
+    "d-web-0",
+    "d-web-1",
+    "d-web-2",
+    "d-web-3",
+    "d-web-4",
+    "d-web-5",
+    "d-web-6",
+    "d-web-7",
+    "d-web-8",
+    "d-web-9",
+    "d-web-10"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
