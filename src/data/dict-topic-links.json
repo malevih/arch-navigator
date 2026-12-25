@@ -2798,6 +2798,181 @@
    "termId": "d-geo-7",
    "topicId": "geospatial",
    "questionId": "snap"
+  },
+  {
+   "termId": "d-sync-0",
+   "topicId": "time-order",
+   "questionId": "utc"
+  },
+  {
+   "termId": "d-sync-1",
+   "topicId": "time-order",
+   "questionId": "two-clocks"
+  },
+  {
+   "termId": "d-sync-2",
+   "topicId": "time-order",
+   "questionId": "sync"
+  },
+  {
+   "termId": "d-sync-3",
+   "topicId": "time-order",
+   "questionId": "lamport"
+  },
+  {
+   "termId": "d-sync-4",
+   "topicId": "time-order",
+   "questionId": "vector"
+  },
+  {
+   "termId": "d-sync-5",
+   "topicId": "time-order",
+   "questionId": "lease"
+  },
+  {
+   "termId": "d-sync-6",
+   "topicId": "state-sync",
+   "questionId": "snapshot-changes"
+  },
+  {
+   "termId": "d-sync-7",
+   "topicId": "state-sync",
+   "questionId": "authority"
+  },
+  {
+   "termId": "d-sync-8",
+   "topicId": "state-sync",
+   "questionId": "restore-epoch"
+  },
+  {
+   "termId": "d-sync-9",
+   "topicId": "state-sync",
+   "questionId": "presence"
+  },
+  {
+   "termId": "d-sync-10",
+   "topicId": "crdt-ot",
+   "questionId": "convergence"
+  },
+  {
+   "termId": "d-sync-11",
+   "topicId": "crdt-ot",
+   "questionId": "ot-idea"
+  },
+  {
+   "termId": "d-sync-12",
+   "topicId": "realtime-loop",
+   "questionId": "tick"
+  },
+  {
+   "termId": "d-sync-13",
+   "topicId": "realtime-loop",
+   "questionId": "fps"
+  },
+  {
+   "termId": "d-sync-14",
+   "topicId": "realtime-loop",
+   "questionId": "between"
+  },
+  {
+   "termId": "d-sync-15",
+   "topicId": "realtime-loop",
+   "questionId": "predict"
+  },
+  {
+   "termId": "d-sync-16",
+   "topicId": "realtime-loop",
+   "questionId": "lockstep"
+  },
+  {
+   "termId": "d-ui-0",
+   "topicId": "client-state",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-ui-1",
+   "topicId": "client-state",
+   "questionId": "optimistic"
+  },
+  {
+   "termId": "d-ui-2",
+   "topicId": "client-state",
+   "questionId": "debounce"
+  },
+  {
+   "termId": "d-ui-3",
+   "topicId": "client-state",
+   "questionId": "where-keep"
+  },
+  {
+   "termId": "d-ui-4",
+   "topicId": "client-state",
+   "questionId": "offline"
+  },
+  {
+   "termId": "d-ui-5",
+   "topicId": "browser-render",
+   "questionId": "dom"
+  },
+  {
+   "termId": "d-ui-6",
+   "topicId": "browser-render",
+   "questionId": "css"
+  },
+  {
+   "termId": "d-ui-7",
+   "topicId": "browser-render",
+   "questionId": "layout"
+  },
+  {
+   "termId": "d-ui-8",
+   "topicId": "browser-render",
+   "questionId": "main-thread"
+  },
+  {
+   "termId": "d-ui-9",
+   "topicId": "browser-render",
+   "questionId": "worker"
+  },
+  {
+   "termId": "d-ui-10",
+   "topicId": "browser-render",
+   "questionId": "raf"
+  },
+  {
+   "termId": "d-ui-11",
+   "topicId": "browser-render",
+   "questionId": "server-html"
+  },
+  {
+   "termId": "d-ui-12",
+   "topicId": "browser-render",
+   "questionId": "jump"
+  },
+  {
+   "termId": "d-ui-13",
+   "topicId": "accessibility",
+   "questionId": "focus"
+  },
+  {
+   "termId": "d-ui-14",
+   "topicId": "accessibility",
+   "questionId": "reader"
+  },
+  {
+   "termId": "d-ui-15",
+   "topicId": "accessibility",
+   "questionId": "name"
+  },
+  {
+   "termId": "d-ui-16",
+   "topicId": "accessibility",
+   "questionId": "aria"
+  },
+  {
+   "termId": "d-ui-17",
+   "topicId": "accessibility",
+   "questionId": "contrast"
   }
  ]
 }

@@ -804,20 +804,28 @@
   },
   {
    "topicId": "state-sync",
-   "termIds": [],
+   "termIds": [
+    "d-sync-6",
+    "d-sync-7",
+    "d-sync-8",
+    "d-sync-9"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-net-27",
     "d-patterns-14"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "crdt-ot",
-   "termIds": [],
+   "termIds": [
+    "d-sync-10",
+    "d-sync-11"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "inverted-index",
@@ -1584,10 +1592,17 @@
   },
   {
    "topicId": "time-order",
-   "termIds": [],
+   "termIds": [
+    "d-sync-0",
+    "d-sync-1",
+    "d-sync-2",
+    "d-sync-3",
+    "d-sync-4",
+    "d-sync-5"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "probability",
@@ -1800,17 +1815,31 @@
   },
   {
    "topicId": "client-state",
-   "termIds": [],
+   "termIds": [
+    "d-ui-0",
+    "d-ui-1",
+    "d-ui-2",
+    "d-ui-3",
+    "d-ui-4"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-base-1"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "browser-render",
    "termIds": [
-    "d-net-6"
+    "d-net-6",
+    "d-ui-5",
+    "d-ui-6",
+    "d-ui-7",
+    "d-ui-8",
+    "d-ui-9",
+    "d-ui-10",
+    "d-ui-11",
+    "d-ui-12"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1842,17 +1871,29 @@
   },
   {
    "topicId": "realtime-loop",
-   "termIds": [],
+   "termIds": [
+    "d-sync-12",
+    "d-sync-13",
+    "d-sync-14",
+    "d-sync-15",
+    "d-sync-16"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "accessibility",
-   "termIds": [],
+   "termIds": [
+    "d-ui-13",
+    "d-ui-14",
+    "d-ui-15",
+    "d-ui-16",
+    "d-ui-17"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "ml-training",
