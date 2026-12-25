@@ -9,13 +9,15 @@
  "topics": [
   {
    "topicId": "cpu",
-   "termIds": [],
+   "termIds": [
+    "d-base-14"
+   ],
    "aliasQuestionIds": [
     "isa",
     "cores"
    ],
    "relatedCandidates": [],
-   "status": "alias-only"
+   "status": "linked"
   },
   {
    "topicId": "memory",
@@ -591,10 +593,14 @@
   },
   {
    "topicId": "saga",
-   "termIds": [],
+   "termIds": [
+    "d-db-5",
+    "d-db-53",
+    "d-queue-15"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "reconciliation",
@@ -1121,14 +1127,19 @@
   },
   {
    "topicId": "fault-domains",
-   "termIds": [],
+   "termIds": [
+    "d-db-48",
+    "d-db-57",
+    "d-load-12",
+    "d-ops-13"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-agent-10",
     "d-agent-8",
     "d-base-11"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "backup",
@@ -1384,23 +1395,26 @@
   },
   {
    "topicId": "numeric-representation",
-   "termIds": [],
+   "termIds": [
+    "d-net-12"
+   ],
    "aliasQuestionIds": [
     "float",
     "decimal"
    ],
    "relatedCandidates": [
-    "d-llm-8",
-    "d-net-12"
+    "d-llm-8"
    ],
-   "status": "alias-only"
+   "status": "linked"
   },
   {
    "topicId": "control-flow",
-   "termIds": [],
+   "termIds": [
+    "d-queue-13"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "types-state",
