@@ -216,7 +216,8 @@
   },
   {
    "termId": "d-base-1",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "layers"
   },
   {
    "termId": "d-base-3",
@@ -230,7 +231,8 @@
   },
   {
    "termId": "d-base-6",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "split-or-not"
   },
   {
    "termId": "d-base-6",
@@ -238,7 +240,8 @@
   },
   {
    "termId": "d-base-7",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "function-class"
   },
   {
    "termId": "d-base-8",
@@ -353,7 +356,8 @@
   },
   {
    "termId": "d-net-12",
-   "topicId": "serialization"
+   "topicId": "serialization",
+   "questionId": "json"
   },
   {
    "termId": "d-net-13",
@@ -396,7 +400,8 @@
   },
   {
    "termId": "d-net-18",
-   "topicId": "serialization"
+   "topicId": "serialization",
+   "questionId": "formats"
   },
   {
    "termId": "d-net-18",
@@ -412,7 +417,8 @@
   },
   {
    "termId": "d-net-20",
-   "topicId": "serialization"
+   "topicId": "serialization",
+   "questionId": "protobuf"
   },
   {
    "termId": "d-net-21",
@@ -424,7 +430,8 @@
   },
   {
    "termId": "d-net-22",
-   "topicId": "serialization"
+   "topicId": "serialization",
+   "questionId": "formats"
   },
   {
    "termId": "d-net-23",
@@ -463,7 +470,8 @@
   },
   {
    "termId": "d-net-30",
-   "topicId": "serialization"
+   "topicId": "serialization",
+   "questionId": "half-file"
   },
   {
    "termId": "d-net-31",
@@ -500,7 +508,8 @@
   },
   {
    "termId": "d-db-8",
-   "topicId": "api-evolution"
+   "topicId": "api-evolution",
+   "questionId": "db-too"
   },
   {
    "termId": "d-db-9",
@@ -700,19 +709,23 @@
   },
   {
    "termId": "d-patterns-0",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "layers"
   },
   {
    "termId": "d-patterns-1",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "layers"
   },
   {
    "termId": "d-patterns-2",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "layers"
   },
   {
    "termId": "d-patterns-3",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "direction"
   },
   {
    "termId": "d-patterns-4",
@@ -720,11 +733,13 @@
   },
   {
    "termId": "d-patterns-4",
-   "topicId": "serialization"
+   "topicId": "serialization",
+   "questionId": "convert"
   },
   {
    "termId": "d-patterns-5",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "direction"
   },
   {
    "termId": "d-patterns-6",
@@ -732,7 +747,8 @@
   },
   {
    "termId": "d-patterns-7",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "adapter"
   },
   {
    "termId": "d-patterns-8",
@@ -740,7 +756,8 @@
   },
   {
    "termId": "d-patterns-9",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "invert"
   },
   {
    "termId": "d-patterns-10",
@@ -758,7 +775,8 @@
   },
   {
    "termId": "d-patterns-13",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "layers"
   },
   {
    "termId": "d-patterns-14",
@@ -767,7 +785,8 @@
   },
   {
    "termId": "d-patterns-15",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "cohesion"
   },
   {
    "termId": "d-patterns-16",
@@ -834,51 +853,63 @@
   },
   {
    "termId": "d-test-0",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "unit"
   },
   {
    "termId": "d-test-1",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "integration"
   },
   {
    "termId": "d-test-2",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "e2e"
   },
   {
    "termId": "d-test-3",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "pyramid"
   },
   {
    "termId": "d-test-4",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "run"
   },
   {
    "termId": "d-test-5",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "fixture"
   },
   {
    "termId": "d-test-6",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "double"
   },
   {
    "termId": "d-test-7",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "boundary-values"
   },
   {
    "termId": "d-test-8",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "coverage"
   },
   {
    "termId": "d-test-9",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "ci"
   },
   {
    "termId": "d-test-10",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "why"
   },
   {
    "termId": "d-test-11",
-   "topicId": "testing"
+   "topicId": "testing",
+   "questionId": "tdd"
   },
   {
    "termId": "d-sec-1",
@@ -1273,7 +1304,8 @@
   },
   {
    "termId": "d-migr-1",
-   "topicId": "boundaries"
+   "topicId": "boundaries",
+   "questionId": "legacy"
   },
   {
    "termId": "d-migr-1",
@@ -1281,7 +1313,8 @@
   },
   {
    "termId": "d-migr-2",
-   "topicId": "api-evolution"
+   "topicId": "api-evolution",
+   "questionId": "db-too"
   },
   {
    "termId": "d-migr-3",
