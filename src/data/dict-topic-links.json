@@ -1209,27 +1209,33 @@
   },
   {
    "termId": "d-rag-3",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "candidates"
   },
   {
    "termId": "d-rag-4",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "hybrid"
   },
   {
    "termId": "d-rag-5",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "what"
   },
   {
    "termId": "d-rag-6",
-   "topicId": "inverted-index"
+   "topicId": "inverted-index",
+   "questionId": "what"
   },
   {
    "termId": "d-rag-7",
-   "topicId": "inverted-index"
+   "topicId": "inverted-index",
+   "questionId": "vs-db-index"
   },
   {
    "termId": "d-rag-8",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "rerank"
   },
   {
    "termId": "d-rag-9",
@@ -1237,7 +1243,8 @@
   },
   {
    "termId": "d-rag-9",
-   "topicId": "index-freshness"
+   "topicId": "index-freshness",
+   "questionId": "path"
   },
   {
    "termId": "d-rag-10",
@@ -1249,7 +1256,8 @@
   },
   {
    "termId": "d-rag-12",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "metric"
   },
   {
    "termId": "d-rag-12",
@@ -2625,6 +2633,346 @@
    "termId": "d-ops-25",
    "topicId": "deployment",
    "questionId": "drift"
+  },
+  {
+   "termId": "d-algo-16",
+   "topicId": "trees-graphs",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-algo-17",
+   "topicId": "trees-graphs",
+   "questionId": "weight"
+  },
+  {
+   "termId": "d-algo-18",
+   "topicId": "trees-graphs",
+   "questionId": "store"
+  },
+  {
+   "termId": "d-algo-19",
+   "topicId": "trees-graphs",
+   "questionId": "bfs"
+  },
+  {
+   "termId": "d-algo-20",
+   "topicId": "trees-graphs",
+   "questionId": "dfs"
+  },
+  {
+   "termId": "d-algo-21",
+   "topicId": "trees-graphs",
+   "questionId": "fastest"
+  },
+  {
+   "termId": "d-algo-22",
+   "topicId": "trees-graphs",
+   "questionId": "topo"
+  },
+  {
+   "termId": "d-algo-23",
+   "topicId": "trees-graphs",
+   "questionId": "many-stops"
+  },
+  {
+   "termId": "d-rag-13",
+   "topicId": "inverted-index",
+   "questionId": "words"
+  },
+  {
+   "termId": "d-rag-14",
+   "topicId": "inverted-index",
+   "questionId": "analysis"
+  },
+  {
+   "termId": "d-rag-15",
+   "topicId": "inverted-index",
+   "questionId": "stem"
+  },
+  {
+   "termId": "d-rag-16",
+   "topicId": "inverted-index",
+   "questionId": "stop-words"
+  },
+  {
+   "termId": "d-rag-17",
+   "topicId": "inverted-index",
+   "questionId": "synonyms"
+  },
+  {
+   "termId": "d-rag-18",
+   "topicId": "inverted-index",
+   "questionId": "typo"
+  },
+  {
+   "termId": "d-rag-19",
+   "topicId": "inverted-index",
+   "questionId": "segments"
+  },
+  {
+   "termId": "d-rag-20",
+   "topicId": "index-freshness",
+   "questionId": "refresh"
+  },
+  {
+   "termId": "d-rag-21",
+   "topicId": "index-freshness",
+   "questionId": "rebuild"
+  },
+  {
+   "termId": "d-rag-22",
+   "topicId": "index-freshness",
+   "questionId": "version"
+  },
+  {
+   "termId": "d-rag-23",
+   "topicId": "index-freshness",
+   "questionId": "delete-order"
+  },
+  {
+   "termId": "d-rag-24",
+   "topicId": "ranking",
+   "questionId": "relevance"
+  },
+  {
+   "termId": "d-rag-25",
+   "topicId": "ranking",
+   "questionId": "idf"
+  },
+  {
+   "termId": "d-rag-26",
+   "topicId": "ranking",
+   "questionId": "bm25"
+  },
+  {
+   "termId": "d-rag-27",
+   "topicId": "ranking",
+   "questionId": "ndcg"
+  },
+  {
+   "termId": "d-rag-28",
+   "topicId": "ranking",
+   "questionId": "ndcg"
+  },
+  {
+   "termId": "d-rag-29",
+   "topicId": "ranking",
+   "questionId": "hybrid"
+  },
+  {
+   "termId": "d-geo-0",
+   "topicId": "geospatial",
+   "questionId": "lat-lon"
+  },
+  {
+   "termId": "d-geo-1",
+   "topicId": "geospatial",
+   "questionId": "crs"
+  },
+  {
+   "termId": "d-geo-2",
+   "topicId": "geospatial",
+   "questionId": "distance"
+  },
+  {
+   "termId": "d-geo-3",
+   "topicId": "geospatial",
+   "questionId": "spatial-index"
+  },
+  {
+   "termId": "d-geo-4",
+   "topicId": "geospatial",
+   "questionId": "grid"
+  },
+  {
+   "termId": "d-geo-5",
+   "topicId": "geospatial",
+   "questionId": "zone"
+  },
+  {
+   "termId": "d-geo-6",
+   "topicId": "geospatial",
+   "questionId": "geocode"
+  },
+  {
+   "termId": "d-geo-7",
+   "topicId": "geospatial",
+   "questionId": "snap"
+  },
+  {
+   "termId": "d-sync-0",
+   "topicId": "time-order",
+   "questionId": "utc"
+  },
+  {
+   "termId": "d-sync-1",
+   "topicId": "time-order",
+   "questionId": "two-clocks"
+  },
+  {
+   "termId": "d-sync-2",
+   "topicId": "time-order",
+   "questionId": "sync"
+  },
+  {
+   "termId": "d-sync-3",
+   "topicId": "time-order",
+   "questionId": "lamport"
+  },
+  {
+   "termId": "d-sync-4",
+   "topicId": "time-order",
+   "questionId": "vector"
+  },
+  {
+   "termId": "d-sync-5",
+   "topicId": "time-order",
+   "questionId": "lease"
+  },
+  {
+   "termId": "d-sync-6",
+   "topicId": "state-sync",
+   "questionId": "snapshot-changes"
+  },
+  {
+   "termId": "d-sync-7",
+   "topicId": "state-sync",
+   "questionId": "authority"
+  },
+  {
+   "termId": "d-sync-8",
+   "topicId": "state-sync",
+   "questionId": "restore-epoch"
+  },
+  {
+   "termId": "d-sync-9",
+   "topicId": "state-sync",
+   "questionId": "presence"
+  },
+  {
+   "termId": "d-sync-10",
+   "topicId": "crdt-ot",
+   "questionId": "convergence"
+  },
+  {
+   "termId": "d-sync-11",
+   "topicId": "crdt-ot",
+   "questionId": "ot-idea"
+  },
+  {
+   "termId": "d-sync-12",
+   "topicId": "realtime-loop",
+   "questionId": "tick"
+  },
+  {
+   "termId": "d-sync-13",
+   "topicId": "realtime-loop",
+   "questionId": "fps"
+  },
+  {
+   "termId": "d-sync-14",
+   "topicId": "realtime-loop",
+   "questionId": "between"
+  },
+  {
+   "termId": "d-sync-15",
+   "topicId": "realtime-loop",
+   "questionId": "predict"
+  },
+  {
+   "termId": "d-sync-16",
+   "topicId": "realtime-loop",
+   "questionId": "lockstep"
+  },
+  {
+   "termId": "d-ui-0",
+   "topicId": "client-state",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-ui-1",
+   "topicId": "client-state",
+   "questionId": "optimistic"
+  },
+  {
+   "termId": "d-ui-2",
+   "topicId": "client-state",
+   "questionId": "debounce"
+  },
+  {
+   "termId": "d-ui-3",
+   "topicId": "client-state",
+   "questionId": "where-keep"
+  },
+  {
+   "termId": "d-ui-4",
+   "topicId": "client-state",
+   "questionId": "offline"
+  },
+  {
+   "termId": "d-ui-5",
+   "topicId": "browser-render",
+   "questionId": "dom"
+  },
+  {
+   "termId": "d-ui-6",
+   "topicId": "browser-render",
+   "questionId": "css"
+  },
+  {
+   "termId": "d-ui-7",
+   "topicId": "browser-render",
+   "questionId": "layout"
+  },
+  {
+   "termId": "d-ui-8",
+   "topicId": "browser-render",
+   "questionId": "main-thread"
+  },
+  {
+   "termId": "d-ui-9",
+   "topicId": "browser-render",
+   "questionId": "worker"
+  },
+  {
+   "termId": "d-ui-10",
+   "topicId": "browser-render",
+   "questionId": "raf"
+  },
+  {
+   "termId": "d-ui-11",
+   "topicId": "browser-render",
+   "questionId": "server-html"
+  },
+  {
+   "termId": "d-ui-12",
+   "topicId": "browser-render",
+   "questionId": "jump"
+  },
+  {
+   "termId": "d-ui-13",
+   "topicId": "accessibility",
+   "questionId": "focus"
+  },
+  {
+   "termId": "d-ui-14",
+   "topicId": "accessibility",
+   "questionId": "reader"
+  },
+  {
+   "termId": "d-ui-15",
+   "topicId": "accessibility",
+   "questionId": "name"
+  },
+  {
+   "termId": "d-ui-16",
+   "topicId": "accessibility",
+   "questionId": "aria"
+  },
+  {
+   "termId": "d-ui-17",
+   "topicId": "accessibility",
+   "questionId": "contrast"
   }
  ]
 }
