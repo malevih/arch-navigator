@@ -14052,5 +14052,9 @@
  "Позвонить на кухню напрямую, минуя официанта с его правилами.": "Calling the kitchen directly, bypassing the waiter and his rules.",
  "Заголовок, после которого браузер сам открывает сайт только по HTTPS, даже если набрали http.": "A header after which the browser itself opens the site only over HTTPS, even if you typed http.",
  "После первого захода по HTTPS не даёт увести человека на http. Самый первый заход не защищён, если сайта нет в списке, вшитом в браузер. Начинают с короткого срока: пока он идёт, вернуться на HTTP не выйдет.": "After the first visit over HTTPS, it does not let anyone divert the person to http. The very first visit is not protected unless the site is in the list built into the browser. Start with a short period: while it lasts, you cannot go back to HTTP.",
- "Запомнил: в этот дом входят только через охраняемую дверь.": "It remembered: this house is entered only through the guarded door."
+ "Запомнил: в этот дом входят только через охраняемую дверь.": "It remembered: this house is entered only through the guarded door.",
+ "\"><p class=\"mut\" role=\"status\">Загружаю разбор…</p></section>": "\"><p class=\"mut\" role=\"status\">Loading the lesson…</p></section>",
+ "\">Попробовать ещё раз</button></p>": "\">Try again</button></p>",
+ "<li class=\"more\" role=\"status\">Ищу ещё в ответах разборов…</li>": "<li class=\"more\" role=\"status\">Still searching the lesson answers…</li>",
+ "<p role=\"alert\">Разбор не загрузился. Проверь связь.</p><p><button type=\"button\" data-tl-retry=\"": "<p role=\"alert\">The lesson did not load. Check your connection.</p><p><button type=\"button\" data-tl-retry=\""
 }

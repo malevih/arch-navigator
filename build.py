@@ -9,10 +9,14 @@
 - src/styles/*.css  — стили, склеиваются по порядку имён
 - src/js/*.js       — логика, склеивается и оборачивается в один блок { }
 - src/data/*.json   — данные; в js на их месте /*@json имя*/null
+- src/data/topic-lessons.json на страницу не попадает: туда идёт только список вопросов
+  (/*@json topic-lesson-index*/null), а каждый разбор собирается в lessons/<тема>.js рядом
+  со страницей и грузится, когда тему открыли
 - src/data/*.js     — данные с функциями; в js на их месте /*@js имя*/null
 - src/i18n/en.json, uk.json — переводы: {"русская строка": "перевод"}.
   Исходный язык — русский. Строки в JS разбирает tools/i18n.js (нужен Node и npm install).
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -95,6 +99,14 @@ def build(lang: str):
         template = localize_html(template, tr)
         # русские комментарии в стилях переведённым версиям не нужны
         styles = re.sub(r"/\*[^*]*[А-Яа-яЁё][^*]*\*/\n?", "", styles)
+    lessons, index = {}, []
+    for l in data_json["topic-lessons"]["lessons"]:
+        text = "topicLesson(" + json.dumps(l, ensure_ascii=False, separators=(",", ":")) + ");\n"
+        lessons[l["topicId"] + ".js"] = text
+        # версия в адресе, чтобы браузер не взял из кеша текст от прежней страницы
+        index.append([l["topicId"], hashlib.sha256(text.encode()).hexdigest()[:8],
+                      [[q["id"], q["question"]] for g in l["groups"] for q in g["questions"]]])
+    data_json["topic-lesson-index"] = index
     template = re.sub(r'<html lang="[a-z]+"', f'<html lang="{LANGS[lang]["html"]}"', template, count=1)
 
     def json_data(m):
@@ -108,7 +120,7 @@ def build(lang: str):
         if template.count(mark) != 1:
             sys.exit(f"В template.html должна быть ровно одна метка {mark}")
     html = template.replace("/*@styles*/", styles).replace("/*@scripts*/", "{\n" + js + "}\n")
-    return html, missing
+    return html, lessons, missing
 
 
 def all_strings():
@@ -136,18 +148,25 @@ def main():
     check = "--check" in sys.argv
     failed = False
     for lang, cfg in LANGS.items():
-        html, missing = build(lang)
+        html, lessons, missing = build(lang)
         out = cfg["out"]
+        folder = out.parent / "lessons"
+        files = {out: html, **{folder / name: text for name, text in lessons.items()}}
+        extra = set(folder.glob("*")) - set(files)
         if missing:
             print(f"{lang}: нет перевода у {len(missing)} строк (python build.py --todo)")
             failed |= check
         if check:
-            if not out.exists() or read(out) != html:
-                print(f"{out.relative_to(ROOT)} не совпадает с src/. Запусти: python build.py")
-                failed = True
+            stale = sorted(extra) + [p for p, text in files.items() if not p.exists() or read(p) != text]
+            for p in stale:
+                print(f"{p.relative_to(ROOT)} не совпадает с src/. Запусти: python build.py")
+            failed |= bool(stale)
             continue
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(html, encoding="utf-8")
+        folder.mkdir(parents=True, exist_ok=True)
+        for p in extra:
+            p.unlink()
+        for p, text in files.items():
+            p.write_text(text, encoding="utf-8")
         print(f"{lang}: {out.relative_to(ROOT)}, {len(html.encode('utf-8')) // 1024} КБ")
     if failed:
         sys.exit(1)

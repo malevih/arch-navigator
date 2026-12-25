@@ -11,6 +11,7 @@ src/
   i18n/            переводы: en.json, uk.json — «русская строка → перевод»
 tools/i18n.js      находит и заменяет строки в JS (через acorn)
 build.py           собирает index.html, en/index.html, uk/index.html
+lessons/           тексты разборов, по файлу на тему (также en/lessons, uk/lessons); собирает build.py, страница грузит их при открытии темы или поиске
 tests/             проверки в браузере для всех трёх языков
 ```
 
