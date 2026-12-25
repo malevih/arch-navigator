@@ -87,7 +87,8 @@
   },
   {
    "termId": "d-db-12",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "db-row"
   },
   {
    "termId": "d-db-14",
@@ -251,7 +252,8 @@
   },
   {
    "termId": "d-base-10",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "scale-up-out"
   },
   {
    "termId": "d-base-11",
@@ -259,23 +261,28 @@
   },
   {
    "termId": "d-base-12",
-   "topicId": "latency-throughput"
+   "topicId": "latency-throughput",
+   "questionId": "difference"
   },
   {
    "termId": "d-base-13",
-   "topicId": "latency-throughput"
+   "topicId": "latency-throughput",
+   "questionId": "p-names"
   },
   {
    "termId": "d-base-14",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "bottleneck"
   },
   {
    "termId": "d-base-14",
-   "topicId": "profiling"
+   "topicId": "profiling",
+   "questionId": "steps"
   },
   {
    "termId": "d-base-15",
-   "topicId": "slo"
+   "topicId": "slo",
+   "questionId": "sla"
   },
   {
    "termId": "d-net-0",
@@ -489,11 +496,13 @@
   },
   {
    "termId": "d-db-9",
-   "topicId": "profiling"
+   "topicId": "profiling",
+   "questionId": "n-plus-one"
   },
   {
    "termId": "d-db-10",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "next-link"
   },
   {
    "termId": "d-db-13",
@@ -514,7 +523,8 @@
   },
   {
    "termId": "d-db-19",
-   "topicId": "profiling"
+   "topicId": "profiling",
+   "questionId": "explain"
   },
   {
    "termId": "d-db-19",
@@ -1006,7 +1016,8 @@
   },
   {
    "termId": "d-ops-9",
-   "topicId": "capacity"
+   "topicId": "capacity",
+   "questionId": "autoscale"
   },
   {
    "termId": "d-ops-10",
