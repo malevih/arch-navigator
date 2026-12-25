@@ -15,9 +15,10 @@ TOPICS = {"control-flow", "types-state", "functions", "data-structures", "comple
           "estimation", "probability", "latency-throughput", "capacity", "profiling", "slo",
           "cache", "load-balancing", "cdn", "sockets", "websocket",
           "boundaries", "serialization", "api-evolution", "testing", "version-control",
-          "runtime", "virtualization", "observability", "deployment"}
+          "runtime", "virtualization", "observability", "deployment",
+          "trees-graphs", "inverted-index", "index-freshness", "ranking", "geospatial"}
 NOT_PYTHON = ("ALTER TABLE", "CREATE TABLE", "<", "fetch(", "// ", "Content-Security-Policy",
-              "HTTP/", "# nginx", "ss -", "git ", "# shell", "# Dockerfile")
+              "HTTP/", "# nginx", "ss -", "git ", "# shell", "# Dockerfile", "-- ", "POST ")
 EXAMPLES = [
     pytest.param(q["example"], id=f"{lesson['topicId']}/{q['id']}")
     for lesson in json.loads((ROOT / "src/data/topic-lessons.json").read_text())["lessons"]
