@@ -818,7 +818,8 @@
   },
   {
    "termId": "d-py-7",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "artifact"
   },
   {
    "termId": "d-py-8",
@@ -826,11 +827,13 @@
   },
   {
    "termId": "d-py-9",
-   "topicId": "observability"
+   "topicId": "observability",
+   "questionId": "log"
   },
   {
    "termId": "d-py-10",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "env"
   },
   {
    "termId": "d-test-0",
@@ -1013,15 +1016,18 @@
   },
   {
    "termId": "d-ops-0",
-   "topicId": "virtualization"
+   "topicId": "virtualization",
+   "questionId": "image"
   },
   {
    "termId": "d-ops-1",
-   "topicId": "virtualization"
+   "topicId": "virtualization",
+   "questionId": "docker"
   },
   {
    "termId": "d-ops-1",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "artifact"
   },
   {
    "termId": "d-ops-2",
@@ -1029,7 +1035,8 @@
   },
   {
    "termId": "d-ops-2",
-   "topicId": "virtualization"
+   "topicId": "virtualization",
+   "questionId": "between"
   },
   {
    "termId": "d-ops-3",
@@ -1037,11 +1044,13 @@
   },
   {
    "termId": "d-ops-4",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "ci"
   },
   {
    "termId": "d-ops-5",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "env"
   },
   {
    "termId": "d-ops-6",
@@ -1053,7 +1062,8 @@
   },
   {
    "termId": "d-ops-8",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "drift"
   },
   {
    "termId": "d-ops-9",
@@ -1067,7 +1077,8 @@
   },
   {
    "termId": "d-ops-10",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "rolling"
   },
   {
    "termId": "d-ops-11",
@@ -1076,7 +1087,8 @@
   },
   {
    "termId": "d-ops-12",
-   "topicId": "observability"
+   "topicId": "observability",
+   "questionId": "difference"
   },
   {
    "termId": "d-ops-13",
@@ -1084,7 +1096,8 @@
   },
   {
    "termId": "d-ops-14",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "rollback"
   },
   {
    "termId": "d-llm-0",
@@ -1245,7 +1258,8 @@
   },
   {
    "termId": "d-agent-7",
-   "topicId": "observability"
+   "topicId": "observability",
+   "questionId": "trace"
   },
   {
    "termId": "d-agent-8",
@@ -1298,7 +1312,8 @@
   },
   {
    "termId": "d-migr-6",
-   "topicId": "deployment"
+   "topicId": "deployment",
+   "questionId": "flag"
   },
   {
    "termId": "d-migr-7",
