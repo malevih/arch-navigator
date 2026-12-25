@@ -20,7 +20,8 @@
   {
    "topicId": "memory",
    "termIds": [
-    "d-base-5"
+    "d-base-5",
+    "d-run-7"
    ],
    "aliasQuestionIds": [
     "ram",
@@ -116,7 +117,15 @@
    "termIds": [
     "d-ops-0",
     "d-ops-1",
-    "d-ops-2"
+    "d-ops-2",
+    "d-run-8",
+    "d-run-9",
+    "d-run-10",
+    "d-run-11",
+    "d-run-12",
+    "d-run-13",
+    "d-run-14",
+    "d-run-15"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1118,7 +1127,12 @@
     "d-agent-7",
     "d-ops-12",
     "d-ops-13",
-    "d-py-9"
+    "d-py-9",
+    "d-ops-15",
+    "d-ops-16",
+    "d-ops-17",
+    "d-ops-18",
+    "d-ops-19"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1146,7 +1160,13 @@
     "d-ops-8",
     "d-py-10",
     "d-py-6",
-    "d-py-7"
+    "d-py-7",
+    "d-ops-20",
+    "d-ops-21",
+    "d-ops-22",
+    "d-ops-23",
+    "d-ops-24",
+    "d-ops-25"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1173,7 +1193,13 @@
     "d-test-6",
     "d-test-7",
     "d-test-8",
-    "d-test-9"
+    "d-test-9",
+    "d-test-12",
+    "d-test-13",
+    "d-test-14",
+    "d-test-15",
+    "d-test-16",
+    "d-test-17"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1418,13 +1444,21 @@
   },
   {
    "topicId": "runtime",
-   "termIds": [],
+   "termIds": [
+    "d-run-0",
+    "d-run-1",
+    "d-run-2",
+    "d-run-3",
+    "d-run-4",
+    "d-run-5",
+    "d-run-6"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-py-6",
     "d-py-7"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "io",
@@ -1497,7 +1531,14 @@
     "d-net-20",
     "d-net-22",
     "d-net-30",
-    "d-patterns-4"
+    "d-patterns-4",
+    "d-fmt-0",
+    "d-fmt-1",
+    "d-fmt-2",
+    "d-fmt-3",
+    "d-fmt-4",
+    "d-fmt-5",
+    "d-fmt-6"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1568,7 +1609,15 @@
     "d-patterns-6",
     "d-patterns-7",
     "d-patterns-8",
-    "d-patterns-9"
+    "d-patterns-9",
+    "d-patterns-17",
+    "d-patterns-18",
+    "d-patterns-19",
+    "d-patterns-20",
+    "d-patterns-21",
+    "d-patterns-22",
+    "d-patterns-23",
+    "d-patterns-24"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1621,7 +1670,12 @@
    "topicId": "api-evolution",
    "termIds": [
     "d-db-8",
-    "d-migr-2"
+    "d-migr-2",
+    "d-migr-9",
+    "d-migr-10",
+    "d-migr-11",
+    "d-migr-12",
+    "d-test-18"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1636,13 +1690,27 @@
   },
   {
    "topicId": "version-control",
-   "termIds": [],
+   "termIds": [
+    "d-git-0",
+    "d-git-1",
+    "d-git-2",
+    "d-git-3",
+    "d-git-4",
+    "d-git-5",
+    "d-git-6",
+    "d-git-7",
+    "d-git-8",
+    "d-git-9",
+    "d-git-10",
+    "d-git-11",
+    "d-git-12"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-ops-8",
     "d-test-9"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "profiling",

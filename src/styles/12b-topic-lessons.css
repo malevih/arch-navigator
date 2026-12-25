@@ -41,3 +41,6 @@
 .tl-dict-canonical li{margin:4px 0}
 .tl-dict-backref{font-size:13px;margin:10px 0;overflow-wrap:anywhere}
 .tl-main{border-left:3px solid var(--co);padding:2px 12px;margin:10px 0}.tl-main ul{margin:4px 0;padding-left:18px}.tl-main li{margin:4px 0}
+.pa-answer{max-width:760px;outline:none;overflow-wrap:anywhere;scroll-margin-top:calc(var(--toph,64px) + 16px)}.pa-answer h4{margin:22px 0 8px;font-size:17px}.pa-answer h5{margin:0 0 4px;font-size:15px;color:var(--co)}
+.pa-steps,.pa-late{padding-inline-start:20px}.pa-steps>li,.pa-late>li{margin:16px 0}.pa-steps p,.pa-late p{margin:5px 0}
+@media(max-width:799px){.pa-answer{scroll-margin-top:calc(var(--toph,64px) + 120px)}}
