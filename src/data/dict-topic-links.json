@@ -2294,6 +2294,336 @@
    "termId": "d-net-61",
    "topicId": "websocket",
    "questionId": "cursor"
+  },
+  {
+   "termId": "d-patterns-17",
+   "topicId": "boundaries",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-patterns-18",
+   "topicId": "boundaries",
+   "questionId": "coupling"
+  },
+  {
+   "termId": "d-patterns-19",
+   "topicId": "boundaries",
+   "questionId": "cohesion"
+  },
+  {
+   "termId": "d-patterns-20",
+   "topicId": "boundaries",
+   "questionId": "context"
+  },
+  {
+   "termId": "d-patterns-21",
+   "topicId": "boundaries",
+   "questionId": "owner"
+  },
+  {
+   "termId": "d-patterns-22",
+   "topicId": "boundaries",
+   "questionId": "split-or-not"
+  },
+  {
+   "termId": "d-patterns-23",
+   "topicId": "boundaries",
+   "questionId": "distributed-monolith"
+  },
+  {
+   "termId": "d-patterns-24",
+   "topicId": "boundaries",
+   "questionId": "teams"
+  },
+  {
+   "termId": "d-fmt-0",
+   "topicId": "serialization",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-fmt-1",
+   "topicId": "serialization",
+   "questionId": "schema"
+  },
+  {
+   "termId": "d-fmt-2",
+   "topicId": "serialization",
+   "questionId": "formats"
+  },
+  {
+   "termId": "d-fmt-3",
+   "topicId": "serialization",
+   "questionId": "formats"
+  },
+  {
+   "termId": "d-fmt-4",
+   "topicId": "serialization",
+   "questionId": "protobuf"
+  },
+  {
+   "termId": "d-fmt-5",
+   "topicId": "serialization",
+   "questionId": "stream"
+  },
+  {
+   "termId": "d-fmt-6",
+   "topicId": "serialization",
+   "questionId": "by-hand"
+  },
+  {
+   "termId": "d-migr-9",
+   "topicId": "api-evolution",
+   "questionId": "backward"
+  },
+  {
+   "termId": "d-migr-10",
+   "topicId": "api-evolution",
+   "questionId": "safe-list"
+  },
+  {
+   "termId": "d-migr-11",
+   "topicId": "api-evolution",
+   "questionId": "deprecation"
+  },
+  {
+   "termId": "d-migr-12",
+   "topicId": "api-evolution",
+   "questionId": "mobile-min"
+  },
+  {
+   "termId": "d-test-12",
+   "topicId": "testing",
+   "questionId": "invariant"
+  },
+  {
+   "termId": "d-test-13",
+   "topicId": "testing",
+   "questionId": "boundary-values"
+  },
+  {
+   "termId": "d-test-14",
+   "topicId": "testing",
+   "questionId": "double"
+  },
+  {
+   "termId": "d-test-15",
+   "topicId": "testing",
+   "questionId": "property"
+  },
+  {
+   "termId": "d-test-16",
+   "topicId": "testing",
+   "questionId": "flaky"
+  },
+  {
+   "termId": "d-test-17",
+   "topicId": "testing",
+   "questionId": "mutation"
+  },
+  {
+   "termId": "d-test-18",
+   "topicId": "api-evolution",
+   "questionId": "contract-test"
+  },
+  {
+   "termId": "d-git-0",
+   "topicId": "version-control",
+   "questionId": "repository"
+  },
+  {
+   "termId": "d-git-1",
+   "topicId": "version-control",
+   "questionId": "commit"
+  },
+  {
+   "termId": "d-git-2",
+   "topicId": "version-control",
+   "questionId": "branch"
+  },
+  {
+   "termId": "d-git-3",
+   "topicId": "version-control",
+   "questionId": "staging"
+  },
+  {
+   "termId": "d-git-4",
+   "topicId": "version-control",
+   "questionId": "conflict"
+  },
+  {
+   "termId": "d-git-5",
+   "topicId": "version-control",
+   "questionId": "rebase"
+  },
+  {
+   "termId": "d-git-6",
+   "topicId": "version-control",
+   "questionId": "squash"
+  },
+  {
+   "termId": "d-git-7",
+   "topicId": "version-control",
+   "questionId": "revert"
+  },
+  {
+   "termId": "d-git-8",
+   "topicId": "version-control",
+   "questionId": "pull-request"
+  },
+  {
+   "termId": "d-git-9",
+   "topicId": "version-control",
+   "questionId": "tag"
+  },
+  {
+   "termId": "d-git-10",
+   "topicId": "version-control",
+   "questionId": "lost"
+  },
+  {
+   "termId": "d-git-11",
+   "topicId": "version-control",
+   "questionId": "bisect"
+  },
+  {
+   "termId": "d-git-12",
+   "topicId": "version-control",
+   "questionId": "ignore"
+  },
+  {
+   "termId": "d-run-0",
+   "topicId": "runtime",
+   "questionId": "compile"
+  },
+  {
+   "termId": "d-run-1",
+   "topicId": "runtime",
+   "questionId": "interpret"
+  },
+  {
+   "termId": "d-run-2",
+   "topicId": "runtime",
+   "questionId": "bytecode"
+  },
+  {
+   "termId": "d-run-3",
+   "topicId": "runtime",
+   "questionId": "what-runtime"
+  },
+  {
+   "termId": "d-run-4",
+   "topicId": "runtime",
+   "questionId": "jit"
+  },
+  {
+   "termId": "d-run-5",
+   "topicId": "runtime",
+   "questionId": "deps"
+  },
+  {
+   "termId": "d-run-6",
+   "topicId": "runtime",
+   "questionId": "stack"
+  },
+  {
+   "termId": "d-run-7",
+   "topicId": "memory",
+   "questionId": "gc"
+  },
+  {
+   "termId": "d-run-8",
+   "topicId": "virtualization",
+   "questionId": "vm"
+  },
+  {
+   "termId": "d-run-9",
+   "topicId": "virtualization",
+   "questionId": "hypervisor"
+  },
+  {
+   "termId": "d-run-10",
+   "topicId": "virtualization",
+   "questionId": "kernel"
+  },
+  {
+   "termId": "d-run-11",
+   "topicId": "virtualization",
+   "questionId": "namespaces"
+  },
+  {
+   "termId": "d-run-12",
+   "topicId": "virtualization",
+   "questionId": "limits"
+  },
+  {
+   "termId": "d-run-13",
+   "topicId": "virtualization",
+   "questionId": "layers"
+  },
+  {
+   "termId": "d-run-14",
+   "topicId": "virtualization",
+   "questionId": "registry"
+  },
+  {
+   "termId": "d-run-15",
+   "topicId": "virtualization",
+   "questionId": "orchestrator"
+  },
+  {
+   "termId": "d-ops-15",
+   "topicId": "observability",
+   "questionId": "kinds"
+  },
+  {
+   "termId": "d-ops-16",
+   "topicId": "observability",
+   "questionId": "span"
+  },
+  {
+   "termId": "d-ops-17",
+   "topicId": "observability",
+   "questionId": "request-id"
+  },
+  {
+   "termId": "d-ops-18",
+   "topicId": "observability",
+   "questionId": "sampling"
+  },
+  {
+   "termId": "d-ops-19",
+   "topicId": "observability",
+   "questionId": "alert-rule"
+  },
+  {
+   "termId": "d-ops-20",
+   "topicId": "deployment",
+   "questionId": "artifact"
+  },
+  {
+   "termId": "d-ops-21",
+   "topicId": "deployment",
+   "questionId": "rolling"
+  },
+  {
+   "termId": "d-ops-22",
+   "topicId": "deployment",
+   "questionId": "blue-green"
+  },
+  {
+   "termId": "d-ops-23",
+   "topicId": "deployment",
+   "questionId": "canary"
+  },
+  {
+   "termId": "d-ops-24",
+   "topicId": "deployment",
+   "questionId": "stop-rule"
+  },
+  {
+   "termId": "d-ops-25",
+   "topicId": "deployment",
+   "questionId": "drift"
   }
  ]
 }
