@@ -1208,27 +1208,33 @@
   },
   {
    "termId": "d-rag-3",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "candidates"
   },
   {
    "termId": "d-rag-4",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "hybrid"
   },
   {
    "termId": "d-rag-5",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "what"
   },
   {
    "termId": "d-rag-6",
-   "topicId": "inverted-index"
+   "topicId": "inverted-index",
+   "questionId": "what"
   },
   {
    "termId": "d-rag-7",
-   "topicId": "inverted-index"
+   "topicId": "inverted-index",
+   "questionId": "vs-db-index"
   },
   {
    "termId": "d-rag-8",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "rerank"
   },
   {
    "termId": "d-rag-9",
@@ -1236,7 +1242,8 @@
   },
   {
    "termId": "d-rag-9",
-   "topicId": "index-freshness"
+   "topicId": "index-freshness",
+   "questionId": "path"
   },
   {
    "termId": "d-rag-10",
@@ -1248,7 +1255,8 @@
   },
   {
    "termId": "d-rag-12",
-   "topicId": "ranking"
+   "topicId": "ranking",
+   "questionId": "metric"
   },
   {
    "termId": "d-rag-12",
