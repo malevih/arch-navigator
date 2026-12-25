@@ -247,7 +247,8 @@
   },
   {
    "termId": "d-base-10",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "why"
   },
   {
    "termId": "d-base-10",
@@ -255,7 +256,8 @@
   },
   {
    "termId": "d-base-11",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "what"
   },
   {
    "termId": "d-base-12",
@@ -303,7 +305,8 @@
   },
   {
    "termId": "d-net-4",
-   "topicId": "sockets"
+   "topicId": "sockets",
+   "questionId": "vs"
   },
   {
    "termId": "d-net-5",
@@ -359,7 +362,8 @@
   },
   {
    "termId": "d-net-15",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "l4-l7"
   },
   {
    "termId": "d-net-16",
@@ -431,7 +435,8 @@
   },
   {
    "termId": "d-net-27",
-   "topicId": "websocket"
+   "topicId": "websocket",
+   "questionId": "what"
   },
   {
    "termId": "d-net-28",
@@ -453,7 +458,8 @@
   },
   {
    "termId": "d-net-31",
-   "topicId": "cdn"
+   "topicId": "cdn",
+   "questionId": "what"
   },
   {
    "termId": "d-db-0",
@@ -574,35 +580,43 @@
   },
   {
    "termId": "d-queue-0",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "what"
   },
   {
    "termId": "d-queue-1",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "hit-miss"
   },
   {
    "termId": "d-queue-2",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "ttl"
   },
   {
    "termId": "d-queue-3",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "evict"
   },
   {
    "termId": "d-queue-4",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "levels"
   },
   {
    "termId": "d-queue-5",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "after-write"
   },
   {
    "termId": "d-queue-6",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "aside"
   },
   {
    "termId": "d-queue-7",
-   "topicId": "cache"
+   "topicId": "cache",
+   "questionId": "one-goes"
   },
   {
    "termId": "d-queue-8",
@@ -1002,7 +1016,8 @@
   },
   {
    "termId": "d-ops-9",
-   "topicId": "load-balancing"
+   "topicId": "load-balancing",
+   "questionId": "autoscale"
   },
   {
    "termId": "d-ops-9",
