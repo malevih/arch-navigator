@@ -11,7 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {"control-flow", "types-state", "functions", "data-structures", "complexity", "hash-tables",
           "crypto-hashes", "encryption", "key-management", "threat-model", "file-integrity",
-          "authn", "tokens", "oidc", "tenant-isolation", "browser-security"}
+          "authn", "tokens", "oidc", "tenant-isolation", "browser-security",
+          "estimation", "probability", "latency-throughput", "capacity", "profiling", "slo"}
 NOT_PYTHON = ("ALTER TABLE", "CREATE TABLE", "<", "fetch(", "// ", "Content-Security-Policy")
 EXAMPLES = [
     pytest.param(q["example"], id=f"{lesson['topicId']}/{q['id']}")
