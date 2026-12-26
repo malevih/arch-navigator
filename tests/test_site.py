@@ -629,8 +629,14 @@ def test_dictionary_canonical_links_and_return(page, url):
     assert page.locator("#d-db-4").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical a[data-go-id='kg-isolation']").is_visible()
     assert page.locator("#d-db-15 .tl-dict-canonical small").count() == 0
-    # у агентов пока только карта, без разбора
-    assert page.locator("#d-agent-0 .tl-dict-canonical small").count() == 1
+    # Из прежней карточки доступен разбор, а из новой — точный вопрос.
+    assert page.locator("#d-agent-0 .tl-dict-canonical a[data-go-id='kg-agents']").is_visible()
+    assert page.locator("#d-agent-0 .tl-dict-canonical small").count() == 0
+    page.locator("#d-agent-13 .tl-dict-canonical a[data-go-id='kg-agents--budget']").click()
+    assert page.url.endswith("#catalog/agents/budget")
+    assert page.locator("#tl-agents--budget").get_attribute("open") is not None
+    page.locator("#kg-detail .tl-dict-backref a[data-go-id='d-agent-13']").click()
+    assert page.locator("#d-agent-13").is_visible()
     page.goto(f"{url}#learning/bank/transaction")
     practice = page.locator("#bp-lesson a[href$='examples/bank_transaction.py']")
     assert practice.is_visible()
