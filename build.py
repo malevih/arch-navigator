@@ -79,11 +79,22 @@ def sources():
     return read(SRC / "template.html"), styles, js, data_js, data_json
 
 
+def translations(lang: str):
+    folder = SRC / "i18n"
+    base = json.loads(read(folder / f"{lang}.json"))
+    extra = json.loads(read(folder / f"streams-media-ml.{lang}.json"))
+    for key, value in extra.items():
+        if key in base and base[key] != value:
+            raise ValueError(f"{lang}: conflicting translation for {key!r}")
+        base[key] = value
+    return base
+
+
 def build(lang: str):
     template, styles, js, data_js, data_json = sources()
     missing = set()
     if lang != "ru":
-        d = json.loads(read(SRC / "i18n" / f"{lang}.json"))
+        d = translations(lang)
 
         def tr(s):
             if s in d:
@@ -138,8 +149,7 @@ def main():
         for lang in LANGS:
             if lang == "ru":
                 continue
-            path = SRC / "i18n" / f"{lang}.json"
-            have = json.loads(read(path)) if path.exists() else {}
+            have = translations(lang)
             todo = sorted(s for s in strings if s not in have)
             (SRC / "i18n" / f"{lang}.todo.json").write_text(
                 json.dumps(todo, ensure_ascii=False, indent=1), encoding="utf-8")
