@@ -164,3 +164,11 @@ assert.deepEqual(rejected.postings,[]);
 assert.equal(step(rejected,"post"),rejected);
 """
     subprocess.check_call(["node", "-e", script])
+
+
+def test_knowledge_map_has_complete_first_pass():
+    """Every published topic has a reachable lesson. Depth is reviewed separately."""
+    assert {l["topicId"] for l in LESSONS} == TOPICS
+    for lesson in LESSONS:
+        ids = {q["id"] for group in lesson["groups"] for q in group["questions"]}
+        assert set(lesson.get("main", [])) <= ids, lesson["topicId"]

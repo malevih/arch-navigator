@@ -1157,7 +1157,8 @@
   },
   {
    "termId": "d-llm-6",
-   "topicId": "embeddings"
+   "topicId": "embeddings",
+   "questionId": "cosine"
   },
   {
    "termId": "d-llm-7",
@@ -3023,6 +3024,101 @@
    "termId": "d-net-12",
    "topicId": "numeric-representation",
    "questionId": "interop"
+  },
+  {
+   "termId": "d-queue-39",
+   "topicId": "event-time",
+   "questionId": "delay"
+  },
+  {
+   "termId": "d-queue-40",
+   "topicId": "stream-processing",
+   "questionId": "snapshot"
+  },
+  {
+   "termId": "d-migr-13",
+   "topicId": "etl-cdc",
+   "questionId": "log"
+  },
+  {
+   "termId": "d-db-63",
+   "topicId": "olap",
+   "questionId": "refresh"
+  },
+  {
+   "termId": "d-ops-26",
+   "topicId": "time-series",
+   "questionId": "retention"
+  },
+  {
+   "termId": "d-net-62",
+   "topicId": "mqtt",
+   "questionId": "retain"
+  },
+  {
+   "termId": "d-base-16",
+   "topicId": "media-sampling",
+   "questionId": "sample"
+  },
+  {
+   "termId": "d-fmt-7",
+   "topicId": "media-codec",
+   "questionId": "codec"
+  },
+  {
+   "termId": "d-net-63",
+   "topicId": "adaptive-streaming",
+   "questionId": "segment"
+  },
+  {
+   "termId": "d-net-64",
+   "topicId": "webrtc",
+   "questionId": "turn"
+  },
+  {
+   "termId": "d-base-17",
+   "topicId": "gpu",
+   "questionId": "vram"
+  },
+  {
+   "termId": "d-llm-15",
+   "topicId": "ml-training",
+   "questionId": "leak"
+  },
+  {
+   "termId": "d-llm-16",
+   "topicId": "ml-inference",
+   "questionId": "threshold"
+  },
+  {
+   "termId": "d-llm-17",
+   "topicId": "batching",
+   "questionId": "batch"
+  },
+  {
+   "termId": "d-rag-30",
+   "topicId": "rag",
+   "questionId": "grounding"
+  },
+  {
+   "termId": "d-test-19",
+   "topicId": "eval",
+   "questionId": "regression"
+  },
+  {
+   "termId": "d-agent-13",
+   "topicId": "agents",
+   "questionId": "budget"
+  },
+  {
+   "termId": "d-algo-24",
+   "topicId": "recommender",
+   "questionId": "candidates"
+  },
+  {
+   "termId": "d-test-20",
+   "topicId": "experiments",
+   "questionId": "unit"
   }
  ]
 }

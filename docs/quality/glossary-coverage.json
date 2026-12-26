@@ -138,12 +138,14 @@
   },
   {
    "topicId": "gpu",
-   "termIds": [],
+   "termIds": [
+    "d-base-17"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-llm-8"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "network",
@@ -789,24 +791,30 @@
   },
   {
    "topicId": "media-codec",
-   "termIds": [],
+   "termIds": [
+    "d-fmt-7"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "adaptive-streaming",
-   "termIds": [],
+   "termIds": [
+    "d-net-63"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "webrtc",
-   "termIds": [],
+   "termIds": [
+    "d-net-64"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "state-sync",
@@ -892,22 +900,27 @@
   },
   {
    "topicId": "event-time",
-   "termIds": [],
+   "termIds": [
+    "d-queue-39"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "stream-processing",
-   "termIds": [],
+   "termIds": [
+    "d-queue-40"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "etl-cdc",
    "termIds": [
-    "d-migr-5"
+    "d-migr-5",
+    "d-migr-13"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -918,7 +931,8 @@
   {
    "topicId": "olap",
    "termIds": [
-    "d-db-23"
+    "d-db-23",
+    "d-db-63"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -929,10 +943,12 @@
   },
   {
    "topicId": "time-series",
-   "termIds": [],
+   "termIds": [
+    "d-ops-26"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "geospatial",
@@ -1273,7 +1289,8 @@
     "d-llm-3",
     "d-llm-4",
     "d-llm-7",
-    "d-llm-8"
+    "d-llm-8",
+    "d-llm-16"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1284,12 +1301,14 @@
   },
   {
    "topicId": "batching",
-   "termIds": [],
+   "termIds": [
+    "d-llm-17"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
     "d-llm-14"
    ],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "embeddings",
@@ -1313,7 +1332,8 @@
     "d-rag-1",
     "d-rag-10",
     "d-rag-11",
-    "d-rag-9"
+    "d-rag-9",
+    "d-rag-30"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1332,7 +1352,8 @@
    "termIds": [
     "d-agent-5",
     "d-agent-6",
-    "d-rag-12"
+    "d-rag-12",
+    "d-test-19"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1354,7 +1375,8 @@
     "d-agent-3",
     "d-agent-4",
     "d-agent-8",
-    "d-llm-12"
+    "d-llm-12",
+    "d-agent-13"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1364,17 +1386,21 @@
   },
   {
    "topicId": "recommender",
-   "termIds": [],
+   "termIds": [
+    "d-algo-24"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "mqtt",
-   "termIds": [],
+   "termIds": [
+    "d-net-62"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "data-representation",
@@ -1822,10 +1848,12 @@
   },
   {
    "topicId": "media-sampling",
-   "termIds": [],
+   "termIds": [
+    "d-base-16"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "client-state",
@@ -1913,7 +1941,8 @@
    "topicId": "ml-training",
    "termIds": [
     "d-llm-10",
-    "d-llm-9"
+    "d-llm-9",
+    "d-llm-15"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1921,10 +1950,12 @@
   },
   {
    "topicId": "experiments",
-   "termIds": [],
+   "termIds": [
+    "d-test-20"
+   ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
-   "status": "missing"
+   "status": "linked"
   },
   {
    "topicId": "money",

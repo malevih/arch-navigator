@@ -18,7 +18,11 @@ TOPICS = {"control-flow", "types-state", "functions", "data-structures", "comple
           "runtime", "virtualization", "observability", "deployment",
           "trees-graphs", "inverted-index", "index-freshness", "ranking", "geospatial",
           "time-order", "client-state", "browser-render", "accessibility", "state-sync", "crdt-ot",
-          "realtime-loop"}
+          "realtime-loop",
+          "event-time", "stream-processing", "etl-cdc", "olap", "time-series", "mqtt",
+          "media-sampling", "media-codec", "adaptive-streaming", "webrtc", "gpu", "ml-training",
+          "ml-inference", "batching", "embeddings", "rag", "eval", "agents", "recommender",
+          "experiments"}
 NOT_PYTHON = ("ALTER TABLE", "CREATE TABLE", "<", "fetch(", "// ", "Content-Security-Policy",
               "HTTP/", "# nginx", "ss -", "git ", "# shell", "# Dockerfile", "-- ", "POST ",
               "UPDATE ", "BEGIN;")
