@@ -172,3 +172,41 @@ def test_knowledge_map_has_complete_first_pass():
     for lesson in LESSONS:
         ids = {q["id"] for group in lesson["groups"] for q in group["questions"]}
         assert set(lesson.get("main", [])) <= ids, lesson["topicId"]
+
+
+# Topic IDs in the #44 cohort, independent of lesson order and future additions.
+STREAMS_MEDIA_ML = {
+    "event-time", "stream-processing", "etl-cdc", "olap", "time-series", "mqtt",
+    "media-sampling", "media-codec", "adaptive-streaming", "webrtc", "gpu",
+    "ml-training", "ml-inference", "batching", "embeddings", "rag", "eval",
+    "agents", "recommender", "experiments",
+}
+
+
+def test_new_topics_link_to_prior_questions():
+    question_ids = {(l["topicId"], q["id"]) for l in LESSONS
+                    for g in l["groups"] for q in g["questions"]}
+    lessons = {l["topicId"]: l for l in LESSONS}
+    for topic in STREAMS_MEDIA_ML:
+        targets = {(r["topic"], r.get("question"))
+                   for g in lessons[topic]["groups"] for q in g["questions"]
+                   for r in q.get("related", []) if r["topic"] not in STREAMS_MEDIA_ML}
+        assert targets & question_ids, topic
+
+
+def test_glossary_purpose_is_not_a_copied_lesson_answer():
+    data = ROOT / "src/data"
+    terms = {t[6]: t for g in json.loads((data / "dict-terms.json").read_text())
+             for t in g["terms"]}
+    links = json.loads((data / "dict-topic-links.json").read_text())["links"]
+    for lesson in LESSONS:
+        topic = lesson["topicId"]
+        if topic not in STREAMS_MEDIA_ML:
+            continue
+        answers = {q["answer"].strip() for g in lesson["groups"] for q in g["questions"]}
+        linked = [terms[r["termId"]] for r in links
+                  if r["topicId"] == topic and r.get("questionId")]
+        assert linked, topic
+        for term in linked:
+            purpose = term[3].strip()
+            assert purpose and purpose not in answers, (topic, term[6])
