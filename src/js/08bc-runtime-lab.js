@@ -20,13 +20,13 @@ const runtimeEventMessages={
  ready:"Готово к эксперименту: T1 ещё нигде не записан.",
  prepared:"CPU обработал T1. A держит результат проверки в RAM, B и БД ещё его не видят.",
  committed:"Модель БД подтвердила долговечный commit. Запись posted доступна независимо от памяти A.",
- "restarted-before":"RAM экземпляра A очищена. В этой модели commit ещё не было, и T1 отсутствует в БД.",
- "restarted-after":"RAM экземпляра A очищена, но зафиксированная запись T1 остаётся в общей модели БД.",
+ "restarted-before":"RAM копии A очищена. В этой модели commit ещё не было, и T1 отсутствует в БД.",
+ "restarted-after":"RAM копии A очищена, но зафиксированная запись T1 остаётся в общей модели БД.",
  found:"B прочитал T1 из общей БД: posted. Повторять списание не нужно.",
  missing:"B не нашёл зафиксированной записи T1. В реальном сервисе при неизвестном исходе этого недостаточно для слепого повтора."
 };
 function runtimeLabHTML(){
- return `<section class="tl-lab tl-runtime" data-runtime-lab><h4>Эксперимент: память двух экземпляров API</h4>
+ return `<section class="tl-lab tl-runtime" data-runtime-lab><h4>Эксперимент: память двух копий API</h4>
  <p>Локальная модель T1 на 30.00 EUR. Изменяются только данные этой демонстрации в браузере: реального API, БД и списания нет.</p>
  <div class="tl-runtime-states" aria-label="Состояние T1">
  <div><b>API A · RAM</b><small>Локальный объект</small><output data-runtime-state="a">—</output></div>

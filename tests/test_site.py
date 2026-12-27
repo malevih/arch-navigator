@@ -759,3 +759,13 @@ def test_product_answer_opens_and_links_to_topics(page, url):
     answer.locator("[data-kg-project='payments']").click()
     assert page.locator("#bc-payments").is_visible() and answer.is_hidden()
     assert page.errors == []
+
+
+def test_dictionary_card_shows_synonym_and_is_found_by_it(page, lang, url):
+    card, word = {"ru": ("d-db-28", "бэкап"), "en": ("d-db-17", "follower"), "uk": ("d-db-28", "бекап")}[lang]
+    page.goto(f"{url}#dict")
+    page.fill("#dict-q", word)
+    assert page.locator(f"#{card}").is_visible()
+    assert word in page.locator(f"#{card}").inner_text()
+    page.locator(f"#{card} .dttl").click()
+    assert word in page.locator("#dlg-body").inner_text()
