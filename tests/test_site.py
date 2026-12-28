@@ -762,7 +762,7 @@ def test_product_answer_opens_and_links_to_topics(page, url):
 
 
 def test_dictionary_card_shows_synonym_and_is_found_by_it(page, lang, url):
-    card, word = {"ru": ("d-db-28", "бэкап"), "en": ("d-db-17", "follower"), "uk": ("d-db-28", "бекап")}[lang]
+    card, word = {"ru": ("d-db-28", "резервная копия"), "en": ("d-db-17", "follower"), "uk": ("d-db-28", "резервна копія")}[lang]
     page.goto(f"{url}#dict")
     page.fill("#dict-q", word)
     assert page.locator(f"#{card}").is_visible()
