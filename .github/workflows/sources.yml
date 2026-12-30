@@ -1,0 +1,26 @@
+name: Ссылки на источники
+
+# Чужие сайты падают не по нашей вине, поэтому это отдельная проверка: она не мешает слиянию обычных правок.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+  pull_request:
+    paths:
+      - tools/check_sources.py
+      - .github/workflows/sources.yml
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Открыть все ссылки
+        run: python tools/check_sources.py "$GITHUB_STEP_SUMMARY"
