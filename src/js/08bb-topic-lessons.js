@@ -1,6 +1,6 @@
 /* Canonical explanatory lessons; a topic can exist in the graph before its lesson is authored. */
 /* На странице лежит только список вопросов. Тексты — в lessons/<тема>.js, их грузит loadLesson. */
-const topicLessons=new Map(/*@json topic-lesson-index*/null.map(([id,v,questions])=>[id,{v,questions:new Map(questions)}]));
+const topicLessons=new Map(/*@json topic-lesson-index*/null.map(([id,v,questions,checks])=>[id,{v,questions:new Map(questions),checks}]));
 const lessonTexts=new Map(),lessonLoads=new Map();
 // Тег script, а не fetch: страница работает и из файла на диске, без сервера.
 window.topicLesson=l=>lessonTexts.set(l.topicId,l);
@@ -122,6 +122,16 @@ el("q").addEventListener("input",()=>{
   if(!el("qres").hidden)qRun();
  });
 },{capture:true});
+// Задачи тем в «Повторении». На странице только вопрос, решение приходит вместе с разбором.
+for(const [topic,l] of topicLessons)for(const [q,n] of l.checks)
+ CDALL.push({id:`tp:${topic}/${q}`,k:"tp",f:`<span class="mut">${esc(knowledgeModel.topics.get(topic).title)}</span><b class="cdask">${esc(n)}</b>`,b:`<span class="cda"></span>`,sec:"kg-"+topic,topic,q});
+function cdTopicAnswer(card,box){
+ const fill=()=>{box.textContent=lessonTexts.get(card.topic).checks.find(c=>c.id===card.q).answer};
+ if(lessonTexts.has(card.topic)){fill();return}
+ box.textContent="Загружаю решение…";
+ loadLesson(card.topic).then(fill,()=>{box.textContent="Решение не загрузилось. Проверь связь или открой тему."});
+}
+cdStart();
 // In the dictionary, expose the concepts that were previously missing as direct links.
 el("dict-lesson-links").innerHTML=`<h3>Базовые понятия: прямые ответы</h3><div class="tl-links">${[
  ["data-representation","bit","Бит"],["data-representation","byte","Байт"],["data-representation","meaning","Кодирование"],["data-representation","unicode","Unicode / UTF-8"],["numeric-representation","float","Float"],["numeric-representation","decimal","Decimal"],["money","minor","Минимальные единицы"],["money","round-boundary","Округление"],["cpu","isa","ISA / машинный код"],["cpu","cores","Ядро CPU / SMT"],["memory","ram","RAM"],["memory","cpu-cache","Кеш CPU"],["memory","virtual","Виртуальная память"],["memory","pages","MMU / TLB"],["process","thread","Поток / Thread"],["process","program","Процесс / Process"],["process","syscall","Системный вызов / Syscall"],["persistent-storage","fsync","fsync"],["persistent-storage","wal","WAL"],["domain-model","what","Доменная модель"],["domain-model","invariant","Инвариант"],["domain-model","entity","Entity / Value object"],["state-machine","what","Конечный автомат"],["ledger","what","Ledger / денежный журнал"],["ledger","posting","Проводка"],["ledger","debit-credit","Debit / Credit"],["transactions","autocommit","Autocommit"],["transactions","savepoint","Savepoint"],["schema","constraints","CHECK / UNIQUE / NOT NULL"]

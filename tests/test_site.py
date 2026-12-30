@@ -769,3 +769,29 @@ def test_dictionary_card_shows_synonym_and_is_found_by_it(page, lang, url):
     assert word in page.locator(f"#{card}").inner_text()
     page.locator(f"#{card} .dttl").click()
     assert word in page.locator("#dlg-body").inner_text()
+
+
+def test_review_mixes_decks_and_opens_a_topic_task(page):
+    base = page.url.split("#")[0]
+    page.goto(f"{base}#cards")
+    page.reload()
+    page.wait_for_timeout(300)
+    question = page.inner_text("#cd-card .cdask")
+    page.click("#cd-reveal")
+    page.wait_for_function("document.querySelector('#cd-card .cda').textContent.length > 20")
+    answer = page.inner_text("#cd-card .cda")
+    decks = []
+    for _ in range(8):
+        decks.append(page.inner_text("#cd-card .cdn").split("·")[0])
+        page.keyboard.press(" ")
+        page.keyboard.press("3")
+    assert len(set(decks)) == 8, decks
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    page.wait_for_timeout(300)
+    page.click("#cd-reveal")
+    page.click("#cd-card .cdb .xl a")
+    page.wait_for_selector(".tl-checks", state="attached")
+    checks = page.evaluate("document.querySelector('.tl-checks').textContent")
+    assert question in checks and answer in checks
+    assert page.errors == []

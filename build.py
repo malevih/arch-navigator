@@ -116,7 +116,8 @@ def build(lang: str):
         lessons[l["topicId"] + ".js"] = text
         # версия в адресе, чтобы браузер не взял из кеша текст от прежней страницы
         index.append([l["topicId"], hashlib.sha256(text.encode()).hexdigest()[:8],
-                      [[q["id"], q["question"]] for g in l["groups"] for q in g["questions"]]])
+                      [[q["id"], q["question"]] for g in l["groups"] for q in g["questions"]],
+                      [[q["id"], q["question"]] for q in l["checks"]]])
     data_json["topic-lesson-index"] = index
     template = re.sub(r'<html lang="[a-z]+"', f'<html lang="{LANGS[lang]["html"]}"', template, count=1)
 
