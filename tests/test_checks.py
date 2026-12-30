@@ -59,3 +59,12 @@ def test_drill_questions_lead_to_existing_topic_answers():
              for group in lesson["groups"] for question in group["questions"]}
     links = {link for name in ("drill-questions", "drill-shop-chain") for q in data(name) for link in q.get("t", [])}
     assert links and not links - known
+
+
+def test_simple_explanations_lead_to_existing_topic_answers():
+    """Неверная ссылка «Следующий вопрос» роняет скрипт всей страницы."""
+    data = lambda name: json.loads((ROOT / "src/data" / f"{name}.json").read_text(encoding="utf-8"))
+    known = {f'{lesson["topicId"]}/{question["id"]}' for lesson in data("topic-lessons")["lessons"]
+             for group in lesson["groups"] for question in group["questions"]}
+    for e in data("eli5-topics"):
+        assert e["m"] and e["q"] and not set(e["q"]) - known, e["id"]
