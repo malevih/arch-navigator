@@ -13,6 +13,7 @@
 .eli-top>p:not(.eli-a){padding:12px 0}
 .eli-top .k.lbl{display:block;margin-bottom:2px}
 .eli-h{margin:20px 0 10px;font-size:17px}
+.eli-q li{margin:8px 0}
 .eli-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .eli-v>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .eli-v b{display:block;margin-bottom:6px}

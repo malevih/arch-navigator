@@ -132,6 +132,10 @@ function cdTopicAnswer(card,box){
  loadLesson(card.topic).then(fill,()=>{box.textContent="Решение не загрузилось. Проверь связь или открой тему."});
 }
 cdStart();
+// «Просто о сложном» ведёт к полным ответам тем. Список вопросов известен только здесь.
+document.querySelectorAll("[data-eli-q]").forEach(box=>{
+ box.innerHTML=`<h4 class="eli-h">Следующий вопрос</h4><ul>${box.dataset.eliQ.split(" ").map(x=>x.split("/")).map(([topic,q])=>`<li>${topicQuestionLink(topic,q,topicLessons.get(topic).questions.get(q))}</li>`).join("")}</ul>`;
+});
 // In the dictionary, expose the concepts that were previously missing as direct links.
 el("dict-lesson-links").innerHTML=`<h3>Базовые понятия: прямые ответы</h3><div class="tl-links">${[
  ["data-representation","bit","Бит"],["data-representation","byte","Байт"],["data-representation","meaning","Кодирование"],["data-representation","unicode","Unicode / UTF-8"],["numeric-representation","float","Float"],["numeric-representation","decimal","Decimal"],["money","minor","Минимальные единицы"],["money","round-boundary","Округление"],["cpu","isa","ISA / машинный код"],["cpu","cores","Ядро CPU / SMT"],["memory","ram","RAM"],["memory","cpu-cache","Кеш CPU"],["memory","virtual","Виртуальная память"],["memory","pages","MMU / TLB"],["process","thread","Поток / Thread"],["process","program","Процесс / Process"],["process","syscall","Системный вызов / Syscall"],["persistent-storage","fsync","fsync"],["persistent-storage","wal","WAL"],["domain-model","what","Доменная модель"],["domain-model","invariant","Инвариант"],["domain-model","entity","Entity / Value object"],["state-machine","what","Конечный автомат"],["ledger","what","Ledger / денежный журнал"],["ledger","posting","Проводка"],["ledger","debit-credit","Debit / Credit"],["transactions","autocommit","Autocommit"],["transactions","savepoint","Savepoint"],["schema","constraints","CHECK / UNIQUE / NOT NULL"]
