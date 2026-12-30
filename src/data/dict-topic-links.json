@@ -3119,6 +3119,356 @@
    "termId": "d-test-20",
    "topicId": "experiments",
    "questionId": "unit"
+  },
+  {
+   "termId": "d-base-18",
+   "topicId": "process",
+   "questionId": "instances"
+  },
+  {
+   "termId": "d-base-19",
+   "topicId": "process",
+   "questionId": "os"
+  },
+  {
+   "termId": "d-base-20",
+   "topicId": "runtime",
+   "questionId": "libraries"
+  },
+  {
+   "termId": "d-base-21",
+   "topicId": "memory",
+   "questionId": "ram"
+  },
+  {
+   "termId": "d-base-22",
+   "topicId": "cpu",
+   "questionId": "cores"
+  },
+  {
+   "termId": "d-base-23",
+   "topicId": "gpu",
+   "questionId": "intro"
+  },
+  {
+   "termId": "d-net-65",
+   "topicId": "load-balancing",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-net-65",
+   "topicId": "http",
+   "questionId": "middleman"
+  },
+  {
+   "termId": "d-net-66",
+   "topicId": "websocket",
+   "questionId": "http2"
+  },
+  {
+   "termId": "d-net-66",
+   "topicId": "tcp-udp",
+   "questionId": "hol"
+  },
+  {
+   "termId": "d-net-67",
+   "topicId": "sockets",
+   "questionId": "reuse"
+  },
+  {
+   "termId": "d-net-67",
+   "topicId": "tcp-udp",
+   "questionId": "keepalive"
+  },
+  {
+   "termId": "d-net-68",
+   "topicId": "webrtc",
+   "questionId": "intro"
+  },
+  {
+   "termId": "d-fmt-8",
+   "topicId": "data-representation",
+   "questionId": "unicode"
+  },
+  {
+   "termId": "d-fmt-9",
+   "topicId": "data-representation",
+   "questionId": "base64"
+  },
+  {
+   "termId": "d-fmt-10",
+   "topicId": "types-state",
+   "questionId": "none"
+  },
+  {
+   "termId": "d-fmt-10",
+   "topicId": "contracts",
+   "questionId": "missing"
+  },
+  {
+   "termId": "d-fmt-10",
+   "topicId": "schema",
+   "questionId": "null"
+  },
+  {
+   "termId": "d-fmt-11",
+   "topicId": "media-codec",
+   "questionId": "bitrate"
+  },
+  {
+   "termId": "d-algo-25",
+   "topicId": "numeric-representation",
+   "questionId": "overflow"
+  },
+  {
+   "termId": "d-algo-26",
+   "topicId": "numeric-representation",
+   "questionId": "float"
+  },
+  {
+   "termId": "d-money-0",
+   "topicId": "money",
+   "questionId": "minor"
+  },
+  {
+   "termId": "d-money-1",
+   "topicId": "money",
+   "questionId": "round-boundary"
+  },
+  {
+   "termId": "d-money-1",
+   "topicId": "numeric-representation",
+   "questionId": "round"
+  },
+  {
+   "termId": "d-money-2",
+   "topicId": "money",
+   "questionId": "minor"
+  },
+  {
+   "termId": "d-patterns-25",
+   "topicId": "state-machine",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-db-64",
+   "topicId": "persistent-storage",
+   "questionId": "wal"
+  },
+  {
+   "termId": "d-db-64",
+   "topicId": "backup",
+   "questionId": "wal"
+  },
+  {
+   "termId": "d-db-65",
+   "topicId": "schema",
+   "questionId": "constraints"
+  },
+  {
+   "termId": "d-db-65",
+   "topicId": "index",
+   "questionId": "unique"
+  },
+  {
+   "termId": "d-db-66",
+   "topicId": "locking",
+   "questionId": "for-update"
+  },
+  {
+   "termId": "d-db-67",
+   "topicId": "locking",
+   "questionId": "two-approaches"
+  },
+  {
+   "termId": "d-db-68",
+   "topicId": "transactions",
+   "questionId": "savepoint"
+  },
+  {
+   "termId": "d-db-69",
+   "topicId": "schema",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-db-70",
+   "topicId": "backup",
+   "questionId": "rpo-rto"
+  },
+  {
+   "termId": "d-store-16",
+   "topicId": "persistent-storage",
+   "questionId": "media"
+  },
+  {
+   "termId": "d-store-17",
+   "topicId": "persistent-storage",
+   "questionId": "fsync"
+  },
+  {
+   "termId": "d-store-18",
+   "topicId": "memory",
+   "questionId": "swap"
+  },
+  {
+   "termId": "d-queue-41",
+   "topicId": "event-log",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-queue-41",
+   "topicId": "delivery",
+   "questionId": "partitions"
+  },
+  {
+   "termId": "d-queue-42",
+   "topicId": "delivery",
+   "questionId": "push-pull"
+  },
+  {
+   "termId": "d-queue-42",
+   "topicId": "delivery",
+   "questionId": "storage-settings"
+  },
+  {
+   "termId": "d-queue-43",
+   "topicId": "delivery",
+   "questionId": "offset"
+  },
+  {
+   "termId": "d-queue-44",
+   "topicId": "delivery",
+   "questionId": "ack"
+  },
+  {
+   "termId": "d-queue-45",
+   "topicId": "delivery",
+   "questionId": "guarantees"
+  },
+  {
+   "termId": "d-queue-46",
+   "topicId": "saga",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-queue-47",
+   "topicId": "retry",
+   "questionId": "breaker"
+  },
+  {
+   "termId": "d-queue-48",
+   "topicId": "process",
+   "questionId": "cron-twice"
+  },
+  {
+   "termId": "d-sync-17",
+   "topicId": "data-representation",
+   "questionId": "date-text"
+  },
+  {
+   "termId": "d-sync-17",
+   "topicId": "time-order",
+   "questionId": "utc"
+  },
+  {
+   "termId": "d-run-16",
+   "topicId": "process",
+   "questionId": "syscall"
+  },
+  {
+   "termId": "d-run-17",
+   "topicId": "process",
+   "questionId": "graceful"
+  },
+  {
+   "termId": "d-run-18",
+   "topicId": "memory",
+   "questionId": "leak"
+  },
+  {
+   "termId": "d-run-19",
+   "topicId": "runtime",
+   "questionId": "what-runtime"
+  },
+  {
+   "termId": "d-ui-18",
+   "topicId": "client-state",
+   "questionId": "redraw"
+  },
+  {
+   "termId": "d-ui-18",
+   "topicId": "browser-render",
+   "questionId": "virtual-dom"
+  },
+  {
+   "termId": "d-ops-27",
+   "topicId": "observability",
+   "questionId": "collect"
+  },
+  {
+   "termId": "d-ops-28",
+   "topicId": "slo",
+   "questionId": "alert"
+  },
+  {
+   "termId": "d-ops-28",
+   "topicId": "observability",
+   "questionId": "alert-rule"
+  },
+  {
+   "termId": "d-ops-29",
+   "topicId": "fault-domains",
+   "questionId": "zone-region"
+  },
+  {
+   "termId": "d-migr-14",
+   "topicId": "etl-cdc",
+   "questionId": "intro"
+  },
+  {
+   "termId": "d-rag-31",
+   "topicId": "inverted-index",
+   "questionId": "own-or-engine"
+  },
+  {
+   "termId": "d-llm-18",
+   "topicId": "gpu",
+   "questionId": "kv"
+  },
+  {
+   "termId": "d-llm-18",
+   "topicId": "agents",
+   "questionId": "basic"
+  },
+  {
+   "termId": "d-llm-19",
+   "topicId": "ml-training",
+   "questionId": "basic"
+  },
+  {
+   "termId": "d-money-3",
+   "topicId": "ledger",
+   "questionId": "posting"
+  },
+  {
+   "termId": "d-money-3",
+   "topicId": "ledger",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-money-4",
+   "topicId": "ledger",
+   "questionId": "why-two"
+  },
+  {
+   "termId": "d-money-4",
+   "topicId": "ledger",
+   "questionId": "conservation"
+  },
+  {
+   "termId": "d-money-5",
+   "topicId": "ledger",
+   "questionId": "debit-credit"
   }
  ]
 }

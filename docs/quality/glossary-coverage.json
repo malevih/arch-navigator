@@ -10,7 +10,8 @@
   {
    "topicId": "cpu",
    "termIds": [
-    "d-base-14"
+    "d-base-14",
+    "d-base-22"
    ],
    "aliasQuestionIds": [
     "isa",
@@ -23,7 +24,10 @@
    "topicId": "memory",
    "termIds": [
     "d-base-5",
-    "d-run-7"
+    "d-run-7",
+    "d-base-21",
+    "d-store-18",
+    "d-run-18"
    ],
    "aliasQuestionIds": [
     "ram",
@@ -40,7 +44,10 @@
     "d-db-20",
     "d-db-28",
     "d-db-5",
-    "d-ops-3"
+    "d-ops-3",
+    "d-db-64",
+    "d-store-16",
+    "d-store-17"
    ],
    "aliasQuestionIds": [
     "fsync",
@@ -56,7 +63,12 @@
    "topicId": "process",
    "termIds": [
     "d-base-4",
-    "d-base-5"
+    "d-base-5",
+    "d-base-18",
+    "d-base-19",
+    "d-queue-48",
+    "d-run-16",
+    "d-run-17"
    ],
    "aliasQuestionIds": [
     "thread",
@@ -139,7 +151,9 @@
   {
    "topicId": "gpu",
    "termIds": [
-    "d-base-17"
+    "d-base-17",
+    "d-base-23",
+    "d-llm-18"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -181,7 +195,9 @@
    "topicId": "tcp-udp",
    "termIds": [
     "d-net-5",
-    "d-net-37"
+    "d-net-37",
+    "d-net-66",
+    "d-net-67"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -223,7 +239,8 @@
     "d-net-28",
     "d-net-8",
     "d-net-9",
-    "d-patterns-10"
+    "d-patterns-10",
+    "d-net-65"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -263,7 +280,8 @@
    "topicId": "state-machine",
    "termIds": [
     "d-queue-12",
-    "d-queue-14"
+    "d-queue-14",
+    "d-patterns-25"
    ],
    "aliasQuestionIds": [
     "what"
@@ -285,7 +303,10 @@
     "d-db-30",
     "d-db-31",
     "d-db-8",
-    "d-migr-3"
+    "d-migr-3",
+    "d-fmt-10",
+    "d-db-65",
+    "d-db-69"
    ],
    "aliasQuestionIds": [
     "constraints"
@@ -333,7 +354,8 @@
     "d-db-39",
     "d-db-40",
     "d-db-41",
-    "d-db-42"
+    "d-db-42",
+    "d-db-65"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -350,7 +372,8 @@
     "d-db-4",
     "d-db-5",
     "d-queue-15",
-    "d-queue-19"
+    "d-queue-19",
+    "d-db-68"
    ],
    "aliasQuestionIds": [
     "autocommit",
@@ -383,7 +406,9 @@
    "termIds": [
     "d-db-11",
     "d-db-12",
-    "d-db-13"
+    "d-db-13",
+    "d-db-66",
+    "d-db-67"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -415,7 +440,10 @@
    "termIds": [
     "d-queue-14",
     "d-queue-16",
-    "d-sec-23"
+    "d-sec-23",
+    "d-money-3",
+    "d-money-4",
+    "d-money-5"
    ],
    "aliasQuestionIds": [
     "what",
@@ -506,7 +534,8 @@
    "topicId": "retry",
    "termIds": [
     "d-queue-13",
-    "d-queue-38"
+    "d-queue-38",
+    "d-queue-47"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -539,7 +568,12 @@
    "termIds": [
     "d-net-26",
     "d-queue-17",
-    "d-queue-29"
+    "d-queue-29",
+    "d-queue-41",
+    "d-queue-42",
+    "d-queue-43",
+    "d-queue-44",
+    "d-queue-45"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -573,7 +607,8 @@
     "d-queue-30",
     "d-queue-31",
     "d-queue-32",
-    "d-queue-33"
+    "d-queue-33",
+    "d-queue-41"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -598,7 +633,8 @@
    "termIds": [
     "d-db-5",
     "d-db-53",
-    "d-queue-15"
+    "d-queue-15",
+    "d-queue-46"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -720,7 +756,8 @@
     "d-net-42",
     "d-net-43",
     "d-net-44",
-    "d-net-45"
+    "d-net-45",
+    "d-net-65"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -783,7 +820,8 @@
     "d-net-27",
     "d-net-59",
     "d-net-60",
-    "d-net-61"
+    "d-net-61",
+    "d-net-66"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -792,7 +830,8 @@
   {
    "topicId": "media-codec",
    "termIds": [
-    "d-fmt-7"
+    "d-fmt-7",
+    "d-fmt-11"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -810,7 +849,8 @@
   {
    "topicId": "webrtc",
    "termIds": [
-    "d-net-64"
+    "d-net-64",
+    "d-net-68"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -852,7 +892,8 @@
     "d-rag-16",
     "d-rag-17",
     "d-rag-18",
-    "d-rag-19"
+    "d-rag-19",
+    "d-rag-31"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -920,7 +961,8 @@
    "topicId": "etl-cdc",
    "termIds": [
     "d-migr-5",
-    "d-migr-13"
+    "d-migr-13",
+    "d-migr-14"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1147,7 +1189,8 @@
     "d-db-48",
     "d-db-57",
     "d-load-12",
-    "d-ops-13"
+    "d-ops-13",
+    "d-ops-29"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1160,7 +1203,9 @@
   {
    "topicId": "backup",
    "termIds": [
-    "d-db-28"
+    "d-db-28",
+    "d-db-64",
+    "d-db-70"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1174,7 +1219,8 @@
     "d-base-15",
     "d-load-17",
     "d-load-18",
-    "d-load-19"
+    "d-load-19",
+    "d-ops-28"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1193,7 +1239,9 @@
     "d-ops-16",
     "d-ops-17",
     "d-ops-18",
-    "d-ops-19"
+    "d-ops-19",
+    "d-ops-27",
+    "d-ops-28"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1376,7 +1424,8 @@
     "d-agent-4",
     "d-agent-8",
     "d-llm-12",
-    "d-agent-13"
+    "d-agent-13",
+    "d-llm-18"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1406,7 +1455,10 @@
    "topicId": "data-representation",
    "termIds": [
     "d-net-12",
-    "d-sec-12"
+    "d-sec-12",
+    "d-fmt-8",
+    "d-fmt-9",
+    "d-sync-17"
    ],
    "aliasQuestionIds": [
     "bit",
@@ -1422,7 +1474,10 @@
   {
    "topicId": "numeric-representation",
    "termIds": [
-    "d-net-12"
+    "d-net-12",
+    "d-algo-25",
+    "d-algo-26",
+    "d-money-1"
    ],
    "aliasQuestionIds": [
     "float",
@@ -1449,7 +1504,8 @@
     "d-py-1",
     "d-algo-0",
     "d-algo-1",
-    "d-algo-2"
+    "d-algo-2",
+    "d-fmt-10"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1534,7 +1590,9 @@
     "d-run-3",
     "d-run-4",
     "d-run-5",
-    "d-run-6"
+    "d-run-6",
+    "d-base-20",
+    "d-run-19"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1597,7 +1655,8 @@
     "d-net-55",
     "d-net-56",
     "d-net-57",
-    "d-net-58"
+    "d-net-58",
+    "d-net-67"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1638,7 +1697,8 @@
     "d-sync-2",
     "d-sync-3",
     "d-sync-4",
-    "d-sync-5"
+    "d-sync-5",
+    "d-sync-17"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1735,7 +1795,8 @@
     "d-net-23",
     "d-patterns-4",
     "d-py-1",
-    "d-py-8"
+    "d-py-8",
+    "d-fmt-10"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1862,7 +1923,8 @@
     "d-ui-1",
     "d-ui-2",
     "d-ui-3",
-    "d-ui-4"
+    "d-ui-4",
+    "d-ui-18"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1881,7 +1943,8 @@
     "d-ui-9",
     "d-ui-10",
     "d-ui-11",
-    "d-ui-12"
+    "d-ui-12",
+    "d-ui-18"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1942,7 +2005,8 @@
    "termIds": [
     "d-llm-10",
     "d-llm-9",
-    "d-llm-15"
+    "d-llm-15",
+    "d-llm-19"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
@@ -1959,13 +2023,17 @@
   },
   {
    "topicId": "money",
-   "termIds": [],
+   "termIds": [
+    "d-money-0",
+    "d-money-1",
+    "d-money-2"
+   ],
    "aliasQuestionIds": [
     "minor",
     "round-boundary"
    ],
    "relatedCandidates": [],
-   "status": "alias-only"
+   "status": "linked"
   }
  ]
 }
