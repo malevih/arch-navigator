@@ -6,6 +6,7 @@
 Место (#раздел или #:~:text=фраза) ищется в HTML без запуска JavaScript, поэтому «не найдено» надо посмотреть глазами.
 """
 import collections
+import difflib
 import html
 import json
 import re
@@ -40,12 +41,22 @@ def plain(text):
     return re.sub(r"\s+", "", text).lower()
 
 
+def anchors(page):
+    return {html.unescape(v) for v in re.findall(r"""\b(?:id|name)\s*=\s*["']?([^"'\s>]+)""", page)}
+
+
+def similar(page, fragment):
+    """Похожие якоря: раздел чаще переименовали, чем убрали."""
+    by_lower = {a.lower(): a for a in anchors(page)}
+    want = unquote(fragment.partition(":~:")[0]).lower()
+    return [by_lower[m] for m in difflib.get_close_matches(want, by_lower, 3)]
+
+
 def has_place(page, fragment):
     """Есть ли на странице якорь и все фразы из #якорь:~:text=начало,конец."""
     anchor, _, directive = fragment.partition(":~:")
     if anchor:
-        ids = {html.unescape(v) for v in re.findall(r"""\b(?:id|name)=["']?([^"'\s>]+)""", page)}
-        if not {anchor, unquote(anchor), "user-content-" + anchor} & ids:
+        if not {anchor, unquote(anchor), "user-content-" + anchor} & anchors(page):
             return False
     body = plain(page) if directive else ""
     for part in directive.split("&"):
@@ -90,7 +101,7 @@ def check(found):
             elif fragment and page is None:
                 yield url, f"{UNKNOWN}: место в файле, а не в HTML"
             elif fragment and not has_place(page, fragment):
-                yield url, MISSING
+                yield url, f"{MISSING}: похожие {similar(page, fragment)}, размер страницы {len(page)}"
             else:
                 yield url, "есть"
 

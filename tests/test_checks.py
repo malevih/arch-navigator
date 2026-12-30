@@ -27,4 +27,6 @@ def test_place_on_a_page():
     page = "<h2 id='setup'>Set&nbsp;up</h2><script>hidden</script><p>One <b>two</b>\n three, four</p>"
     has = lambda f: check_sources.has_place(page, f)
     assert has("setup") and has(":~:text=one%20two") and has("setup:~:text=Two,four")
+    assert check_sources.has_place("<a name = 'x'>", "x")
+    assert check_sources.similar("<h2 id=set-up>", "Setup") == ["set-up"]
     assert not has("gone") and not has(":~:text=hidden") and not has("setup:~:text=five")
