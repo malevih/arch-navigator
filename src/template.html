@@ -17,7 +17,7 @@
 <section class="pintro hm-hero">
 <h2>Навигатор AI-инженера</h2>
 <p class="hm-lead">Бесплатный справочник для разработчиков, которые хотят строить системы на больших языковых моделях (LLM). Как такие системы устроены, какие решения в них принимают и почему — и как потом объяснить это на собеседовании.</p>
-<div class="hm-acts"><a class="hm-btn hm-main" href="#catalog">Выбрать бизнес-проект</a><a class="hm-btn" href="#learning">Начать путь понимания</a><a class="hm-btn" id="hm-go" href="#route">Начать с недели 1</a><a class="hm-btn" href="#dict">Открыть словарь</a></div>
+<div class="hm-acts"><a class="hm-btn hm-main" href="#catalog">Выбрать бизнес-проект</a><a class="hm-btn" href="#learning">Начать путь понимания</a><a class="hm-btn" id="hm-go" href="#route">Открыть маршрут</a><a class="hm-btn" href="#dict">Открыть словарь</a></div>
 </section>
 <div class="pmain hm">
 <section class="hm-blk"><h3>Для кого</h3>
@@ -28,7 +28,7 @@
 </ul>
 </section>
 <section class="hm-blk"><h3>Как устроен сайт</h3>
-<p class="mut">Четыре части. Можно идти по маршруту неделя за неделей, а можно сразу открыть ту, что нужна сейчас.</p>
+<p class="mut">Четыре части. Можно идти по маршруту шаг за шагом, а можно сразу открыть ту, что нужна сейчас.</p>
 <div class="hm-map">
 <a class="hm-part" href="#route" style="--hc:var(--good)"><b>Учёба</b><span>Учишься и проверяешь себя</span><small>Маршрут · Словарь · Просто о сложном · Повторение · Тренажёр</small></a>
 <a class="hm-part" href="#arch" style="--hc:var(--co)"><b>Справочник</b><span>Ищешь решение конкретной задачи</span><small>Архитектура · Типовые задачи · Проблемы и решения · Инструменты · LLM в проде · AI-инженерия · Паттерны кода</small></a>
@@ -36,7 +36,7 @@
 <a class="hm-part" href="#interview" style="--hc:var(--weak)"><b>Карьера</b><span>Готовишься к собеседованию</span><small>Собеседование</small></a>
 </div>
 <div class="hm-links">
-<p><b>Маршрут</b> связывает всё в план на 20 недель: в каждой неделе — что прочитать в справочнике, что сделать руками и чем проверить себя.</p>
+<p><b>Маршрут</b> ведёт по шагам: сначала общая основа, потом бэкенд или AI. В каждом шаге видно, что прочитать, что сделать руками и чем проверить себя.</p>
 <p><b>Словарь</b> — общий язык сайта: у каждого термина видно, в каких разделах он встречается, и туда можно перейти.</p>
 <p><b>Повторение и Тренажёр</b> закрепляют прочитанное: карточки возвращают то, что забываешь, а тренажёр задаёт вопросы как на собеседовании.</p>
 </div>
@@ -107,11 +107,11 @@
 </div>
 <div id="tab-route" role="region" class="tp" aria-labelledby="t-route" hidden>
 <section class="pintro">
-<h2>Маршрут на 20 недель</h2>
-<p>20 недель по справочнику: что читать, что сделать руками и как проверить себя. Основы → LLM и RAG → продакшен → портфолио и поиск работы → собеседования. Идёшь в своём темпе: отмечай пройденные недели, а «следующая неделя» всегда покажет, где ты остановился.</p>
-<div class="rtbar"><div class="rttrack"><div id="rt-fill"></div></div><p id="rt-txt" class="q"></p><button id="rt-now" class="cdmain">К следующей неделе</button></div>
+<h2>Маршрут</h2>
+<p>Сначала общая основа, потом своя ветка: бэкенд или AI. Основу уже знаешь? Открывай сразу свою ветку. В каждом шаге написано, что нужно знать заранее.</p>
+<div class="rtbar"><div class="rttrack"><div id="rt-fill"></div></div><p id="rt-txt" class="q"></p><button id="rt-now" class="cdmain" hidden>Продолжить</button></div>
 </section>
-<div class="pmain" id="rt-list"></div>
+<div class="pmain rtmap" id="rt-list"></div>
 </div>
 <div id="tab-dict" role="region" class="tp" aria-labelledby="t-dict" hidden>
 <section class="pintro">

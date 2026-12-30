@@ -1,13 +1,59 @@
 [
  {
-  "g": "Блок 1 · основа",
-  "n": "Как устроено приложение целиком",
+  "id": "o0",
+  "t": "base",
+  "n": "Азы, если не программировал",
+  "k": "биты, типы, функции",
+  "topics": [
+   "data-representation",
+   "types-state",
+   "control-flow",
+   "functions",
+   "data-structures",
+   "complexity",
+   "hash-tables",
+   "probability",
+   "estimation"
+  ]
+ },
+ {
+  "id": "o1",
+  "t": "base",
+  "n": "Как программа работает",
+  "k": "память, SSD, процессы, кеши процессора",
+  "topics": [
+   "cpu",
+   "memory",
+   "process",
+   "io",
+   "persistent-storage"
+  ],
+  "pr": [
+   "bank/runtime",
+   "audio/runtime"
+  ],
   "r": [
    "g-base",
+   "s-arch"
+  ]
+ },
+ {
+  "id": "o2",
+  "t": "base",
+  "n": "Сеть и API",
+  "k": "HTTP, коды 403 и 404, договор API",
+  "topics": [
+   "network-layers",
+   "network",
+   "http",
+   "serialization",
+   "contracts"
+  ],
+  "pr": [
+   "audio/network"
+  ],
+  "r": [
    "g-net",
-   "s-arch",
-   "s-db",
-   "s-deploy",
    "p-idea",
    "gloss"
   ],
@@ -15,24 +61,94 @@
   "c": "Карточки: колода «Термины архитектуры», 10 минут в день"
  },
  {
-  "g": "Блок 1 · основа",
-  "n": "База данных и её проблемы",
+  "id": "o3",
+  "t": "base",
+  "n": "База данных",
+  "k": "таблицы, индексы, транзакции",
+  "topics": [
+   "requirements",
+   "domain-model",
+   "schema",
+   "sql",
+   "index",
+   "transactions"
+  ],
+  "pr": [
+   "audio/storage"
+  ],
   "r": [
    "g-db",
    "s-db",
    "f-n1",
    "f-idx",
    "f-pool",
-   "f-race",
-   "b-n1",
-   "b-race"
+   "b-n1"
   ],
   "d": "Возьми свой или любой открытый проект: найди запрос к базе в цикле и проверь, нет ли там N+1.",
   "c": "«Найди баг»: задачи 6–10 без подсказок"
  },
  {
-  "g": "Блок 1 · основа",
-  "n": "Тесты: pytest и что тестировать",
+  "id": "o4",
+  "t": "base",
+  "n": "Вход и права",
+  "k": "кто ты, что можно, чего бояться",
+  "topics": [
+   "authn",
+   "authz",
+   "threat-model"
+  ],
+  "pr": [
+   "audio/security"
+  ],
+  "r": [
+   "g-sec",
+   "s-auth",
+   "z-access",
+   "f-idor",
+   "f-sqli"
+  ],
+  "c": "«Найди баг»: задачи 11–14, 16, 18"
+ },
+ {
+  "id": "o5",
+  "t": "base",
+  "n": "Сбои и очереди",
+  "k": "таймауты, повторы, долгие задачи",
+  "topics": [
+   "state-machine",
+   "failure-model",
+   "timeouts",
+   "retry",
+   "idempotency",
+   "queue"
+  ],
+  "pr": [
+   "audio/queue",
+   "audio/reliability"
+  ],
+  "r": [
+   "g-queue",
+   "s-jobs",
+   "z-long",
+   "tl-queue",
+   "f-to",
+   "f-dup",
+   "b-rty",
+   "b-hook"
+  ],
+  "d": "Добавь в проект таймауты, повторы с паузой и лимит запросов на пользователя.",
+  "c": "Тренажёр: «System design» — проверка договоров"
+ },
+ {
+  "id": "o6",
+  "t": "base",
+  "n": "Git, тесты, замеры",
+  "k": "версии кода, pytest, p95",
+  "topics": [
+   "version-control",
+   "testing",
+   "latency-throughput"
+  ],
   "r": [
    "g-test",
    "g-py",
@@ -47,13 +163,151 @@
   "c": "Объясни вслух, когда мок нужен, а когда вреден"
  },
  {
-  "g": "Блок 1 · основа",
-  "n": "Docker, деплой и «у меня работает»",
+  "id": "b1",
+  "t": "back",
+  "n": "Модули и версии API",
+  "k": "границы, договор, старые клиенты",
+  "topics": [
+   "boundaries",
+   "api-evolution"
+  ]
+ },
+ {
+  "id": "b2",
+  "t": "back",
+  "n": "Транзакции и гонки",
+  "k": "два человека меняют одно и то же",
+  "topics": [
+   "parallelism",
+   "async-io",
+   "race",
+   "isolation",
+   "locking"
+  ],
+  "pr": [
+   "bank/transaction",
+   "bank/concurrency",
+   "audio/concurrency"
+  ],
+  "r": [
+   "f-race",
+   "b-race"
+  ]
+ },
+ {
+  "id": "b3",
+  "t": "back",
+  "n": "Деньги без двойного списания",
+  "k": "округление, проводки, ключ идемпотентности",
+  "topics": [
+   "numeric-representation",
+   "money",
+   "ledger"
+  ],
+  "q": [
+   "idempotency/key",
+   "idempotency/parallel"
+  ],
+  "pr": [
+   "bank/money",
+   "bank/ledger",
+   "bank/network",
+   "bank/idempotency"
+  ]
+ },
+ {
+  "id": "b4",
+  "t": "back",
+  "n": "События и живые обновления",
+  "k": "WebSocket, SSE, outbox, saga",
+  "topics": [
+   "delivery",
+   "pubsub",
+   "event-log",
+   "outbox",
+   "saga",
+   "websocket",
+   "client-state"
+  ],
+  "pr": [
+   "bank/events"
+  ]
+ },
+ {
+  "id": "b5",
+  "t": "back",
+  "n": "Скорость и нагрузка",
+  "k": "где тормозит, кеш, балансировка",
+  "topics": [
+   "profiling",
+   "cache",
+   "load-balancing",
+   "capacity",
+   "backpressure"
+  ],
+  "pr": [
+   "audio/cache"
+  ],
+  "r": [
+   "s-cache",
+   "b-ckey"
+  ]
+ },
+ {
+  "id": "b6",
+  "t": "back",
+  "n": "Рост базы и файлы",
+  "k": "копии, шарды, хранилище файлов",
+  "topics": [
+   "replication",
+   "partitioning",
+   "distributed-consistency",
+   "object-storage"
+  ]
+ },
+ {
+  "id": "b7",
+  "t": "back",
+  "n": "Защита данных",
+  "k": "токены, шифрование, данные разных клиентов",
+  "topics": [
+   "tls",
+   "crypto-hashes",
+   "tokens",
+   "oidc",
+   "browser-security",
+   "tenant-isolation",
+   "encryption",
+   "key-management",
+   "data-minimization"
+  ],
+  "r": [
+   "z-tenants",
+   "b-tnt"
+  ],
+  "d": "Добавь в проект второго клиента и тест «A не видит документы B»."
+ },
+ {
+  "id": "b8",
+  "t": "back",
+  "n": "Деплой и наблюдение",
+  "k": "контейнеры, откат, логи, метрики",
+  "topics": [
+   "virtualization",
+   "deployment",
+   "observability",
+   "slo"
+  ],
+  "pr": [
+   "audio/ops"
+  ],
   "r": [
    "g-ops",
    "g-migr",
    "s-deploy",
+   "s-obs",
    "f-env",
+   "f-debug",
    "t-ci",
    "p-launch"
   ],
@@ -61,21 +315,78 @@
   "c": "Тренажёр: 1 вопрос из «Проблем в проде»"
  },
  {
-  "g": "Блок 2 · LLM и RAG",
-  "n": "Как работает LLM",
+  "id": "b9",
+  "t": "back",
+  "n": "Сверка и восстановление",
+  "k": "расхождения, аудит, бэкапы",
+  "topics": [
+   "reconciliation",
+   "audit",
+   "backup",
+   "fault-domains"
+  ],
+  "pr": [
+   "bank/reconcile",
+   "bank/recovery",
+   "audio/system"
+  ]
+ },
+ {
+  "id": "a1",
+  "t": "ai",
+  "n": "Как работает модель",
+  "k": "обучение, токены, цена",
+  "topics": [
+   "ml-training",
+   "ml-inference"
+  ],
+  "w": [
+   "d-llm-18",
+   "d-llm-0",
+   "d-llm-1",
+   "d-llm-3"
+  ],
   "r": [
    "g-llm",
    "iv-llm",
    "s-model",
-   "l-cost",
-   "tl-serve"
+   "l-cost"
   ],
   "d": "Запусти локальную модель (Ollama или LM Studio) и посчитай, сколько токенов в одной странице текста.",
   "c": "Карточки: колода «Основы LLM»"
  },
  {
-  "g": "Блок 2 · LLM и RAG",
-  "n": "Разбор документов и нарезка",
+  "id": "a2",
+  "t": "ai",
+  "n": "Эмбеддинги",
+  "k": "смысл текста числами",
+  "topics": [
+   "embeddings"
+  ],
+  "w": [
+   "d-llm-5",
+   "d-llm-6",
+   "d-rag-2"
+  ],
+  "r": [
+   "tl-vec"
+  ]
+ },
+ {
+  "id": "a3",
+  "t": "ai",
+  "n": "Чанки",
+  "k": "как делить документы",
+  "q": [
+   "embeddings/parts",
+   "rag/guard",
+   "file-integrity/chunk"
+  ],
+  "w": [
+   "d-rag-1",
+   "d-rag-9",
+   "d-rag-10"
+  ],
   "r": [
    "g-rag",
    "tl-parse",
@@ -83,23 +394,102 @@
    "c-doc"
   ],
   "d": "Прогони 5 неудобных документов (скан, таблица, PDF в две колонки) через 2 парсера и сравни результат глазами.",
-  "c": "Объясни вслух, почему плохой разбор портит весь RAG"
+  "c": "Объясни вслух, почему плохой разбор портит весь RAG",
+  "need": [
+   "a2"
+  ],
+  "soon": "Полный разбор темы ещё пишется."
  },
  {
-  "g": "Блок 2 · LLM и RAG",
-  "n": "Эмбеддинги и векторный поиск",
+  "id": "a4",
+  "t": "ai",
+  "n": "Поиск",
+  "k": "по словам, по смыслу, вместе",
+  "topics": [
+   "inverted-index",
+   "ranking"
+  ],
+  "q": [
+   "ranking/hybrid",
+   "ranking/rerank"
+  ],
+  "w": [
+   "d-rag-4",
+   "d-rag-8",
+   "d-rag-3"
+  ],
   "r": [
-   "s-know",
-   "tl-vec",
-   "z-search",
-   "c-rag"
+   "z-search"
   ],
   "d": "Свой RAG-проект, шаг 1–2: pgvector, индексация 20 документов.",
   "c": "Тренажёр: «LLM и RAG»"
  },
  {
-  "g": "Блок 2 · LLM и RAG",
-  "n": "Ответ со ссылками и проверка качества",
+  "id": "a5",
+  "t": "ai",
+  "n": "Собрать RAG",
+  "k": "поиск, права и ответ со ссылкой",
+  "topics": [
+   "rag"
+  ],
+  "q": [
+   "rag/intro",
+   "rag/access",
+   "rag/worked",
+   "rag/trace"
+  ],
+  "w": [
+   "d-rag-0",
+   "d-rag-11",
+   "d-rag-30"
+  ],
+  "r": [
+   "c-rag"
+  ]
+ },
+ {
+  "id": "a6",
+  "t": "ai",
+  "n": "Документ изменился",
+  "k": "обновить поиск без остановки",
+  "topics": [
+   "index-freshness"
+  ],
+  "q": [
+   "index-freshness/rag",
+   "rag/basic",
+   "rag/diagnose",
+   "index-freshness/how-update",
+   "index-freshness/version",
+   "index-freshness/deleted",
+   "index-freshness/rebuild",
+   "index-freshness/during-rebuild",
+   "index-freshness/test",
+   "embeddings/diagnose"
+  ],
+  "w": [
+   "d-rag-21",
+   "d-rag-23"
+  ],
+  "d": "Свой RAG-проект: индексация в фоне через очередь со статусом задачи."
+ },
+ {
+  "id": "a7",
+  "t": "ai",
+  "n": "Качество ответов",
+  "k": "свой набор вопросов, сравнение версий",
+  "topics": [
+   "eval",
+   "experiments"
+  ],
+  "q": [
+   "eval/who",
+   "eval/guard"
+  ],
+  "w": [
+   "d-agent-5",
+   "d-agent-6"
+  ],
   "r": [
    "f-hal",
    "t-evals",
@@ -111,83 +501,86 @@
   "c": "«Найди баг»: задачи 15 и 20"
  },
  {
-  "g": "Блок 3 · продакшен",
-  "n": "Долгие операции и очереди",
-  "r": [
-   "g-queue",
-   "s-jobs",
-   "z-long",
-   "tl-queue",
-   "f-to",
-   "f-dup",
-   "b-rty",
-   "b-hook"
+  "id": "a8",
+  "t": "ai",
+  "n": "Агенты и инструменты",
+  "k": "цикл, лимит шагов, чужие указания",
+  "topics": [
+   "agents"
   ],
-  "d": "Свой RAG-проект: индексация в фоне через очередь со статусом задачи.",
-  "c": "Тренажёр: «System design» — проверка договоров"
+  "q": [
+   "rag/injection"
+  ],
+  "w": [
+   "d-llm-12",
+   "d-agent-3",
+   "d-agent-12"
+  ],
+  "r": [
+   "g-agent",
+   "s-orch",
+   "tl-agents",
+   "l-guard",
+   "f-loop",
+   "f-pi",
+   "b-loop",
+   "b-pinj"
+  ],
+  "d": "Добавь в проект один инструмент (поиск по номеру пункта) с лимитом шагов.",
+  "c": "Тренажёр: «LLM и RAG», вопрос про prompt injection"
  },
  {
-  "g": "Блок 3 · продакшен",
-  "n": "Кеш, лимиты, надёжность",
+  "id": "a9",
+  "t": "ai",
+  "n": "Дообучение",
+  "k": "когда учить модель, LoRA, переобучение",
+  "q": [
+   "ml-training/diagnose",
+   "ml-training/split"
+  ],
+  "w": [
+   "d-llm-9"
+  ],
+  "need": [
+   "a1"
+  ],
+  "soon": "Полный разбор темы ещё пишется."
+ },
+ {
+  "id": "a10",
+  "t": "ai",
+  "n": "Запуск и цена",
+  "k": "видеокарта, кеш, лимиты, трейсы",
+  "topics": [
+   "gpu",
+   "batching"
+  ],
+  "pr": [
+   "audio/gpu"
+  ],
+  "w": [
+   "d-agent-8",
+   "d-agent-9",
+   "d-agent-10"
+  ],
   "r": [
-   "s-cache",
+   "tl-serve",
    "l-cache",
    "l-rel",
    "l-limit",
    "z-external",
-   "b-ckey"
-  ],
-  "d": "Добавь в проект таймауты, повторы с паузой и лимит запросов на пользователя.",
-  "c": "Объясни вслух три вида кеша в LLM-системах"
- },
- {
-  "g": "Блок 3 · продакшен",
-  "n": "Безопасность и мультиарендность",
-  "r": [
-   "g-sec",
-   "s-auth",
-   "z-access",
-   "z-tenants",
-   "f-idor",
-   "f-sqli",
-   "f-pi",
-   "l-guard",
-   "b-tnt",
-   "b-pinj"
-  ],
-  "d": "Добавь в проект второго клиента и тест «A не видит документы B».",
-  "c": "«Найди баг»: задачи 11–14, 16, 18"
- },
- {
-  "g": "Блок 3 · продакшен",
-  "n": "Наблюдаемость и цена",
-  "r": [
-   "g-agent",
-   "s-obs",
    "l-obs",
-   "l-cost",
    "l-map",
-   "f-debug",
    "f-cost"
   ],
   "d": "Подключи Langfuse (локально) и посмотри трейс одного запроса.",
   "c": "Калькулятор стоимости: посчитай свой проект"
  },
  {
-  "g": "Блок 4 · портфолио и поиск работы",
-  "n": "Агенты и инструменты",
-  "r": [
-   "s-orch",
-   "tl-agents",
-   "f-loop",
-   "b-loop"
-  ],
-  "d": "Добавь в проект один инструмент (поиск по номеру пункта) с лимитом шагов.",
-  "c": "Тренажёр: «LLM и RAG», вопрос про prompt injection"
- },
- {
-  "g": "Блок 4 · портфолио и поиск работы",
+  "id": "j1",
+  "t": "job",
   "n": "Свой RAG-проект: доводка",
+  "k": "",
   "r": [
    "g-patterns",
    "p-build",
@@ -198,8 +591,10 @@
   "c": "Заполни рабочий лист защиты проекта"
  },
  {
-  "g": "Блок 4 · портфолио и поиск работы",
+  "id": "j2",
+  "t": "job",
   "n": "Профиль и резюме",
+  "k": "",
   "r": [
    "iv-up",
    "iv-en"
@@ -208,8 +603,10 @@
   "c": "Прочитай вслух английские фразы «Требования» и «Цена и сроки»"
  },
  {
-  "g": "Блок 4 · портфолио и поиск работы",
+  "id": "j3",
+  "t": "job",
   "n": "Первые отклики",
+  "k": "",
   "r": [
    "iv-up",
    "z-aiux",
@@ -219,8 +616,10 @@
   "c": "После каждого звонка — 3 строки: что спросили, где плавал"
  },
  {
-  "g": "Блок 5 · собеседования",
+  "id": "j4",
+  "t": "job",
   "n": "System design",
+  "k": "",
   "r": [
    "c-rag",
    "c-doc",
@@ -233,8 +632,10 @@
   "c": "Тренажёр: мини-собес по «System design» 3 раза за неделю"
  },
  {
-  "g": "Блок 5 · собеседования",
+  "id": "j5",
+  "t": "job",
   "n": "Coding-раунд",
+  "k": "",
   "r": [
    "g-py",
    "iv-code",
@@ -244,8 +645,10 @@
   "c": "Попроси ревью у коллеги или ИИ-ассистента"
  },
  {
-  "g": "Блок 5 · собеседования",
+  "id": "j6",
+  "t": "job",
   "n": "Защита проекта и behavioral",
+  "k": "",
   "r": [
    "iv-self",
    "iv-map"
@@ -254,8 +657,10 @@
   "c": "Тренажёр: «Защита проекта» и «Поведенческие»"
  },
  {
-  "g": "Блок 5 · собеседования",
+  "id": "j7",
+  "t": "job",
   "n": "Генеральная репетиция",
+  "k": "",
   "r": [
    "dr-main",
    "cd-main"

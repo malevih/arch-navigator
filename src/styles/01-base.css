@@ -133,10 +133,6 @@ h4.eng{margin:18px 0 4px;font-size:16px}
 .rttrack{flex:1 1 100%;height:8px;border-radius:4px;background:var(--zone);overflow:hidden}
 #rt-fill{height:100%;width:0;background:var(--good);transition:width .3s}
 #rt-txt{margin:0;flex:1 1 240px}
-.rtw.now{border:2px solid var(--co)}
-.rtw.ok{opacity:.75}
-.rtw ul{margin:6px 0 10px;padding-left:20px}.rtw li{margin:4px 0}
-.rtw p{margin:4px 0 10px}
 .rtok{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
 .rtok input{width:20px;height:20px}
 @media(prefers-reduced-motion:reduce){#rt-fill{transition:none}}

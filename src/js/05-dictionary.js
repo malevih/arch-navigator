@@ -53,5 +53,3 @@ const dF=()=>{const w=el("dict-q").value.toLowerCase().trim().split(/\s+/).filte
 el("dict-q").addEventListener("input",dF);
 el("dict-q").addEventListener("keydown",e=>{if(e.key==="Escape"){el("dict-q").value="";dF()}});
 el("dict-clr").addEventListener("click",()=>{el("dict-q").value="";dF();el("dict-q").focus()});}
-const RT=/*@json route*/null;
-const TABN0={eli5:"Просто о сложном",arch:"Архитектура",route:"Маршрут",dict:"Словарь",project:"Построение проекта",patterns:"Типовые задачи",fixes:"Проблемы и решения",cases:"Разборы систем",tests:"Тестирование",interview:"Собеседование",drill:"Тренажёр",tools:"Инструменты",bugs:"Найди баг",llmops:"LLM в проде",cards:"Повторение",gof:"Паттерны кода",ai:"AI-инженерия"};

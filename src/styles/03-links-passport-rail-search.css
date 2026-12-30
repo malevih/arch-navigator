@@ -2,8 +2,8 @@
 a{color:var(--co);text-decoration-thickness:1px;text-underline-offset:3px}
 a:visited{color:var(--co)}
 a:hover{text-decoration-thickness:2px}
-.rtw li a,.xl a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
-.rtw li a:hover,.xl a:hover{text-decoration-color:var(--ink)}
+.rtstep li a,.xl a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.rtstep li a:hover,.xl a:hover{text-decoration-color:var(--ink)}
 .srch input{padding-right:44px}
 .srch input::-webkit-search-cancel-button{display:none}
 #qclr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:6px;background:none;color:var(--mute);font-size:20px;line-height:1;display:grid;place-items:center}
