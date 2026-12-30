@@ -1,10 +1,12 @@
 """Журнал проверок полон, а проверка ссылок отличает найденное место от пропавшего."""
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import build_db  # noqa: E402
 import check_sources  # noqa: E402
 import checks  # noqa: E402
 
@@ -30,3 +32,15 @@ def test_place_on_a_page():
     assert check_sources.has_place("<a name = 'x'>", "x")
     assert check_sources.similar("<h2 id=set-up>", "Setup") == ["set-up"]
     assert not has("gone") and not has(":~:text=hidden") and not has("setup:~:text=five")
+
+
+def test_database_holds_every_question_and_drops_stale_dates():
+    now = {t: dict(q) for t, q in TOPICS.items()}
+    now["money"] = {qid: {} for qid in now["money"]}
+    db = sqlite3.connect(":memory:")
+    db.executescript(build_db.SCHEMA)
+    build_db.fill(db, lambda commit: now)
+    one = lambda sql: db.execute(sql).fetchone()[0]
+    assert one("SELECT count(*) FROM questions") == sum(map(len, TOPICS.values()))
+    assert one("SELECT count(*) FROM questions WHERE facts_checked IS NULL") == len(TOPICS["money"])
+    assert one("SELECT count(*) FROM search WHERE search MATCH 'ИДЕМПОТЕНТНОСТЬ'")

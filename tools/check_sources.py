@@ -77,6 +77,8 @@ def fetch(url):
             with urllib.request.urlopen(request, timeout=20) as reply:
                 kind = reply.headers.get_content_type()
                 page = reply.read().decode(reply.headers.get_content_charset() or "utf-8", "replace")
+                if "html" in kind and len(plain(page)) < 200:
+                    return f"{UNKNOWN}: вместо страницы заглушка", None
                 return None, page if "html" in kind else None
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
