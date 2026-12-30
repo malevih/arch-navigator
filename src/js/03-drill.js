@@ -4,7 +4,7 @@ drS.c=drS.c||Object.keys(DRC).filter(k=>k!=="shop");if(!drS.v2){if(!drS.c.includ
 const drSave=()=>{try{localStorage.setItem(DRK,JSON.stringify(drS))}catch(e){}};
 const drGo=g=>{if(!g)return null;const id=[g,"s-"+g,"z-"+g,"f-"+g,"c-"+g,"t-"+g].find(x=>el(x)&&el(x).closest(".tp"));if(!id)return null;return [el(id).closest(".tp").id.slice(4),id]};
 // Полные ответы лежат в темах; список вопросов тем известен к моменту первого клика.
-const drTopics=q=>q.t?`<p class="blk"><span class="k lbl">Полный ответ в темах</span></p><ul>${q.t.map(x=>x.split("/")).map(([t,i])=>`<li>${topicQuestionLink(t,i,topicLessons.get(t).questions.get(i))}</li>`).join("")}</ul>`:"";
+const drTopics=q=>q.t?`<p class="blk"><span class="k lbl">Подробнее в темах</span></p><ul>${q.t.map(x=>x.split("/")).map(([t,i])=>`<li>${topicQuestionLink(t,i,topicLessons.get(t).questions.get(i))}</li>`).join("")}</ul>`:"";
 let drRun=null,drTim=null;
 const drShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const drPick=n=>{const by={};drShuf(DRQ.filter(q=>drS.c.includes(q.c))).forEach(q=>(by[q.c]=by[q.c]||[]).push(q));const ks=drShuf(Object.keys(by)),out=[];while(out.length<n&&ks.some(k=>by[k].length))ks.forEach(k=>{if(out.length<n&&by[k].length)out.push(by[k].shift())});return out};
