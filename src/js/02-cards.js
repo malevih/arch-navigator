@@ -32,5 +32,5 @@ el("tab-cards").addEventListener("click",e=>{const k=e.target.closest("[data-cdk
 el("tab-cards").addEventListener("change",e=>{if(e.target.id==="cd-only"){cdS.only=e.target.checked;cdSave();cdStart()}if(e.target.id==="cd-nl"){cdS.nl=+e.target.value;cdSave();cdStart()}});
 document.addEventListener("keydown",e=>{if(el("tab-cards").hidden||e.target.closest("input,select,textarea")||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===" "&&cdCur&&el("cd-card").querySelector(".cdb")&&el("cd-card").querySelector(".cdb").hidden){e.preventDefault();cdReveal()}else if(["1","2","3"].includes(e.key)&&el("cd-card").querySelector(".cdg")&&!el("cd-card").querySelector(".cdg").hidden){cdGrade(+e.key-1)}});
 const DRSH=/*@json drill-shop-chain*/null;
-const DRC={"py": ["Python", 3], "shop": ["Цепочка: интернет-магазин", 4], "sd": ["System design", 5], "def": ["Защита проекта", 3], "prod": ["Проблемы в проде", 3], "llm": ["LLM и RAG", 2], "beh": ["Поведенческие", 2]};
+const DRC={"py": ["Python", 3], "shop": ["Цепочка: интернет-магазин", 4], "sd": ["System design", 5], "def": ["Защита проекта", 3], "prod": ["Проблемы в проде", 3], "llm": ["LLM и RAG", 2], "net": ["Сети", 3], "db": ["Базы данных", 3], "sec": ["Безопасность", 3], "pay": ["Деньги и надёжность", 3], "beh": ["Поведенческие", 2]};
 const DRQ=/*@json drill-questions*/null;

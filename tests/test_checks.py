@@ -51,3 +51,11 @@ def test_simple_explanations_name_real_cards():
     data = lambda name: json.loads((ROOT / "src/data" / f"{name}.json").read_text(encoding="utf-8"))
     terms = {t[0] for g in data("dict-terms") for t in g["terms"]}
     assert not {k for e in data("eli5-topics") for k in e["k"]} - terms
+
+
+def test_drill_questions_lead_to_existing_topic_answers():
+    data = lambda name: json.loads((ROOT / "src/data" / f"{name}.json").read_text(encoding="utf-8"))
+    known = {f'{lesson["topicId"]}/{question["id"]}' for lesson in data("topic-lessons")["lessons"]
+             for group in lesson["groups"] for question in group["questions"]}
+    links = {link for name in ("drill-questions", "drill-shop-chain") for q in data(name) for link in q.get("t", [])}
+    assert links and not links - known
