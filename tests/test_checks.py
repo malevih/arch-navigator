@@ -44,3 +44,10 @@ def test_database_holds_every_question_and_drops_stale_dates():
     assert one("SELECT count(*) FROM questions") == sum(map(len, TOPICS.values()))
     assert one("SELECT count(*) FROM questions WHERE facts_checked IS NULL") == len(TOPICS["money"])
     assert one("SELECT count(*) FROM search WHERE search MATCH 'ИДЕМПОТЕНТНОСТЬ'")
+
+
+def test_simple_explanations_name_real_cards():
+    """Слово без карточки раньше молча пропадало со страницы «Просто о сложном»."""
+    data = lambda name: json.loads((ROOT / "src/data" / f"{name}.json").read_text(encoding="utf-8"))
+    terms = {t[0] for g in data("dict-terms") for t in g["terms"]}
+    assert not {k for e in data("eli5-topics") for k in e["k"]} - terms
