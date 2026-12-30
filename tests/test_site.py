@@ -778,7 +778,7 @@ def test_review_mixes_decks_and_opens_a_topic_task(page):
     page.wait_for_timeout(300)
     question = page.inner_text("#cd-card .cdask")
     page.click("#cd-reveal")
-    page.wait_for_function("document.querySelector('#cd-card .cda').textContent.length > 20")
+    page.wait_for_function("/[^…]$/.test(document.querySelector('#cd-card .cda').textContent)")
     answer = page.inner_text("#cd-card .cda")
     decks = []
     for _ in range(8):
