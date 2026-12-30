@@ -113,6 +113,23 @@ def test_drill_shop_chain_runs_in_order(page, url, lang):
     assert page.errors == []
 
 
+def test_drill_question_leads_to_the_topic_answer(page, url, lang):
+    page.goto(f"{url}#drill")
+    page.wait_for_timeout(300)
+    for button in page.locator("[data-drc]").all():
+        if button.get_attribute("data-drc") != "pay":
+            button.click()
+    page.click('[data-drm="1"]')
+    page.click("#dr-done")
+    link = page.locator('#dr-box a[href^="#catalog/"]').first
+    href = link.get_attribute("href")
+    assert link.inner_text().endswith("?")
+    link.click()
+    page.wait_for_function("h => location.hash === h", arg=href)
+    page.locator(f'#tl-{href.split("/")[1]}--{href.split("/")[2]}').wait_for(state="visible")
+    assert page.errors == []
+
+
 def test_language_switcher_keeps_section(page, lang):
     page.goto(page.url.split("#")[0] + "#dict")
     page.wait_for_timeout(200)
