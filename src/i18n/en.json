@@ -1418,7 +1418,6 @@
  "Вопрос «что происходит, когда ты вводишь адрес в браузере» — классика собеседований: он проверяет, понимаешь ли ты все слои сразу.": "“What happens when you type an address into the browser” is an interview classic: it checks whether you understand all the layers at once.",
  "Вопрос простой: на сколько отдельных программ разбить систему. Чем больше частей, тем свободнее каждая. Но тем больше связей между ними и тем дольше искать, где сломалось.": "The question is simple: how many separate programs to split the system into. The more parts, the freer each one is. But there are more links between them, and it takes longer to find what broke.",
  "Вопросы естественным языком, RAG.": "Natural-language questions, RAG.",
- "Вопросы и ответы из всего справочника: термины, основы LLM, вопросы интервью, проблемы, баги и LLM в продакшене. Помогают закрепить пройденное за 10–15 минут в день.": "Questions and answers from the whole reference: terms, LLM basics, interview questions, problems, bugs and LLM in production. They help you lock in what you’ve covered in 10–15 minutes a day.",
  "Вопросы интервью": "Interview questions",
  "Вопросы интервьюера</span>": "Interviewer questions</span>",
  "Вопросы, на которые нужен свой ответ: API или своя модель; RAG, длинный контекст или дообучение; один вызов, workflow или агент; синхронно или через очередь; какая модель для какого шага; формат вывода; где человек в контуре; как мерить качество; как контролировать деньги": "Questions you need your own answer to: API or your own model; RAG, long context or fine-tuning; one call, workflow or agent; synchronous or via a queue; which model for which step; output format; where the human is in the loop; how to measure quality; how to control spend",
@@ -17856,5 +17855,9 @@
  "проверка здоровья, хелсчек": "",
  "флаг функции, фича-флаг": "feature toggle, feature switch",
  "попадание и промах, хит и мисс": "",
- "раздел, секция": ""
+ "раздел, секция": "",
+ "Вопросы и ответы из всего сайта: задачи из тем, термины, основы LLM, вопросы интервью, проблемы, баги и LLM в продакшене. Помогают закрепить пройденное за 10–15 минут в день.": "Questions and answers from the whole site: topic tasks, terms, LLM basics, interview questions, problems, bugs and LLM in production. They help you lock in what you’ve covered in 10–15 minutes a day.",
+ "Загружаю решение…": "Loading the solution…",
+ "Задачи из тем": "Topic tasks",
+ "Решение не загрузилось. Проверь связь или открой тему.": "The solution did not load. Check your connection or open the topic."
 }

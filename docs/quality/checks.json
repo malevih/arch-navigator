@@ -1,0 +1,23 @@
+[
+  {"date": "2026-12-23", "commit": "e97b847", "report": "READER-QUESTIONS.md", "checked": ["facts"], "topics": ["idempotency", "retry", "failure-model"]},
+  {"date": "2026-12-23", "commit": "653c9d1", "report": "TOPIC-events.md", "checked": ["facts", "translations"], "topics": ["delivery", "outbox", "saga"]},
+  {"date": "2026-12-23", "commit": "cee23c5", "report": "TOPIC-network.md", "checked": ["facts", "translations"], "topics": ["http", "contracts"]},
+  {"date": "2026-12-23", "commit": "dd02cb3", "report": "TOPIC-CONCURRENCY.md", "checked": ["facts"], "topics": ["race", "isolation", "locking"]},
+  {"date": "2026-12-23", "commit": "1342a4d", "report": "TOPIC-reconcile.md", "checked": ["facts", "translations"], "topics": ["reconciliation", "audit", "authz"]},
+  {"date": "2026-12-23", "commit": "b5338a9", "report": "TOPIC-recovery.md", "checked": ["facts", "translations"], "topics": ["backup", "fault-domains", "requirements"]},
+  {"date": "2026-12-24", "commit": "e343fc4", "report": "TOPIC-money.md", "checked": ["facts", "translations"], "topics": ["data-representation", "numeric-representation", "money", "cpu", "memory", "process"]},
+  {"date": "2026-12-24", "commit": "e343fc4", "report": "TOPIC-ledger.md", "checked": ["facts", "translations"], "topics": ["persistent-storage", "domain-model", "state-machine", "ledger", "transactions", "schema"]},
+  {"date": "2026-12-24", "commit": "3879865", "report": "TOPIC-transport.md", "checked": ["facts"], "topics": ["network-layers", "network", "dns", "tcp-udp", "tls", "timeouts"]},
+  {"date": "2026-12-24", "commit": "18f49ed", "report": "TOPIC-algorithms.md", "checked": ["facts", "translations"], "topics": ["control-flow", "types-state", "functions", "data-structures", "complexity", "hash-tables"]},
+  {"date": "2026-12-24", "commit": "18f49ed", "report": "TOPIC-queues.md", "checked": ["facts", "translations"], "topics": ["io", "async-io", "parallelism", "queue", "pubsub", "event-log", "backpressure"]},
+  {"date": "2026-12-24", "commit": "18f49ed", "report": "TOPIC-security.md", "checked": ["facts", "translations"], "topics": ["crypto-hashes", "encryption", "key-management", "threat-model", "data-minimization", "file-integrity"]},
+  {"date": "2026-12-25", "commit": "6d353ba", "report": "TOPIC-database.md", "checked": ["facts", "translations"], "topics": ["sql", "index", "replication", "partitioning", "distributed-consistency", "object-storage", "filesystem"]},
+  {"date": "2026-12-25", "commit": "9cce55d", "report": "TOPIC-access.md", "checked": ["facts", "translations"], "topics": ["authn", "tokens", "oidc", "tenant-isolation", "browser-security"]},
+  {"date": "2026-12-25", "commit": "fea147e", "report": "TOPIC-load.md", "checked": ["facts", "translations"], "topics": ["estimation", "probability", "latency-throughput", "capacity", "profiling", "slo"]},
+  {"date": "2026-12-25", "commit": "fea147e", "report": "TOPIC-delivery.md", "checked": ["facts"], "topics": ["cache", "load-balancing", "cdn", "sockets", "websocket"]},
+  {"date": "2026-12-25", "commit": "e111c59", "report": "TOPIC-code.md", "checked": ["facts"], "topics": ["boundaries", "serialization", "api-evolution", "testing", "version-control"]},
+  {"date": "2026-12-25", "commit": "e111c59", "report": "TOPIC-operations.md", "checked": ["facts"], "topics": ["runtime", "virtualization", "observability", "deployment"]},
+  {"date": "2026-12-25", "commit": "19798c8", "report": "TOPIC-client.md", "checked": ["facts", "translations"], "topics": ["time-order", "client-state", "browser-render", "accessibility", "state-sync", "crdt-ot", "realtime-loop"]},
+  {"date": "2026-12-25", "commit": "2f83e52", "report": "TOPIC-search.md", "checked": ["facts", "translations"], "topics": ["trees-graphs", "inverted-index", "index-freshness", "ranking", "geospatial"]},
+  {"date": "2026-12-27", "commit": "6d08f4e", "report": "TOPIC-streams-media-ml.md", "checked": ["facts"], "topics": ["event-time", "olap", "time-series", "mqtt", "media-sampling", "media-codec", "adaptive-streaming", "webrtc", "gpu", "ml-training", "ml-inference", "batching", "embeddings", "rag", "eval", "agents", "recommender", "experiments", "stream-processing", "etl-cdc"]}
+]

@@ -1114,7 +1114,7 @@
     },
     {
      "id": "dotnet-execution",
-     "url": "https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process#compiling-cil-to-native-code",
+     "url": "https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process#compile-cil-to-native-code",
      "title": ".NET — Managed execution process",
      "guide": "Раздел Compiling CIL to native code: переход от CIL к инструкциям CPU."
     }
@@ -2331,7 +2331,7 @@
     },
     {
      "id": "validation",
-     "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-model-layer-validations#designing-validations-in-the-domain-model-layer",
+     "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-model-layer-validations#design-validations-in-the-domain-model-layer",
      "title": "Microsoft — Domain model validations",
      "guide": "Прочитай абзацы о защите инвариантов. Это пример подхода DDD, не требование использовать .NET."
     }
@@ -3384,7 +3384,7 @@
     },
     {
      "id": "savepoint",
-     "url": "https://www.postgresql.org/docs/current/sql-savepoint.html#SQL-SAVEPOINT-DESCRIPTION",
+     "url": "https://www.postgresql.org/docs/current/sql-savepoint.html#:~:text=establishes%20a%20new%20savepoint",
      "title": "PostgreSQL — SAVEPOINT",
      "guide": "Раздел Description: почему откат к отметке не фиксирует транзакцию."
     },
@@ -9802,7 +9802,7 @@
    "readings": [
     {
      "id": "layers",
-     "url": "https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3",
+     "url": "https://www.rfc-editor.org/rfc/rfc1122.html#:~:text=the%20layered%20set%20of%20protocols",
      "title": "RFC 1122 — Internet Protocol Suite",
      "guide": "Раздел 1.1.3: четыре уровня и задача каждого."
     },
@@ -16049,7 +16049,7 @@
    "readings": [
     {
      "id": "kafka-intro",
-     "url": "https://kafka.apache.org/documentation/#intro_concepts_and_terms",
+     "url": "https://kafka.apache.org/intro#main-concepts-and-terminology",
      "title": "Apache Kafka — Main Concepts",
      "guide": "Найди, чем журнал отличается от очереди и где обещан порядок."
     },
@@ -16061,7 +16061,7 @@
     },
     {
      "id": "kafka-compact",
-     "url": "https://kafka.apache.org/documentation/#compaction",
+     "url": "https://kafka.apache.org/43/design/design/#log-compaction",
      "title": "Apache Kafka — Log Compaction",
      "guide": "Посмотри, что остаётся после сжатия и какие обещания даёт Kafka."
     }
@@ -35139,7 +35139,7 @@
    "readings": [
     {
      "id": "lamport",
-     "url": "https://lamport.azurewebsites.net/pubs/pubs.html#time-clocks",
+     "url": "https://lamport.azurewebsites.net/pubs/pubs.html#:~:text=Jim%20Gray%20once%20told%20me",
      "title": "Leslie Lamport — Time, Clocks, and the Ordering of Events",
      "guide": "Прочитай, как сам автор объясняет, почему порядок событий не требует часов."
     },
@@ -36297,7 +36297,7 @@
     },
     {
      "id": "long-tasks",
-     "url": "https://web.dev/articles/optimize-long-tasks#what_is_a_task",
+     "url": "https://web.dev/articles/optimize-long-tasks#what-is-task",
      "title": "web.dev — Optimize long tasks",
      "guide": "Посмотри, почему граница 50 мс и как отдавать управление."
     },
@@ -41448,7 +41448,7 @@
    "readings": [
     {
      "id": "source",
-     "url": "https://developers.google.com/machine-learning/recommendation/overview/types#candidate-generation",
+     "url": "https://developers.google.com/machine-learning/recommendation/overview/types#candidate_generation",
      "title": "Google · Recommendations",
      "guide": "Сравни отбор, оценку и изменение порядка."
     }
