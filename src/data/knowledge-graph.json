@@ -1841,6 +1841,64 @@
         "accounting",
         "float"
       ]
+    },
+    {
+      "id": "choose-database",
+      "domain": "storage",
+      "level": "mechanism",
+      "title": "Виды баз данных и переезд",
+      "summary": "Какая база для чего, что лежит в памяти и на диске и как по частям уйти со старой базы, не потеряв данных.",
+      "references": [
+        "g-db",
+        "e-db"
+      ],
+      "outcome": "Выбрать базу под задачу и составить план переезда со старой базы с путём назад.",
+      "sourceIds": [
+        "postgres"
+      ]
+    },
+    {
+      "id": "llm",
+      "domain": "ml",
+      "level": "mechanism",
+      "title": "Как работает языковая модель",
+      "summary": "Модель продолжает текст по кусочкам, поэтому может уверенно выдумывать; цена считается в токенах.",
+      "references": [
+        "g-llm"
+      ],
+      "outcome": "Объяснить, откуда берётся ответ модели, посчитать цену запроса и найти причину, когда ответы стали хуже.",
+      "sourceIds": [
+        "ml-course"
+      ]
+    },
+    {
+      "id": "chunking",
+      "domain": "ml",
+      "level": "mechanism",
+      "title": "Чанки: как делить документы",
+      "summary": "Документ режут на куски, чтобы поиск нашёл нужное место; плохой разрез теряет смысл, права и исключения.",
+      "references": [
+        "g-rag",
+        "e-know"
+      ],
+      "outcome": "Нарезать документ, найти место поломки в неверном ответе и обновлять только изменённые куски.",
+      "sourceIds": [
+        "rag-paper"
+      ]
+    },
+    {
+      "id": "fine-tuning",
+      "domain": "ml",
+      "level": "engineering",
+      "title": "Дообучение модели и LoRA",
+      "summary": "Дообучение меняет поведение модели, а не добавляет ей базу фактов; его сравнивают с промптом и RAG.",
+      "references": [
+        "g-llm"
+      ],
+      "outcome": "Решить, нужно ли дообучение, и доказать на своих примерах, что модель стала лучше и не разучилась старому.",
+      "sourceIds": [
+        "ml-course"
+      ]
     }
   ],
   "edges": [
@@ -3193,6 +3251,90 @@
       "source": "types-state",
       "target": "cache",
       "reason": "Кеш хранит ранее полученное значение, поэтому важно отличать его от изменяемого исходного состояния."
+    },
+    {
+      "type": "prerequisite",
+      "source": "sql",
+      "target": "choose-database",
+      "reason": "Сначала понять таблицы и запросы, потом сравнивать базы."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "choose-database",
+      "reason": "Выбор зависит от того, что переживёт выключение."
+    },
+    {
+      "type": "complements",
+      "source": "cache",
+      "target": "choose-database",
+      "reason": "Кеш и основная база хранят данные с разной ценой потери."
+    },
+    {
+      "type": "complements",
+      "source": "choose-database",
+      "target": "etl-cdc",
+      "reason": "Изменения из старой базы переносят через её журнал."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ml-training",
+      "target": "llm",
+      "reason": "Модель получает умения при обучении на примерах."
+    },
+    {
+      "type": "prerequisite",
+      "source": "ml-inference",
+      "target": "llm",
+      "reason": "Ответ модели это её запуск на твоём тексте."
+    },
+    {
+      "type": "prerequisite",
+      "source": "llm",
+      "target": "chunking",
+      "reason": "Размер куска связан с токенами и окном модели."
+    },
+    {
+      "type": "complements",
+      "source": "chunking",
+      "target": "embeddings",
+      "reason": "Для каждого куска считают свой эмбеддинг."
+    },
+    {
+      "type": "prerequisite",
+      "source": "chunking",
+      "target": "rag",
+      "reason": "Поиск отдаёт модели куски, а не целые документы."
+    },
+    {
+      "type": "complements",
+      "source": "chunking",
+      "target": "index-freshness",
+      "reason": "При правке документа обновляют только изменённые куски."
+    },
+    {
+      "type": "prerequisite",
+      "source": "llm",
+      "target": "agents",
+      "reason": "Агент строится вокруг вызовов языковой модели."
+    },
+    {
+      "type": "prerequisite",
+      "source": "llm",
+      "target": "fine-tuning",
+      "reason": "Сначала понять, что умеет модель без обучения."
+    },
+    {
+      "type": "prerequisite",
+      "source": "eval",
+      "target": "fine-tuning",
+      "reason": "Пользу дообучения доказывают на отложенных примерах."
+    },
+    {
+      "type": "tradeoff",
+      "source": "fine-tuning",
+      "target": "rag",
+      "reason": "Дообучение меняет поведение, RAG даёт свежие факты."
     }
   ],
   "projectLinks": [
@@ -4565,6 +4707,16 @@
       "project": "recommendation",
       "topic": "ml-training",
       "reason": "Обучение ранжирования использует наблюдения с риском смещения."
+    },
+    {
+      "project": "crm",
+      "topic": "choose-database",
+      "reason": "Выбрать базу и перенести данные из старой CRM без потерь."
+    },
+    {
+      "project": "eval",
+      "topic": "fine-tuning",
+      "reason": "Доказать, что дообученная модель лучше прежней."
     }
   ],
   "sources": [

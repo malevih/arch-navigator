@@ -414,16 +414,8 @@
   },
   {
    "termId": "d-net-20",
-   "topicId": "contracts"
-  },
-  {
-   "termId": "d-net-20",
    "topicId": "serialization",
    "questionId": "protobuf"
-  },
-  {
-   "termId": "d-net-21",
-   "topicId": "contracts"
   },
   {
    "termId": "d-net-22",
@@ -1132,19 +1124,7 @@
    "questionId": "rollback"
   },
   {
-   "termId": "d-llm-0",
-   "topicId": "ml-inference"
-  },
-  {
-   "termId": "d-llm-1",
-   "topicId": "ml-inference"
-  },
-  {
    "termId": "d-llm-2",
-   "topicId": "ml-inference"
-  },
-  {
-   "termId": "d-llm-3",
    "topicId": "ml-inference"
   },
   {
@@ -1167,10 +1147,6 @@
   {
    "termId": "d-llm-8",
    "topicId": "ml-inference"
-  },
-  {
-   "termId": "d-llm-9",
-   "topicId": "ml-training"
   },
   {
    "termId": "d-llm-10",
@@ -1198,10 +1174,6 @@
   },
   {
    "termId": "d-rag-0",
-   "topicId": "rag"
-  },
-  {
-   "termId": "d-rag-1",
    "topicId": "rag"
   },
   {
@@ -1273,10 +1245,6 @@
    "topicId": "agents"
   },
   {
-   "termId": "d-agent-2",
-   "topicId": "agents"
-  },
-  {
    "termId": "d-agent-3",
    "topicId": "threat-model",
    "questionId": "prompt"
@@ -1305,10 +1273,6 @@
   {
    "termId": "d-agent-8",
    "topicId": "agents"
-  },
-  {
-   "termId": "d-agent-9",
-   "topicId": "ml-inference"
   },
   {
    "termId": "d-agent-10",
@@ -3469,6 +3433,86 @@
    "termId": "d-money-5",
    "topicId": "ledger",
    "questionId": "debit-credit"
+  },
+  {
+   "termId": "d-llm-0",
+   "topicId": "llm",
+   "questionId": "token"
+  },
+  {
+   "termId": "d-llm-1",
+   "topicId": "llm",
+   "questionId": "token"
+  },
+  {
+   "termId": "d-llm-3",
+   "topicId": "llm",
+   "questionId": "params"
+  },
+  {
+   "termId": "d-agent-9",
+   "topicId": "llm",
+   "questionId": "cache-lost"
+  },
+  {
+   "termId": "d-rag-1",
+   "topicId": "chunking",
+   "questionId": "why"
+  },
+  {
+   "termId": "d-llm-9",
+   "topicId": "fine-tuning",
+   "questionId": "lora"
+  },
+  {
+   "termId": "d-agent-2",
+   "topicId": "agents",
+   "questionId": "mcp"
+  },
+  {
+   "termId": "d-net-20",
+   "topicId": "contracts",
+   "questionId": "rest-grpc"
+  },
+  {
+   "termId": "d-net-21",
+   "topicId": "contracts",
+   "questionId": "styles"
+  },
+  {
+   "termId": "d-db-10",
+   "topicId": "sql",
+   "questionId": "pool"
+  },
+  {
+   "termId": "d-queue-48",
+   "topicId": "queue",
+   "questionId": "cron"
+  },
+  {
+   "termId": "d-db-0",
+   "topicId": "choose-database",
+   "questionId": "kinds"
+  },
+  {
+   "termId": "d-agent-14",
+   "topicId": "agents",
+   "questionId": "harness"
+  },
+  {
+   "termId": "d-llm-20",
+   "topicId": "eval",
+   "questionId": "slop"
+  },
+  {
+   "termId": "d-base-24",
+   "topicId": "gpu",
+   "questionId": "tpu"
+  },
+  {
+   "termId": "d-base-25",
+   "topicId": "gpu",
+   "questionId": "family"
   }
  ]
 }
