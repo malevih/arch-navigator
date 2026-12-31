@@ -1899,6 +1899,62 @@
       "sourceIds": [
         "ml-course"
       ]
+    },
+    {
+      "id": "cloud",
+      "domain": "ops",
+      "level": "engineering",
+      "title": "Облако: из чего состоит и сколько стоит",
+      "summary": "Чужие серверы в аренду: за что берут деньги, что чинит облако, что остаётся на тебе и как пережить его поломку.",
+      "references": [
+        "g-ops"
+      ],
+      "outcome": "Выбрать, что взять в облаке, найти причину роста счёта и держать бэкап там, где одно удаление его не достанет.",
+      "sourceIds": [
+        "sre"
+      ]
+    },
+    {
+      "id": "devops",
+      "domain": "ops",
+      "level": "engineering",
+      "title": "DevOps для маленькой команды",
+      "summary": "Дорога от кода до людей без ручной работы: что автоматизировать первым, как не удалить лишнее и как вернуться.",
+      "references": [
+        "g-ops"
+      ],
+      "outcome": "Построить короткий путь релиза и возврата, защитить базу от удаления и подготовить восстановление до аварии.",
+      "sourceIds": [
+        "sre"
+      ]
+    },
+    {
+      "id": "security",
+      "domain": "access",
+      "level": "engineering",
+      "title": "Как взламывают и как защищаться",
+      "summary": "Чаще всего входят через старую дыру, украденный пароль или чужую библиотеку. С чего начать и что делать, если уже вошли.",
+      "references": [
+        "g-sec"
+      ],
+      "outcome": "Назвать частые пути взлома, закрыть главные за неделю и действовать по порядку в первый час после взлома.",
+      "sourceIds": [
+        "owasp"
+      ]
+    },
+    {
+      "id": "vibe-coding",
+      "domain": "programming",
+      "level": "engineering",
+      "title": "Вайб-кодинг: писать программы с AI",
+      "summary": "AI пишет код, а отвечаешь ты: как ставить задачу, что проверять самому и когда можно пускать людей.",
+      "references": [
+        "g-agent"
+      ],
+      "outcome": "Собрать приложение с AI по шагам, проверить права и бэкап до людей и не дать агенту стереть рабочую базу.",
+      "sourceIds": [
+        "git"
+      ]
     }
   ],
   "edges": [
@@ -3335,6 +3391,126 @@
       "source": "fine-tuning",
       "target": "rag",
       "reason": "Дообучение меняет поведение, RAG даёт свежие факты."
+    },
+    {
+      "type": "prerequisite",
+      "source": "persistent-storage",
+      "target": "cloud",
+      "reason": "Прежде чем отдавать данные облаку, надо знать, что переживёт выключение."
+    },
+    {
+      "type": "prerequisite",
+      "source": "virtualization",
+      "target": "cloud",
+      "reason": "Сервер в облаке это виртуальная машина или контейнер."
+    },
+    {
+      "type": "complements",
+      "source": "cloud",
+      "target": "object-storage",
+      "reason": "Хранилище файлов часто первая услуга облака и заметная строка счёта."
+    },
+    {
+      "type": "complements",
+      "source": "cloud",
+      "target": "fault-domains",
+      "reason": "Зоны и регионы облака это области отказа."
+    },
+    {
+      "type": "complements",
+      "source": "capacity",
+      "target": "cloud",
+      "reason": "Размер и число серверов определяют счёт."
+    },
+    {
+      "type": "prerequisite",
+      "source": "deployment",
+      "target": "devops",
+      "reason": "Сначала понять деплой и откат, потом убирать из них ручную работу."
+    },
+    {
+      "type": "prerequisite",
+      "source": "version-control",
+      "target": "devops",
+      "reason": "Описание серверов и релиз живут в Git рядом с кодом."
+    },
+    {
+      "type": "complements",
+      "source": "cloud",
+      "target": "devops",
+      "reason": "Облако создают и меняют файлами и программой."
+    },
+    {
+      "type": "complements",
+      "source": "backup",
+      "target": "devops",
+      "reason": "Проверенный возврат нужен раньше любой автоматики."
+    },
+    {
+      "type": "complements",
+      "source": "devops",
+      "target": "observability",
+      "reason": "Одному человеку нужны сигналы о поломке раньше жалоб."
+    },
+    {
+      "type": "prerequisite",
+      "source": "threat-model",
+      "target": "security",
+      "reason": "Сначала решить, что защищаешь и от кого."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authn",
+      "target": "security",
+      "reason": "Украденный пароль один из главных путей взлома."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authz",
+      "target": "security",
+      "reason": "Лишние права превращают малую дыру в большую."
+    },
+    {
+      "type": "complements",
+      "source": "key-management",
+      "target": "security",
+      "reason": "После взлома первым делом меняют ключи."
+    },
+    {
+      "type": "complements",
+      "source": "backup",
+      "target": "security",
+      "reason": "Шифровальщика переживают с копией, которую нельзя стереть."
+    },
+    {
+      "type": "prerequisite",
+      "source": "version-control",
+      "target": "vibe-coding",
+      "reason": "Без сохранённых версий неудачную правку AI не отменить."
+    },
+    {
+      "type": "prerequisite",
+      "source": "testing",
+      "target": "vibe-coding",
+      "reason": "Тест проверяет результат, когда код пишет AI."
+    },
+    {
+      "type": "prerequisite",
+      "source": "authz",
+      "target": "vibe-coding",
+      "reason": "Права AI забывает чаще всего, их проверяют отдельно."
+    },
+    {
+      "type": "complements",
+      "source": "agents",
+      "target": "vibe-coding",
+      "reason": "Код пишет агент с инструментами и пределами."
+    },
+    {
+      "type": "complements",
+      "source": "security",
+      "target": "vibe-coding",
+      "reason": "Быстро собранное приложение ломают теми же путями."
     }
   ],
   "projectLinks": [
@@ -4717,6 +4893,26 @@
       "project": "eval",
       "topic": "fine-tuning",
       "reason": "Доказать, что дообученная модель лучше прежней."
+    },
+    {
+      "project": "saas",
+      "topic": "cloud",
+      "reason": "Платформа растёт вместе с числом клиентов, а счёт не должен расти быстрее."
+    },
+    {
+      "project": "saas",
+      "topic": "devops",
+      "reason": "Одна команда обновляет всех клиентов и умеет вернуть всех сразу."
+    },
+    {
+      "project": "iam",
+      "topic": "security",
+      "reason": "Украденная учётная запись открывает все программы фирмы."
+    },
+    {
+      "project": "crm",
+      "topic": "vibe-coding",
+      "reason": "Первую версию быстро собирают с AI, а права проверяют вручную."
     }
   ],
   "sources": [

@@ -1257,7 +1257,6 @@
    "topicId": "deployment",
    "termIds": [
     "d-base-6",
-    "d-base-9",
     "d-migr-0",
     "d-migr-1",
     "d-migr-6",
@@ -1269,7 +1268,6 @@
     "d-ops-4",
     "d-ops-5",
     "d-ops-6",
-    "d-ops-7",
     "d-ops-8",
     "d-py-10",
     "d-py-6",
@@ -2069,6 +2067,55 @@
    "topicId": "fine-tuning",
    "termIds": [
     "d-llm-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "cloud",
+   "termIds": [
+    "d-ops-30",
+    "d-ops-31",
+    "d-ops-32",
+    "d-ops-7",
+    "d-base-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "devops",
+   "termIds": [
+    "d-ops-33",
+    "d-ops-34",
+    "d-ops-35",
+    "d-ops-8",
+    "d-ops-10",
+    "d-ops-4"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "security",
+   "termIds": [
+    "d-sec-41",
+    "d-sec-42",
+    "d-sec-43",
+    "d-sec-44",
+    "d-sec-45"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "vibe-coding",
+   "termIds": [
+    "d-agent-15"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [],
