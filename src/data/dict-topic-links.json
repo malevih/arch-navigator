@@ -248,10 +248,6 @@
    "topicId": "http"
   },
   {
-   "termId": "d-base-9",
-   "topicId": "deployment"
-  },
-  {
    "termId": "d-base-10",
    "topicId": "load-balancing",
    "questionId": "why"
@@ -1078,10 +1074,6 @@
   },
   {
    "termId": "d-ops-6",
-   "topicId": "deployment"
-  },
-  {
-   "termId": "d-ops-7",
    "topicId": "deployment"
   },
   {
@@ -3513,6 +3505,91 @@
    "termId": "d-base-25",
    "topicId": "gpu",
    "questionId": "family"
+  },
+  {
+   "termId": "d-ops-30",
+   "topicId": "cloud",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-ops-31",
+   "topicId": "cloud",
+   "questionId": "bill"
+  },
+  {
+   "termId": "d-ops-32",
+   "topicId": "cloud",
+   "questionId": "mine"
+  },
+  {
+   "termId": "d-ops-33",
+   "topicId": "devops",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-ops-34",
+   "topicId": "devops",
+   "questionId": "state"
+  },
+  {
+   "termId": "d-ops-35",
+   "topicId": "devops",
+   "questionId": "runbook"
+  },
+  {
+   "termId": "d-sec-41",
+   "topicId": "security",
+   "questionId": "ssrf"
+  },
+  {
+   "termId": "d-sec-42",
+   "topicId": "security",
+   "questionId": "chain"
+  },
+  {
+   "termId": "d-sec-43",
+   "topicId": "security",
+   "questionId": "ransom"
+  },
+  {
+   "termId": "d-sec-44",
+   "topicId": "security",
+   "questionId": "ddos"
+  },
+  {
+   "termId": "d-sec-45",
+   "topicId": "security",
+   "questionId": "cve"
+  },
+  {
+   "termId": "d-agent-15",
+   "topicId": "vibe-coding",
+   "questionId": "what"
+  },
+  {
+   "termId": "d-ops-7",
+   "topicId": "cloud",
+   "questionId": "which"
+  },
+  {
+   "termId": "d-base-9",
+   "topicId": "cloud",
+   "questionId": "which"
+  },
+  {
+   "termId": "d-ops-8",
+   "topicId": "devops",
+   "questionId": "iac"
+  },
+  {
+   "termId": "d-ops-10",
+   "topicId": "devops",
+   "questionId": "k8s"
+  },
+  {
+   "termId": "d-ops-4",
+   "topicId": "devops",
+   "questionId": "path"
   }
  ]
 }

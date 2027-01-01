@@ -833,7 +833,7 @@ def test_route_scheme_links_and_progress(page, url):
     assert not page.locator("#tab-route").is_hidden()
     assert page.locator("#r-b3").get_attribute("open") is not None
     assert page.locator('[data-rt="b3"]').is_checked()
-    assert "1/9" in page.locator("#rt-txt").inner_text()
+    assert "1/10" in page.locator("#rt-txt").inner_text()
     # уроки обработки аудио открываются из шага
     page.locator("#r-o1 summary").click()
     page.locator('#r-o1 [data-go-id="runtime"]').click()
