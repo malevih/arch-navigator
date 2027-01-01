@@ -20,5 +20,6 @@
   {"date": "2026-12-25", "commit": "19798c8", "report": "TOPIC-client.md", "checked": ["facts", "translations"], "topics": ["time-order", "client-state", "browser-render", "accessibility", "state-sync", "crdt-ot", "realtime-loop"]},
   {"date": "2026-12-25", "commit": "2f83e52", "report": "TOPIC-search.md", "checked": ["facts", "translations"], "topics": ["trees-graphs", "inverted-index", "index-freshness", "ranking", "geospatial"]},
   {"date": "2026-12-27", "commit": "6d08f4e", "report": "TOPIC-streams-media-ml.md", "checked": ["facts"], "topics": ["event-time", "olap", "time-series", "mqtt", "media-sampling", "media-codec", "adaptive-streaming", "webrtc", "gpu", "ml-training", "ml-inference", "batching", "embeddings", "rag", "eval", "agents", "recommender", "experiments", "stream-processing", "etl-cdc"]},
-  {"date": "2026-12-30", "commit": "e4f408f", "report": "DICTIONARY-1.0.md", "checked": ["facts"], "topics": []}
+  {"date": "2026-12-30", "commit": "e4f408f", "report": "DICTIONARY-1.0.md", "checked": ["facts"], "topics": []},
+  {"date": "2026-12-31", "commit": "aa592f6", "report": "TOPIC-route.md", "checked": ["facts"], "topics": ["choose-database", "llm", "chunking", "fine-tuning"]}
 ]

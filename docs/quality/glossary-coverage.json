@@ -153,7 +153,9 @@
    "termIds": [
     "d-base-17",
     "d-base-23",
-    "d-llm-18"
+    "d-llm-18",
+    "d-base-24",
+    "d-base-25"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -334,7 +336,8 @@
     "d-db-34",
     "d-db-35",
     "d-db-36",
-    "d-db-37"
+    "d-db-37",
+    "d-db-10"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -555,7 +558,8 @@
     "d-queue-8",
     "d-queue-9",
     "d-queue-22",
-    "d-queue-23"
+    "d-queue-23",
+    "d-queue-48"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1327,14 +1331,10 @@
    "topicId": "ml-inference",
    "termIds": [
     "d-agent-10",
-    "d-agent-9",
-    "d-llm-0",
-    "d-llm-1",
     "d-llm-11",
     "d-llm-13",
     "d-llm-14",
     "d-llm-2",
-    "d-llm-3",
     "d-llm-4",
     "d-llm-7",
     "d-llm-8",
@@ -1377,7 +1377,6 @@
    "topicId": "rag",
    "termIds": [
     "d-rag-0",
-    "d-rag-1",
     "d-rag-10",
     "d-rag-11",
     "d-rag-9",
@@ -1401,7 +1400,8 @@
     "d-agent-5",
     "d-agent-6",
     "d-rag-12",
-    "d-test-19"
+    "d-test-19",
+    "d-llm-20"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1419,13 +1419,14 @@
     "d-agent-1",
     "d-agent-11",
     "d-agent-12",
-    "d-agent-2",
     "d-agent-3",
     "d-agent-4",
     "d-agent-8",
     "d-llm-12",
     "d-agent-13",
-    "d-llm-18"
+    "d-llm-18",
+    "d-agent-2",
+    "d-agent-14"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -1789,14 +1790,14 @@
     "d-net-17",
     "d-net-18",
     "d-net-19",
-    "d-net-20",
-    "d-net-21",
     "d-net-22",
     "d-net-23",
     "d-patterns-4",
     "d-py-1",
     "d-py-8",
-    "d-fmt-10"
+    "d-fmt-10",
+    "d-net-20",
+    "d-net-21"
    ],
    "aliasQuestionIds": [],
    "relatedCandidates": [
@@ -2004,7 +2005,6 @@
    "topicId": "ml-training",
    "termIds": [
     "d-llm-10",
-    "d-llm-9",
     "d-llm-15",
     "d-llm-19"
    ],
@@ -2032,6 +2032,45 @@
     "minor",
     "round-boundary"
    ],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "choose-database",
+   "termIds": [
+    "d-db-0"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "llm",
+   "termIds": [
+    "d-llm-0",
+    "d-llm-1",
+    "d-llm-3",
+    "d-agent-9"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "chunking",
+   "termIds": [
+    "d-rag-1"
+   ],
+   "aliasQuestionIds": [],
+   "relatedCandidates": [],
+   "status": "linked"
+  },
+  {
+   "topicId": "fine-tuning",
+   "termIds": [
+    "d-llm-9"
+   ],
+   "aliasQuestionIds": [],
    "relatedCandidates": [],
    "status": "linked"
   }

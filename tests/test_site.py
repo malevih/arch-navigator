@@ -812,3 +812,40 @@ def test_review_mixes_decks_and_opens_a_topic_task(page):
     checks = page.evaluate("document.querySelector('.tl-checks').textContent")
     assert question in checks and answer in checks
     assert page.errors == []
+
+
+def test_route_scheme_links_and_progress(page, url):
+    page.goto(url + "#route")
+    page.reload()
+    page.wait_for_timeout(300)
+    step = page.locator("#r-b9")
+    step.locator("summary").click()
+    # шаг называет, что нужно знать заранее, и туда можно перейти
+    step.locator('[data-go-id="r-b3"]').click()
+    assert page.locator("#r-b3").get_attribute("open") is not None
+    page.locator('#r-b3 [data-rt="b3"]').check()
+    page.locator('#r-b3 [data-go-id="bp-money"]').click()
+    assert page.evaluate("location.hash") == "#learning/bank/money"
+    page.goto(url + "#home")
+    page.reload()
+    page.wait_for_timeout(300)
+    page.click("#hm-go")
+    assert not page.locator("#tab-route").is_hidden()
+    assert page.locator("#r-b3").get_attribute("open") is not None
+    assert page.locator('[data-rt="b3"]').is_checked()
+    assert "1/9" in page.locator("#rt-txt").inner_text()
+    # уроки обработки аудио открываются из шага
+    page.locator("#r-o1 summary").click()
+    page.locator('#r-o1 [data-go-id="runtime"]').click()
+    assert page.locator("#lp-runtime").get_attribute("aria-current") == "step"
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.errors == []
+
+
+def test_route_ignores_broken_saved_progress(page, url):
+    page.evaluate("""localStorage.setItem("archnav-route-v2", '{"done":["nope",5],"last":"nope"}')""")
+    page.goto(url + "#route")
+    page.reload()
+    assert page.locator("#rt-now").is_hidden()
+    assert page.locator("[data-rt]:checked").count() == 0
+    assert page.errors == []
